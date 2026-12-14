@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打字小勇士</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8C%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#27324a; --ink2:#5b6785; --bg1:#dff1ff; --bg2:#fff4d9; --card:#fff;
+  --primary:#4f7cff; --primary-d:#3a62d8; --accent:#ff8a3d; --ok:#2fbf84; --bad:#ff5d6c;
+  --line:#27324a; --shadow:0 5px 0 rgba(39,50,74,.18);
+  --c-L5:#ff8fab; --c-L4:#ffb347; --c-L3:#ffd93d; --c-L2:#7bd88f;
+  --c-R2:#7bd88f; --c-R3:#ffd93d; --c-R4:#ffb347; --c-R5:#ff8fab; --c-T:#7cc6ff;
+  --k:clamp(34px,min(5.1vw,8.4vh),58px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  color:var(--ink);font-size:18px;line-height:1.5;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+#app{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:14px 14px 24px}
+.wrap{width:100%;max-width:1040px}
+.hide{display:none!important}
+
+/* ---------- buttons & cards ---------- */
+.btn{
+  border:3px solid var(--line);background:#fff;border-radius:16px;padding:8px 18px;
+  font-weight:700;box-shadow:var(--shadow);transition:transform .08s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(39,50,74,.18)}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary-d)}
+.btn.accent{background:var(--accent);color:#fff;border-color:#d96a1f}
+.btn.ghost{background:rgba(255,255,255,.75)}
+.btn.big{font-size:1.25rem;padding:12px 28px}
+.btn[disabled]{opacity:.55;cursor:default}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+h1,h2,h3{margin:.2em 0;line-height:1.35}
+h1{font-size:2rem}
+h2{font-size:1.5rem}
+.muted{color:var(--ink2)}
+.err{background:#ffe3e6;border:3px solid var(--bad);color:#8f1f2c;border-radius:14px;padding:8px 14px;margin:10px 0;font-weight:700}
+.okmsg{background:#dcf8ea;border:3px solid var(--ok);color:#12633f;border-radius:14px;padding:8px 14px;margin:10px 0;font-weight:700}
+
+/* ---------- login ---------- */
+.login{max-width:520px;margin:4vh auto 0;text-align:center}
+.logo{font-size:4rem;line-height:1}
+.field{text-align:left;margin:14px 0}
+.field label{display:block;font-weight:800;margin-bottom:4px}
+.field input{
+  width:100%;font:inherit;font-size:1.3rem;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:#fffdf5;
+}
+.pwrow{display:flex;gap:8px}
+.pwrow input{flex:1}
+.hintline{font-size:.95rem;color:var(--ink2);margin-top:4px}
+details.teacher{margin-top:22px;text-align:left;font-size:.95rem;color:var(--ink2)}
+details.teacher input{width:100%;font:inherit;padding:6px 10px;border:2px solid #9aa5c4;border-radius:10px;margin:6px 0}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar .grow{flex:1}
+.chip{background:#fff;border:3px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:800;box-shadow:var(--shadow)}
+.chip.star{background:#fff3b0}
+
+/* ---------- mode cards ---------- */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:14px}
+.mode{
+  text-align:center;padding:26px 16px 22px;border:4px solid var(--line);border-radius:26px;background:#fff;box-shadow:var(--shadow);
+  transition:transform .1s;
+}
+.mode:hover{transform:translateY(-4px) rotate(-.6deg)}
+.mode .ic{font-size:3.6rem;line-height:1.1}
+.mode h2{margin:.3em 0 .1em;font-size:1.6rem}
+.mode.en{background:#e3efff}.mode.zh{background:#ffeedd}.mode.mix{background:#e6f9ec}
+.tip{margin-top:18px;background:#fff9d6;border:3px dashed #d9b400;border-radius:16px;padding:10px 16px;font-weight:600}
+.animals{display:flex;gap:6px;flex-wrap:wrap}
+.animals button{font-size:1.6rem;border:3px solid transparent;border-radius:14px;background:rgba(255,255,255,.7);padding:0 6px;line-height:1.5}
+.animals button.on{border-color:var(--primary);background:#fff;transform:scale(1.12)}
+
+/* ---------- levels ---------- */
+.tabs{display:flex;gap:10px;margin:8px 0 14px}
+.tab{border:3px solid var(--line);background:#fff;border-radius:16px 16px 0 0;padding:8px 20px;font-weight:800}
+.tab.on{background:var(--primary);color:#fff}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.lv{
+  text-align:left;background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);transition:transform .1s;
+}
+.lv:hover{transform:translateY(-3px)}
+.lv .nm{font-size:1.3rem;font-weight:900}
+.lv .keys{font-family:"Noto Sans TC",monospace;letter-spacing:.12em;color:var(--ink2);font-weight:700;margin:4px 0;word-break:break-all}
+.stars{font-size:1.6rem;letter-spacing:2px;color:#f4b400;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.stars .off{color:#d4d9e6}
+
+/* ---------- practice ---------- */
+.pr{width:100%;max-width:1080px;display:flex;flex-direction:column;gap:8px}
+.pr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pr-top .ttl{font-weight:900;font-size:1.2rem;flex:1;min-width:140px}
+.badge{
+  display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:999px;padding:2px 14px 2px 4px;background:#fff;font-weight:800;box-shadow:var(--shadow)
+}
+.badge .bi{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:1.05rem}
+.badge.en .bi{background:var(--primary)}
+.track{display:grid;gap:4px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:6px 10px;box-shadow:var(--shadow)}
+.lane{display:flex;align-items:center;gap:8px}
+.lane .ln{width:3.2em;font-weight:800;flex:none;font-size:.95rem}
+.road{position:relative;flex:1;height:34px;background:repeating-linear-gradient(90deg,#f3f5fb 0 18px,#e7ebf6 18px 36px);border-radius:999px;overflow:hidden}
+.road .flag{position:absolute;right:6px;top:2px;font-size:1.3rem}
+.runner{position:absolute;top:0;left:0;font-size:1.7rem;line-height:34px;transition:left .15s linear;transform:scaleX(-1)}
+.stage{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.target{
+  background:#fff;border:4px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  min-height:clamp(120px,22vh,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 14px;position:relative;overflow:hidden
+}
+.target .line{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 6px}
+.ch{font-size:clamp(40px,8vh,72px);font-weight:800;line-height:1.25;padding:0 4px;border-radius:12px;color:#8e98b5;transition:color .1s,background .1s}
+.ch.done{color:var(--ok)}
+.ch.cur{color:var(--ink);background:#fff1b8;box-shadow:0 0 0 3px #f4b400}
+.ch.gap{margin-left:.35em}
+.ch.sp{min-width:.9em;border-bottom:4px dotted currentColor;font-size:clamp(30px,6vh,52px);text-align:center}
+.bigsym{font-size:clamp(64px,13vh,120px);font-weight:900;line-height:1.1;color:var(--ink)}
+.bigsym small{display:block;font-size:.2em;font-weight:700;color:var(--ink2)}
+.typing{margin-top:4px;min-height:1.8em;font-weight:800;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.typing .buf{background:#eef2ff;border:2px solid var(--primary);border-radius:10px;padding:0 10px;color:var(--primary-d);min-width:2.2em;text-align:center;font-size:1.2rem}
+.next{
+  background:#fff;border:3px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 14px;min-width:150px;display:flex;flex-direction:column;gap:4px;justify-content:center
+}
+.next .lab{font-weight:800;color:var(--ink2);font-size:.95rem}
+.next .nx{display:flex;align-items:center;gap:8px;font-size:1.5rem;font-weight:800;opacity:.85}
+.next .nx b{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:#e8ecf8;font-size:.7em}
+.next .nx:nth-child(3){opacity:.55}
+.hint{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:58px;padding:6px 16px;border:3px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow);font-weight:800;font-size:1.15rem
+}
+.hint .dot{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px solid var(--line);font-size:1.4rem;background:var(--hc,#7cc6ff)}
+.kcap{
+  display:inline-block;min-width:1.8em;text-align:center;padding:0 .5em;border:3px solid var(--line);border-bottom-width:6px;border-radius:10px;background:#fff;font-weight:900;font-size:1.1em
+}
+.kcap.zyk{background:#fff1b8}
+.hint.shift{background:#fff3b0;border-color:#d9a400;animation:blink 1s infinite alternate}
+.hint.shift .kcap{background:#ffd23f}
+.hint .tonetip{flex-basis:100%;font-size:.95rem;color:var(--ink2);font-weight:700}
+@keyframes blink{from{box-shadow:var(--shadow)}to{box-shadow:0 0 0 6px rgba(244,180,0,.45),var(--shadow)}}
+.kbwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kb{display:flex;flex-direction:column;gap:5px;align-items:center}
+.kb-row{display:flex;gap:5px}
+.kb-row.r1{margin-left:calc(var(--k)*.55)}
+.kb-row.r2{margin-left:calc(var(--k)*.9)}
+.kb-row.r3{margin-left:calc(var(--k)*1.5)}
+.key{
+  position:relative;width:var(--k);height:var(--k);border:3px solid var(--line);border-bottom-width:5px;border-radius:12px;
+  background:var(--z,#fff);display:grid;place-items:center;font-weight:900;user-select:none;transition:transform .06s
+}
+.key .kl{font-size:calc(var(--k)*.38);color:var(--ink);line-height:1}
+.key .kz{display:none;font-size:calc(var(--k)*.42);line-height:1;color:#7a2d00}
+.kb.zyk .key .kz{display:block}
+.kb.zyk .key .kl{position:absolute;right:4px;bottom:1px;font-size:calc(var(--k)*.25);color:#6b7699}
+.key.bump::after{content:"";position:absolute;bottom:4px;left:30%;right:30%;height:3px;border-radius:2px;background:rgba(39,50,74,.4)}
+.key.wide{width:calc(var(--k)*1.9)}
+.key.wide .kl{font-size:calc(var(--k)*.3)}
+.key.space{width:calc(var(--k)*6.2)}
+.key.space .kl{font-size:calc(var(--k)*.3)}
+.key[data-f=L5],.key[data-f=R5]{--z:#ffe3ea}
+.key[data-f=L4],.key[data-f=R4]{--z:#ffeccf}
+.key[data-f=L3],.key[data-f=R3]{--z:#fff6c4}
+.key[data-f=L2],.key[data-f=R2]{--z:#dff6e4}
+.key[data-f=T]{--z:#dcefff}
+.key.tgt{
+  background:var(--tc,#ffd93d);transform:translateY(-4px) scale(1.12);z-index:2;
+  box-shadow:0 0 0 4px #fff,0 0 0 8px var(--line);animation:pulse .7s infinite alternate
+}
+.key.tgt .kl,.key.tgt .kz{color:var(--ink)}
+.key.bad{background:var(--bad)!important;animation:shake .25s}
+@keyframes pulse{from{transform:translateY(-4px) scale(1.08)}to{transform:translateY(-6px) scale(1.18)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hands{display:flex;justify-content:center;gap:calc(var(--k)*1.2);margin-top:2px}
+.hand{display:flex;flex-direction:column;align-items:center}
+.hand .hlab{font-weight:800;font-size:.9rem;color:var(--ink2)}
+.fgs{display:flex;align-items:flex-end;gap:calc(var(--k)*.09)}
+.fg{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.fbody{
+  width:calc(var(--k)*.74);border-radius:999px 999px 10px 10px;background:var(--fc);opacity:.4;border:3px solid rgba(39,50,74,.35);transition:all .12s
+}
+.fg[data-f=L5],.fg[data-f=R5]{--fc:var(--c-L5)}
+.fg[data-f=L4],.fg[data-f=R4]{--fc:var(--c-L4)}
+.fg[data-f=L3],.fg[data-f=R3]{--fc:var(--c-L3)}
+.fg[data-f=L2],.fg[data-f=R2]{--fc:var(--c-L2)}
+.fg[data-f=T]{--fc:var(--c-T)}
+.fg[data-f=L5] .fbody,.fg[data-f=R5] .fbody{height:calc(var(--k)*.85)}
+.fg[data-f=L4] .fbody,.fg[data-f=R4] .fbody{height:calc(var(--k)*1.1)}
+.fg[data-f=L3] .fbody,.fg[data-f=R3] .fbody{height:calc(var(--k)*1.25)}
+.fg[data-f=L2] .fbody,.fg[data-f=R2] .fbody{height:calc(var(--k)*1.1)}
+.fg[data-f=T] .fbody{height:calc(var(--k)*.7);width:calc(var(--k)*.8)}
+.fg.on .fbody{opacity:1;transform:translateY(-8px);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--line);border-color:var(--line)}
+.flab{font-size:.78rem;font-weight:800;color:var(--ink2);margin-top:2px;white-space:nowrap;line-height:1.2;padding-top:.5em}
+.fg.on .flab{color:var(--ink)}
+.palm{height:calc(var(--k)*.5);width:100%;background:#ffe0c7;border:3px solid rgba(39,50,74,.35);border-radius:10px 10px 30px 30px;margin-top:-2px}
+.praise{
+  position:absolute;top:6px;right:14px;font-weight:900;font-size:1.3rem;color:var(--ok);opacity:0;transform:translateY(8px);transition:all .25s
+}
+.praise.show{opacity:1;transform:none}
+.wrongtip{position:absolute;top:6px;left:14px;font-weight:900;font-size:1.1rem;color:var(--bad);opacity:0;transition:opacity .2s}
+.wrongtip.show{opacity:1}
+.starttip{position:absolute;bottom:6px;font-weight:700;color:var(--ink2);font-size:.95rem}
+
+/* ---------- modal & result ---------- */
+.overlay{position:fixed;inset:0;background:rgba(39,50,74,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.modal{max-width:440px;width:100%;text-align:center}
+.res{max-width:640px;margin:3vh auto 0;text-align:center;position:relative;overflow:hidden}
+.res .bigstars{font-size:4rem;letter-spacing:6px;color:#f4b400;line-height:1.1}
+.res .bigstars .off{color:#d4d9e6}
+.stats{display:flex;gap:14px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.stat{background:#f4f6fd;border:3px solid var(--line);border-radius:16px;padding:6px 18px;min-width:130px}
+.stat b{display:block;font-size:1.8rem}
+.rank{font-size:1.6rem;font-weight:900;margin:6px 0}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti span{position:absolute;top:-30px;font-size:1.6rem;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(360deg);opacity:.2}}
+.newsticker{font-size:3rem;animation:pop .6s}
+@keyframes pop{from{transform:scale(.2)}70%{transform:scale(1.3)}to{transform:scale(1)}}
+
+/* ---------- stickers / admin ---------- */
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px;margin-top:12px}
+.stk div{font-size:3rem;text-align:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 0;box-shadow:var(--shadow)}
+.stk div.off{filter:grayscale(1);opacity:.25}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:1rem}
+.tbl th,.tbl td{border:2px solid #cdd4ea;padding:6px 10px;text-align:left}
+.tbl th{background:#eef2ff}
+.tbl .btn{padding:2px 10px;font-size:.95rem;box-shadow:none;border-width:2px}
+
+@media (max-width:760px){
+  .stage{grid-template-columns:1fr}
+  .next{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .hands{display:none}
+}
+@media (max-height:700px){
+  body{font-size:16px}
+  .hands .hlab{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---------- additions ---------- */
+.runner{transform:none!important}
+.hint.shake{animation:shake .25s}
+.key.tgt[data-f=L5],.key.tgt[data-f=R5]{--tc:var(--c-L5)}
+.key.tgt[data-f=L4],.key.tgt[data-f=R4]{--tc:var(--c-L4)}
+.key.tgt[data-f=L3],.key.tgt[data-f=R3]{--tc:var(--c-L3)}
+.key.tgt[data-f=L2],.key.tgt[data-f=R2]{--tc:var(--c-L2)}
+.key.tgt[data-f=T]{--tc:var(--c-T)}
+.flab{font-size:.95rem;margin:0 -8px}
+
+/* ---------- vertical zhuyin (Taiwan textbook style) ---------- */
+.zc{display:inline-flex;align-items:center;white-space:nowrap}
+.zy{position:relative;display:inline-block;margin-left:.04em;padding-right:.55em;font-size:.62em;line-height:1;font-weight:700;color:#4a5578;flex:none}
+.zb{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;line-height:1.02;letter-spacing:-.06em}
+.zt{position:absolute;right:.02em;top:50%;transform:translateY(-35%);font-size:1em;line-height:1}
+.zt.t5{top:-.05em;transform:none}
+.btn.primary .zy,.tab.on .zy{color:#e6edff}
+.btn.accent .zy{color:#fff2e6}
+.ch .zy{color:#8e98b5;font-size:.36em;padding-right:.6em}
+.ch.done .zy{color:var(--ok)}
+.ch.cur .zy{color:var(--ink)}
+.flab .zy{font-size:.7em}
+.key.space .kz{font-size:calc(var(--k)*.34)}
+.key.space .kz .zy{font-size:.8em}
+.kb.zyk .key.space .kl{right:10px;bottom:2px}
+
+/* ---------- compact practice layout ---------- */
+:root{--k:clamp(30px,min(5vw,6.4vh),56px)}
+#app{padding:8px 12px 10px}
+.pr{gap:6px}
+.pr-top{min-height:44px}
+.pr-top .ttl{font-size:1.1rem}
+.track{padding:4px 10px;gap:2px}
+.road{height:28px}
+.runner{font-size:1.35rem;line-height:28px;width:28px;text-align:center}
+.lane .ln{width:3.6em;font-size:.9rem}
+.target{min-height:clamp(96px,17vh,170px);padding:4px 14px}
+.ch{font-size:clamp(34px,7vh,64px);line-height:1.15}
+.bigsym{font-size:clamp(52px,11vh,100px)}
+.typing{margin-top:2px;min-height:1.6em;font-size:1rem}
+.next{padding:6px 12px;min-width:150px}
+.next .nx{font-size:1.25rem}
+.hint{min-height:50px;padding:4px 14px;font-size:1.05rem;gap:10px}
+.hint .dot{width:36px;height:36px;font-size:1.2rem}
+.kb{gap:4px}.kb-row{gap:4px}
+.kbwrap{gap:4px}
+.hands{align-items:flex-end;gap:calc(var(--k)*1.4);margin-top:0}
+.hand{flex-direction:row;align-items:flex-end;gap:6px}
+.hand .hlab{align-self:center;font-size:.9rem;white-space:nowrap}
+.palm{display:none}
+.fg[data-f=L5] .fbody,.fg[data-f=R5] .fbody{height:calc(var(--k)*.55)}
+.fg[data-f=L4] .fbody,.fg[data-f=R4] .fbody{height:calc(var(--k)*.75)}
+.fg[data-f=L3] .fbody,.fg[data-f=R3] .fbody{height:calc(var(--k)*.85)}
+.fg[data-f=L2] .fbody,.fg[data-f=R2] .fbody{height:calc(var(--k)*.75)}
+.fg[data-f=T] .fbody{height:calc(var(--k)*.45)}
+.flab{padding-top:.2em;margin:0 -6px;min-width:calc(var(--k)*.74)}
+@media (max-height:700px){.hand .hlab{display:none!important}}
+
+/* ---------- fixes ---------- */
+.zy{font-size:.68em}
+.lane .ln{width:4.6em;white-space:nowrap}
+.fgs{gap:2px}
+.fg{min-width:calc(var(--k)*1.5)}
+.flab{margin:0;text-align:center;white-space:nowrap}
+.hands{gap:calc(var(--k)*.8)}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>請開啟 JavaScript 才能使用打字小勇士。</noscript>
+<script>
+/*DATA_START*/
+const T = {"appName": "打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "hintAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}是{ㄕˋ} wyes 加{ㄐㄧㄚ}上{ㄕㄤˋ}班{ㄅㄢ}級{ㄐㄧˊ}和{ㄏㄢˋ}座{ㄗㄨㄛˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "帳{ㄓㄤˋ}號{ㄏㄠˋ}要{ㄧㄠˋ}有{ㄧㄡˇ} wyes，後{ㄏㄡˋ}面{ㄇㄧㄢˋ}接{ㄐㄧㄝ}班{ㄅㄢ}級{ㄐㄧˊ}和{ㄏㄢˋ}座{ㄗㄨㄛˋ}號{ㄏㄠˋ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "starCount": "星{ㄒㄧㄥ}星{˙ㄒㄧㄥ} %1 顆{ㄎㄜ}", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "btnStickers": "貼{ㄊㄧㄝ}紙{ㄓˇ}本{ㄅㄣˇ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "progressLabel": "第{ㄉㄧˋ} %1 個{ㄍㄜˋ}，共{ㄍㄨㄥˋ} %2 個{ㄍㄜˋ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resStars": "得{ㄉㄜˊ}到{ㄉㄠˋ} %1 顆{ㄎㄜ}星{ㄒㄧㄥ}星{˙ㄒㄧㄥ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "resSticker": "得{ㄉㄜˊ}到{ㄉㄠˋ}新{ㄒㄧㄣ}貼{ㄊㄧㄝ}紙{ㄓˇ}！", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "stickerTitle": "我{ㄨㄛˇ}的{˙ㄉㄜ}貼{ㄊㄧㄝ}紙{ㄓˇ}本{ㄅㄣˇ}", "stickerHint": "每{ㄇㄟˇ}一{ㄧˋ}關{ㄍㄨㄢ}拿{ㄋㄚˊ}到{ㄉㄠˋ} 3 顆{ㄎㄜ}星{ㄒㄧㄥ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}得{ㄉㄜˊ}到{ㄉㄠˋ}一{ㄧˋ}張{ㄓㄤ}貼{ㄊㄧㄝ}紙{ㄓˇ}！", "loading": "讀{ㄉㄨˊ}取{ㄑㄩˇ}中{ㄓㄨㄥ}…"};
+const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的練習進度嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號"};
+const WORDS_ZH = {"wl": [["爸爸", ["ㄅㄚˋ", "˙ㄅㄚ"]], ["媽媽", ["ㄇㄚ", "˙ㄇㄚ"]], ["大人", ["ㄉㄚˋ", "ㄖㄣˊ"]], ["小狗", ["ㄒㄧㄠˇ", "ㄍㄡˇ"]], ["小貓", ["ㄒㄧㄠˇ", "ㄇㄠ"]], ["太陽", ["ㄊㄞˋ", "ㄧㄤˊ"]], ["月亮", ["ㄩㄝˋ", "ㄌㄧㄤˋ"]], ["星星", ["ㄒㄧㄥ", "˙ㄒㄧㄥ"]], ["山水", ["ㄕㄢ", "ㄕㄨㄟˇ"]], ["花朵", ["ㄏㄨㄚ", "ㄉㄨㄛˇ"]], ["學校", ["ㄒㄩㄝˊ", "ㄒㄧㄠˋ"]], ["老師", ["ㄌㄠˇ", "ㄕ"]], ["同學", ["ㄊㄨㄥˊ", "ㄒㄩㄝˊ"]], ["朋友", ["ㄆㄥˊ", "ㄧㄡˇ"]], ["蘋果", ["ㄆㄧㄥˊ", "ㄍㄨㄛˇ"]], ["香蕉", ["ㄒㄧㄤ", "ㄐㄧㄠ"]], ["牛奶", ["ㄋㄧㄡˊ", "ㄋㄞˇ"]], ["米飯", ["ㄇㄧˇ", "ㄈㄢˋ"]], ["下雨", ["ㄒㄧㄚˋ", "ㄩˇ"]], ["天空", ["ㄊㄧㄢ", "ㄎㄨㄥ"]], ["白雲", ["ㄅㄞˊ", "ㄩㄣˊ"]], ["小鳥", ["ㄒㄧㄠˇ", "ㄋㄧㄠˇ"]], ["魚兒", ["ㄩˊ", "ㄦˊ"]], ["書包", ["ㄕㄨ", "ㄅㄠ"]], ["鉛筆", ["ㄑㄧㄢ", "ㄅㄧˇ"]], ["笑臉", ["ㄒㄧㄠˋ", "ㄌㄧㄢˇ"]], ["開心", ["ㄎㄞ", "ㄒㄧㄣ"]], ["快樂", ["ㄎㄨㄞˋ", "ㄌㄜˋ"]], ["唱歌", ["ㄔㄤˋ", "ㄍㄜ"]], ["跑步", ["ㄆㄠˇ", "ㄅㄨˋ"]], ["吃飯", ["ㄔ", "ㄈㄢˋ"]]], "wm": [["圖書館", ["ㄊㄨˊ", "ㄕㄨ", "ㄍㄨㄢˇ"]], ["操場", ["ㄘㄠ", "ㄔㄤˇ"]], ["教室", ["ㄐㄧㄠˋ", "ㄕˋ"]], ["黑板", ["ㄏㄟ", "ㄅㄢˇ"]], ["運動", ["ㄩㄣˋ", "ㄉㄨㄥˋ"]], ["游泳", ["ㄧㄡˊ", "ㄩㄥˇ"]], ["籃球", ["ㄌㄢˊ", "ㄑㄧㄡˊ"]], ["音樂", ["ㄧㄣ", "ㄩㄝˋ"]], ["美術", ["ㄇㄟˇ", "ㄕㄨˋ"]], ["電腦", ["ㄉㄧㄢˋ", "ㄋㄠˇ"]], ["鍵盤", ["ㄐㄧㄢˋ", "ㄆㄢˊ"]], ["滑鼠", ["ㄏㄨㄚˊ", "ㄕㄨˇ"]], ["春天", ["ㄔㄨㄣ", "ㄊㄧㄢ"]], ["夏天", ["ㄒㄧㄚˋ", "ㄊㄧㄢ"]], ["秋天", ["ㄑㄧㄡ", "ㄊㄧㄢ"]], ["冬天", ["ㄉㄨㄥ", "ㄊㄧㄢ"]], ["彩虹", ["ㄘㄞˇ", "ㄏㄨㄥˊ"]], ["森林", ["ㄙㄣ", "ㄌㄧㄣˊ"]], ["海洋", ["ㄏㄞˇ", "ㄧㄤˊ"]], ["動物", ["ㄉㄨㄥˋ", "ㄨˋ"]], ["植物", ["ㄓˊ", "ㄨˋ"]], ["爺爺", ["ㄧㄝˊ", "˙ㄧㄝ"]], ["奶奶", ["ㄋㄞˇ", "˙ㄋㄞ"]], ["家人", ["ㄐㄧㄚ", "ㄖㄣˊ"]], ["生日快樂", ["ㄕㄥ", "ㄖˋ", "ㄎㄨㄞˋ", "ㄌㄜˋ"]], ["努力", ["ㄋㄨˇ", "ㄌㄧˋ"]], ["認真", ["ㄖㄣˋ", "ㄓㄣ"]], ["勇敢", ["ㄩㄥˇ", "ㄍㄢˇ"]], ["誠實", ["ㄔㄥˊ", "ㄕˊ"]], ["讀書", ["ㄉㄨˊ", "ㄕㄨ"]]], "wh": [["環保", ["ㄏㄨㄢˊ", "ㄅㄠˇ"]], ["資源回收", ["ㄗ", "ㄩㄢˊ", "ㄏㄨㄟˊ", "ㄕㄡ"]], ["地球", ["ㄉㄧˋ", "ㄑㄧㄡˊ"]], ["科學", ["ㄎㄜ", "ㄒㄩㄝˊ"]], ["實驗", ["ㄕˊ", "ㄧㄢˋ"]], ["歷史", ["ㄌㄧˋ", "ㄕˇ"]], ["地理", ["ㄉㄧˋ", "ㄌㄧˇ"]], ["社會", ["ㄕㄜˋ", "ㄏㄨㄟˋ"]], ["自然", ["ㄗˋ", "ㄖㄢˊ"]], ["團隊合作", ["ㄊㄨㄢˊ", "ㄉㄨㄟˋ", "ㄏㄜˊ", "ㄗㄨㄛˋ"]], ["尊重", ["ㄗㄨㄣ", "ㄓㄨㄥˋ"]], ["負責", ["ㄈㄨˋ", "ㄗㄜˊ"]], ["關心", ["ㄍㄨㄢ", "ㄒㄧㄣ"]], ["感謝", ["ㄍㄢˇ", "ㄒㄧㄝˋ"]], ["畢業", ["ㄅㄧˋ", "ㄧㄝˋ"]], ["夢想", ["ㄇㄥˋ", "ㄒㄧㄤˇ"]], ["未來", ["ㄨㄟˋ", "ㄌㄞˊ"]], ["挑戰", ["ㄊㄧㄠˇ", "ㄓㄢˋ"]], ["成功", ["ㄔㄥˊ", "ㄍㄨㄥ"]], ["堅持", ["ㄐㄧㄢ", "ㄔˊ"]], ["智慧", ["ㄓˋ", "ㄏㄨㄟˋ"]], ["網路", ["ㄨㄤˇ", "ㄌㄨˋ"]], ["資訊", ["ㄗ", "ㄒㄩㄣˋ"]], ["安全", ["ㄢ", "ㄑㄩㄢˊ"]], ["密碼", ["ㄇㄧˋ", "ㄇㄚˇ"]], ["程式", ["ㄔㄥˊ", "ㄕˋ"]], ["創意", ["ㄔㄨㄤˋ", "ㄧˋ"]], ["今天天氣很好", ["ㄐㄧㄣ", "ㄊㄧㄢ", "ㄊㄧㄢ", "ㄑㄧˋ", "ㄏㄣˇ", "ㄏㄠˇ"]], ["我愛我的學校", ["ㄨㄛˇ", "ㄞˋ", "ㄨㄛˇ", "˙ㄉㄜ", "ㄒㄩㄝˊ", "ㄒㄧㄠˋ"]], ["小明在讀書", ["ㄒㄧㄠˇ", "ㄇㄧㄥˊ", "ㄗㄞˋ", "ㄉㄨˊ", "ㄕㄨ"]], ["我們去操場玩", ["ㄨㄛˇ", "˙ㄇㄣ", "ㄑㄩˋ", "ㄘㄠ", "ㄔㄤˇ", "ㄨㄢˊ"]], ["下課了", ["ㄒㄧㄚˋ", "ㄎㄜˋ", "˙ㄌㄜ"]], ["我會打字", ["ㄨㄛˇ", "ㄏㄨㄟˋ", "ㄉㄚˇ", "ㄗˋ"]]]};
+const WORDS_EN = {"wl": ["all", "ask", "dad", "sad", "fall", "flag", "glad", "salad", "has", "gas", "had", "jar", "egg", "dog", "cat", "sun", "map", "red", "pig", "hat", "cup", "bag", "fish", "book", "milk", "star", "moon", "tree", "bird", "duck", "rain", "cake", "hand", "door", "desk", "pen", "bus", "car", "box", "ten"], "wm": ["apple", "water", "school", "friend", "happy", "mother", "father", "orange", "banana", "rabbit", "window", "pencil", "teacher", "flower", "yellow", "purple", "garden", "summer", "winter", "monkey", "pizza", "tiger", "sister", "brother", "family", "animal", "number", "letter", "music", "sports"], "wh": ["i like to read books", "the sun is hot today", "we play in the park", "my cat likes milk", "please be quiet in class", "typing is fun", "good morning teacher", "i have a red apple", "she can sing very well", "let us go to school", "the bird can fly high", "i love my family"]};
+const MIX_WORDS = [["打字", ["ㄉㄚˇ", "ㄗˋ"], "typing"], ["學校", ["ㄒㄩㄝˊ", "ㄒㄧㄠˋ"], "school"], ["朋友", ["ㄆㄥˊ", "ㄧㄡˇ"], "friend"], ["蘋果", ["ㄆㄧㄥˊ", "ㄍㄨㄛˇ"], "apple"], ["老師", ["ㄌㄠˇ", "ㄕ"], "teacher"], ["月亮", ["ㄩㄝˋ", "ㄌㄧㄤˋ"], "moon"], ["太陽", ["ㄊㄞˋ", "ㄧㄤˊ"], "sun"], ["小鳥", ["ㄒㄧㄠˇ", "ㄋㄧㄠˇ"], "bird"], ["書", ["ㄕㄨ"], "book"], ["水", ["ㄕㄨㄟˇ"], "water"], ["貓", ["ㄇㄠ"], "cat"], ["狗", ["ㄍㄡˇ"], "dog"], ["魚", ["ㄩˊ"], "fish"], ["快樂", ["ㄎㄨㄞˋ", "ㄌㄜˋ"], "happy"]];
+/*DATA_END*/
+/*APP_START*/
+(function () {
+'use strict';
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const zyHTML = z => {
+  let tone = '', base = z, m;
+  if ((m = /^˙(.+)$/.exec(z))) { tone = '˙'; base = m[1]; }
+  else if ((m = /^(.+?)([ˊˇˋ])$/.exec(z))) { base = m[1]; tone = m[2]; }
+  return '<span class="zy"><span class="zb">' + esc(base) + '</span>' + (tone ? '<span class="zt' + (tone === '˙' ? ' t5' : '') + '">' + tone + '</span>' : '') + '</span>';
+};
+const zc = (c, z) => '<span class="zc">' + esc(c) + zyHTML(z) + '</span>';
+const rb = s => esc(s).replace(/([一-鿿])\{([^}]+)\}/g, (m, c, z) => zc(c, z));
+const fmt = (s, a) => s.replace(/%(\d)/g, (m, i) => (a[i - 1] === undefined ? '' : a[i - 1]));
+const R = (k, ...a) => rb(fmt(T[k] || k, a));
+const rubyChar = zc;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+const ssSet = (k, v) => { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+const jparse = (s, d) => { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } };
+
+/* ================= keyboard model ================= */
+const ZY = { '1': 'ㄅ', 'q': 'ㄆ', 'a': 'ㄇ', 'z': 'ㄈ', '2': 'ㄉ', 'w': 'ㄊ', 's': 'ㄋ', 'x': 'ㄌ', '3': 'ˇ', 'e': 'ㄍ', 'd': 'ㄎ', 'c': 'ㄏ',
+  '4': 'ˋ', 'r': 'ㄐ', 'f': 'ㄑ', 'v': 'ㄒ', '5': 'ㄓ', 't': 'ㄔ', 'g': 'ㄕ', 'b': 'ㄖ', '6': 'ˊ', 'y': 'ㄗ', 'h': 'ㄘ', 'n': 'ㄙ',
+  '7': '˙', 'u': 'ㄧ', 'j': 'ㄨ', 'm': 'ㄩ', '8': 'ㄚ', 'i': 'ㄛ', 'k': 'ㄜ', ',': 'ㄝ', '9': 'ㄞ', 'o': 'ㄟ', 'l': 'ㄠ', '.': 'ㄡ',
+  '0': 'ㄢ', 'p': 'ㄣ', ';': 'ㄤ', '-': 'ㄦ', '/': 'ㄥ' };
+const KEY_OF = {};
+Object.keys(ZY).forEach(k => { KEY_OF[ZY[k]] = k; });
+const TONES = { 'ˊ': 2, 'ˇ': 3, 'ˋ': 4, '˙': 5 };
+const FINGER = {};
+[['L5', '1qaz'], ['L4', '2wsx'], ['L3', '3edc'], ['L2', '45rtfgvb'], ['R2', '67yuhjnm'], ['R3', '8ik,'], ['R4', '9ol.'], ['R5', '0-p;/'], ['T', ' ']]
+  .forEach(([f, ks]) => { for (const k of ks) FINGER[k] = f; });
+const FN = { L5: ['fnL', 'fSmall'], L4: ['fnL', 'fRing'], L3: ['fnL', 'fMid'], L2: ['fnL', 'fIdx'], T: [null, 'fThumb'],
+  R2: ['fnR', 'fIdx'], R3: ['fnR', 'fMid'], R4: ['fnR', 'fRing'], R5: ['fnR', 'fSmall'] };
+const FCOLOR = { L5: '#ff8fab', R5: '#ff8fab', L4: '#ffb347', R4: '#ffb347', L3: '#ffd93d', R3: '#ffd93d', L2: '#7bd88f', R2: '#7bd88f', T: '#7cc6ff' };
+const KB_ROWS = ['1234567890-', 'qwertyuiop', 'asdfghjkl;', 'zxcvbnm,./'];
+
+function codeToKey(e) {
+  const c = e.code || '';
+  let m;
+  if ((m = /^Key([A-Z])$/.exec(c))) return m[1].toLowerCase();
+  if ((m = /^Digit(\d)$/.exec(c))) return m[1];
+  if ((m = /^Numpad(\d)$/.exec(c))) return m[1];
+  const map = { Minus: '-', Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Space: ' ', NumpadSubtract: '-' };
+  if (map[c]) return map[c];
+  if (!c && e.key && e.key.length === 1) { const k = e.key.toLowerCase(); if (ZY[k] || k === ' ') return k; }
+  return null;
+}
+
+/* ================= items & steps ================= */
+function sylKeys(s) {
+  const keys = []; let first = true;
+  for (const ch of s) {
+    if (KEY_OF[ch]) { keys.push({ k: KEY_OF[ch], sym: ch }); if (TONES[ch]) first = false; }
+  }
+  if (first) keys.push({ k: ' ', sym: 'ˉ' });
+  return keys;
+}
+function itemZh(text, syls) {
+  const steps = [];
+  [...text].forEach((c, ci) => sylKeys(syls[ci]).forEach((s, j) => steps.push({ k: s.k, sym: s.sym, mode: 'zh', ci, j })));
+  return { type: 'zh', text, syls, steps, len: [...text].length };
+}
+function itemEn(text) {
+  const steps = [];
+  [...text].forEach((c, ci) => steps.push({ k: c, mode: 'en', ci, j: 0 }));
+  return { type: 'en', text, steps, len: [...text].length };
+}
+function itemSym(mode, k) {
+  if (mode === 'zh') {
+    const sym = ZY[k];
+    return { type: 'sym', mode, text: sym, tone: TONES[sym] || 0, steps: [{ k, sym, mode, ci: 0, j: 0 }], len: 1 };
+  }
+  return { type: 'sym', mode, text: k.toUpperCase(), tone: 0, steps: [{ k, mode, ci: 0, j: 0 }], len: 1 };
+}
+
+/* ================= levels ================= */
+const ROWKEYS = { en: { r1: 'asdfghjkl;', r2: 'qwertyuiop', r3: 'zxcvbnm', r4: '1234567890' },
+  zh: { r1: 'asdfghjkl;', r2: 'qwertyuiop', r3: 'zxcvbnm,./', r4: '1234567890-' } };
+const LEVELS = [];
+['en', 'zh'].forEach(m => {
+  [['r1', 'lvRow1'], ['r2', 'lvRow2'], ['r3', 'lvRow3'], ['r4', m === 'en' ? 'lvRow4En' : 'lvRow4Zh']].forEach(([id, nk]) =>
+    LEVELS.push({ key: m + '.finger.' + id, mode: m, tab: 'finger', type: 'finger', nameKey: nk, keys: ROWKEYS[m][id], count: 20, rival: 0.9 }));
+  const all = ROWKEYS[m].r1 + ROWKEYS[m].r2 + ROWKEYS[m].r3 + ROWKEYS[m].r4;
+  LEVELS.push({ key: m + '.review', mode: m, tab: 'finger', type: 'review', nameKey: 'lvReview', keys: all, count: all.length, rival: 1.0 });
+  if (m === 'en') {
+    LEVELS.push({ key: 'en.word.wl', mode: m, tab: 'word', type: 'word', nameKey: 'lvEnLow', list: 'wl', count: 12, rival: 1.0 });
+    LEVELS.push({ key: 'en.word.wm', mode: m, tab: 'word', type: 'word', nameKey: 'lvEnMid', list: 'wm', count: 10, rival: 1.2 });
+    LEVELS.push({ key: 'en.word.wh', mode: m, tab: 'word', type: 'word', nameKey: 'lvEnHigh', list: 'wh', count: 5, rival: 1.5 });
+  } else {
+    LEVELS.push({ key: 'zh.word.wl', mode: m, tab: 'word', type: 'word', nameKey: 'lvWordLow', list: 'wl', count: 10, rival: 0.8 });
+    LEVELS.push({ key: 'zh.word.wm', mode: m, tab: 'word', type: 'word', nameKey: 'lvWordMid', list: 'wm', count: 10, rival: 1.0 });
+    LEVELS.push({ key: 'zh.word.wh', mode: m, tab: 'word', type: 'word', nameKey: 'lvWordHigh', list: 'wh', count: 8, rival: 1.3 });
+  }
+});
+LEVELS.push({ key: 'mix.word.mix', mode: 'mix', tab: 'word', type: 'word', nameKey: 'lvMix', pairs: 8, rival: 0.9 });
+const STK = ['🦄', '🐉', '🚀', '🌈', '🍎', '⚽', '🎈', '🎨', '🦋', '🐬', '🍓', '🌟', '🎵', '🏆', '🍀', '🐳', '🧸', '🎁', '🍭', '🚲', '🌻', '🦖', '🍦', '🛸'];
+const ANIMALS = ['🐰', '🐱', '🐶', '🦊', '🐼', '🐸', '🐥', '🐯'];
+const levelByKey = k => LEVELS.find(l => l.key === k);
+
+function genItems(L) {
+  const out = [];
+  if (L.type === 'finger' || L.type === 'review') {
+    const keys = [...L.keys]; let pool = [], last = null;
+    const nextKey = () => {
+      if (!pool.length) pool = shuffle(keys.slice());
+      let k = pool.pop();
+      if (k === last && pool.length) { pool.unshift(k); k = pool.pop(); }
+      last = k; return k;
+    };
+    while (out.length < L.count) out.push(itemSym(L.mode, nextKey()));
+    return out;
+  }
+  if (L.mode === 'en') return shuffle(WORDS_EN[L.list].slice()).slice(0, L.count).map(itemEn);
+  if (L.mode === 'zh') return shuffle(WORDS_ZH[L.list].slice()).slice(0, L.count).map(w => itemZh(w[0], w[1]));
+  shuffle(MIX_WORDS.slice()).slice(0, L.pairs).forEach(p => { out.push(itemZh(p[0], p[1])); out.push(itemEn(p[2])); });
+  return out;
+}
+
+/* ================= state ================= */
+const ST = { view: 'login', mode: 'en', tab: 'finger', sess: null, P: null, GAS: '', msg: null, reg: null, snd: true, run: null, last: null, admin: null, busy: false };
+
+function loadGas() {
+  let g = '';
+  try { g = new URLSearchParams(location.search).get('gas') || ''; } catch (e) { g = ''; }
+  if (g && /^https:\/\/script\.google\.com\/.+\/exec$/.test(g)) lsSet('typing.gas', g); else g = lsGet('typing.gas') || '';
+  ST.GAS = g;
+}
+
+/* ================= progress ================= */
+const progKey = () => 'typing.prog.' + (ST.sess ? ST.sess.account : 'guest');
+function blankProg() { return { best: {}, stk: [], animal: ANIMALS[0] }; }
+function loadProg() { const p = jparse(lsGet(progKey()), null); ST.P = p && p.best ? p : blankProg(); if (!ST.P.stk) ST.P.stk = []; if (!ST.P.animal) ST.P.animal = ANIMALS[0]; }
+function saveProgLocal() { lsSet(progKey(), JSON.stringify(ST.P)); }
+function mergeProg(a, b) {
+  const r = blankProg();
+  r.animal = (a && a.animal) || (b && b.animal) || ANIMALS[0];
+  [a, b].forEach(src => {
+    if (!src || !src.best) return;
+    Object.keys(src.best).forEach(k => {
+      const v = src.best[k], c = r.best[k];
+      if (!c || v.s > c.s || (v.s === c.s && v.a > c.a)) r.best[k] = { a: v.a, s: v.s };
+    });
+    (src.stk || []).forEach(k => { if (r.stk.indexOf(k) === -1) r.stk.push(k); });
+  });
+  return r;
+}
+const totalStars = () => Object.keys(ST.P.best).reduce((n, k) => n + (ST.P.best[k].s || 0), 0);
+async function saveProg() {
+  saveProgLocal();
+  if (!ST.sess || ST.sess.guest || !ST.GAS) return;
+  try { await api('saveProgress', { token: ST.sess.token, data: ST.P }); } catch (e) { /* ignore */ }
+}
+
+/* ================= network ================= */
+async function api(action, data) {
+  if (!ST.GAS) throw { code: 'NOGAS' };
+  let res;
+  try {
+    res = await fetch(ST.GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, data || {})) });
+  } catch (e) { throw { code: 'NET' }; }
+  try { return await res.json(); } catch (e) { throw { code: 'NET' }; }
+}
+function errHTML(code, msg) { return T['e_' + code] ? R('e_' + code) : esc(msg || ''); }
+const queueGet = () => jparse(lsGet('typing.queue'), []);
+const queueSet = q => lsSet('typing.queue', JSON.stringify(q.slice(-200)));
+async function flushQueue() {
+  if (!ST.sess || ST.sess.guest || ST.sess.role !== 'student') return;
+  let q = queueGet();
+  const mine = q.filter(x => x.account === ST.sess.account);
+  if (!mine.length) return;
+  for (const item of mine) {
+    try {
+      const r = await api('submitScore', Object.assign({}, item.data, { token: ST.sess.token }));
+      if (r.ok) q = q.filter(x => x !== item && JSON.stringify(x) !== JSON.stringify(item));
+      else if (r.code === 'UNAUTHORIZED') break;
+      else if (r.code === 'BAD_INPUT') q = q.filter(x => JSON.stringify(x) !== JSON.stringify(item));
+      else break;
+    } catch (e) { break; }
+  }
+  queueSet(q);
+}
+
+/* ================= sound ================= */
+let AC = null;
+function beep(f, d, type, v) {
+  if (!ST.snd) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.value = f; g.gain.value = v || 0.07;
+    o.connect(g); g.connect(AC.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + d); o.stop(AC.currentTime + d);
+  } catch (e) { /* ignore */ }
+}
+const sOk = () => beep(740, 0.08, 'sine', 0.05);
+const sBad = () => beep(170, 0.14, 'sawtooth', 0.05);
+const sWin = () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.25, 'triangle', 0.08), i * 130)); };
+
+/* ================= views ================= */
+const starsHTML = n => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(3 - n) + '</span></span>';
+const modeName = m => R(m === 'en' ? 'modeEn' : m === 'zh' ? 'modeZh' : 'modeMix');
+
+function vLogin() {
+  return `<div class="login card">
+    <div class="logo">⌨️🏃</div>
+    <h1>${R('loginTitle')}</h1><div class="muted">${R('tagline')}</div>
+    <form id="loginForm" autocomplete="on">
+      <div class="field"><label for="acc">${R('lblAccount')}</label>
+        <input id="acc" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" inputmode="latin" value="${esc(ST.regAcc || '')}">
+        <div class="hintline">${R('hintAccount')}</div></div>
+      <div class="field"><label for="pwd">${R('lblPassword')}</label>
+        <div class="pwrow"><input id="pwd" name="password" type="password" autocomplete="current-password" maxlength="32" inputmode="latin">
+        <button type="button" class="btn" data-act="togglePwd" data-t="pwd">${R('btnShowPwd')}</button></div></div>
+      <div id="msg">${ST.msg || ''}</div>
+      <button class="btn primary big" type="submit" ${ST.GAS ? '' : 'disabled'}>${R('btnLogin')}</button>
+    </form>
+    ${ST.GAS ? '' : `<div class="err" style="margin-top:12px"><b>${R('noGasTitle')}</b><br>${R('noGasText')}</div>`}
+    <p><button class="btn ghost" data-act="guest">${R('btnGuest')}</button></p>
+    <details class="teacher"><summary>${esc(TA.teacher)}</summary>
+      <label for="gasIn">${esc(TA.gasLabel)}</label>
+      <input id="gasIn" value="${esc(ST.GAS)}" placeholder="https://script.google.com/macros/s/…/exec">
+      <button type="button" class="btn" data-act="saveGas">${esc(TA.save)}</button>
+      <div id="gasMsg"></div></details>
+  </div>`;
+}
+function vRegister() {
+  return `<div class="login card">
+    <div class="logo">🔐</div>
+    <h1>${R('regTitle')}</h1>
+    <div class="chip" style="display:inline-block;margin:6px 0">${esc(ST.reg.account)}</div>
+    <div class="muted">${R('regHint')}</div>
+    <form id="regForm">
+      <div class="field"><label for="pw1">${R('lblPassword')}</label>
+        <div class="pwrow"><input id="pw1" type="password" autocomplete="new-password" maxlength="32">
+        <button type="button" class="btn" data-act="togglePwd" data-t="pw1">${R('btnShowPwd')}</button></div></div>
+      <div class="field"><label for="pw2">${R('lblPassword2')}</label>
+        <input id="pw2" type="password" autocomplete="new-password" maxlength="32"></div>
+      <div id="msg">${ST.msg || ''}</div>
+      <button class="btn primary big" type="submit">${R('btnRegister')}</button>
+    </form>
+    <p><button class="btn ghost" data-act="toLogin">${R('btnBackLogin')}</button></p>
+  </div>`;
+}
+function vHome() {
+  const g = ST.sess.guest;
+  const name = g ? R('guestTag') : esc(ST.sess.account);
+  return `<div class="wrap">
+    <div class="bar"><div class="chip">${name}</div><div class="chip star">⭐ ${R('starCount', totalStars())}</div><div class="grow"></div>
+      <button class="btn ghost" data-act="stickers">🎖️ ${R('btnStickers')}</button>
+      <button class="btn ghost" data-act="sound">${ST.snd ? '🔊' : '🔇'} ${R('lblSound')}</button>
+      <button class="btn ghost" data-act="logout">🚪 ${R('btnLogout')}</button></div>
+    <h1>${g ? '' : R('hello', ST.sess.account)}</h1>
+    <h2>${R('chooseMode')}</h2>
+    <div class="modes">
+      <button class="mode en" data-act="mode" data-m="en"><div class="ic">🔤</div><h2>${R('modeEn')}</h2><div class="muted">${R('modeEnDesc')}</div></button>
+      <button class="mode zh" data-act="mode" data-m="zh"><div class="ic">ㄅㄆㄇ</div><h2>${R('modeZh')}</h2><div class="muted">${R('modeZhDesc')}</div></button>
+      <button class="mode mix" data-act="mode" data-m="mix"><div class="ic">🔀</div><h2>${R('modeMix')}</h2><div class="muted">${R('modeMixDesc')}</div></button>
+    </div>
+    <div class="row" style="margin-top:18px"><b>${R('lblAnimal')}</b>
+      <div class="animals">${ANIMALS.map(a => `<button data-act="animal" data-a="${a}" class="${a === ST.P.animal ? 'on' : ''}" aria-label="${a}">${a}</button>`).join('')}</div></div>
+    <div class="tip">💡 ${R('tipShift')}</div>
+  </div>`;
+}
+function keysPreview(L) {
+  return [...L.keys].map(k => (L.mode === 'zh' ? (ZY[k] || k) : k.toUpperCase())).join(' ');
+}
+function vLevels() {
+  const m = ST.mode, list = LEVELS.filter(l => l.mode === m);
+  const tab = m === 'mix' ? 'word' : ST.tab;
+  const cards = list.filter(l => l.tab === tab).map(l => {
+    const b = ST.P.best[l.key];
+    return `<button class="lv" data-act="play" data-k="${l.key}">
+      <div class="nm">${l.type === 'review' ? '🏁' : l.type === 'finger' ? '🖐️' : '📝'} ${R(l.nameKey)}</div>
+      ${l.keys && l.type === 'finger' ? `<div class="keys">${esc(keysPreview(l))}</div>` : ''}
+      <div>${starsHTML(b ? b.s : 0)}</div>
+      <div class="muted">${b ? R('bestAcc', b.a) : R('notYet')}</div></button>`;
+  }).join('');
+  return `<div class="wrap">
+    <div class="bar"><button class="btn ghost" data-act="home">⬅️ ${R('btnBack')}</button><div class="grow"></div>
+      <div class="chip star">⭐ ${R('starCount', totalStars())}</div></div>
+    <h1>${modeName(m)}　${R('chooseLevel')}</h1>
+    ${m === 'mix' ? '' : `<div class="tabs"><button class="tab ${tab === 'finger' ? 'on' : ''}" data-act="tab" data-t="finger">🖐️ ${R('tabFinger')}</button>
+      <button class="tab ${tab === 'word' ? 'on' : ''}" data-act="tab" data-t="word">📝 ${R('tabWord')}</button></div>
+      <div class="muted" style="margin-bottom:12px">${R(tab === 'finger' ? 'descFinger' : 'descWord')}</div>`}
+    <div class="levels">${cards}</div></div>`;
+}
+function kbHTML() {
+  const rows = KB_ROWS.map((r, i) => `<div class="kb-row r${i}">${[...r].map(k =>
+    `<div class="key${k === 'f' || k === 'j' ? ' bump' : ''}" data-k="${k}" data-f="${FINGER[k]}"><span class="kz">${ZY[k]}</span><span class="kl">${k.toUpperCase()}</span></div>`).join('')}</div>`).join('');
+  return rows + `<div class="kb-row"><div class="key space" data-k=" " data-f="T"><span class="kz">${zc('空', 'ㄎㄨㄥ')}${zc('白', 'ㄅㄞˊ')}</span><span class="kl">␣ SPACE</span></div></div>`;
+}
+function handsHTML() {
+  const fg = f => `<div class="fg" data-f="${f}"><div class="fbody"></div><div class="flab">${R(FN[f][1])}</div></div>`;
+  return `<div class="hand"><div class="hlab">${R('fnL')}</div><div class="fgs">${['L5', 'L4', 'L3', 'L2', 'T'].map(fg).join('')}</div></div>
+    <div class="hand"><div class="hlab">${R('fnR')}</div><div class="fgs">${['T', 'R2', 'R3', 'R4', 'R5'].map(fg).join('')}</div></div>`;
+}
+function vPractice() {
+  const S = ST.run, L = S.L;
+  return `<div class="pr">
+    <div class="pr-top"><button class="btn ghost" data-act="quit">⬅️ ${R('quit')}</button>
+      <div class="ttl">${modeName(L.mode)}・${R(L.nameKey)}</div>
+      <button class="badge" id="modeBadge" data-act="toggleMode" aria-live="polite"></button></div>
+    <div class="track">
+      <div class="lane"><div class="ln">${R('trackMe')}</div><div class="road"><span class="runner" id="runMe">${esc(ST.P.animal)}</span><span class="flag">🏁</span></div></div>
+      <div class="lane"><div class="ln">${R('trackRival')}</div><div class="road"><span class="runner" id="runRival">${esc(S.rivalAnimal)}</span><span class="flag">🏁</span></div></div>
+    </div>
+    <div class="stage">
+      <div class="target" id="target"><div id="tline"></div><div class="typing" id="typing"></div>
+        <div class="praise" id="praise"></div><div class="wrongtip" id="wrongtip">${R('wrongTip')}</div></div>
+      <div class="next" id="next"></div>
+    </div>
+    <div class="hint" id="hint" aria-live="polite"></div>
+    <div class="kbwrap"><div class="kb" id="kb">${kbHTML()}</div><div class="hands">${handsHTML()}</div></div>
+  </div>`;
+}
+function vResult() {
+  const x = ST.last, L = x.L;
+  const next = (() => { const l = LEVELS.filter(v => v.mode === L.mode); const i = l.findIndex(v => v.key === L.key); return l[i + 1] || null; })();
+  const cmt = x.stars === 3 ? 'cmt3' : x.stars === 2 ? 'cmt2' : 'cmt1';
+  return `<div class="res card">
+    <div class="confetti" id="confetti"></div>
+    <h1>🎉 ${R('resDone')}</h1>
+    <div class="bigstars">${'★'.repeat(x.stars)}<span class="off">${'★'.repeat(3 - x.stars)}</span></div>
+    <div class="muted">${R('resStars', x.stars)}</div>
+    <div class="rank">${x.rank === 1 ? '🥇' : '🥈'} ${R('resRank', x.rank)}　${R(x.rank === 1 ? 'rank1Msg' : 'rank2Msg')}</div>
+    <div class="stats"><div class="stat">${R('resAcc')}<b>${x.acc}%</b></div><div class="stat">${R('resSpeed')}<b style="font-size:1.25rem;line-height:2">${R('resSpeedUnit', x.speed)}</b></div></div>
+    <div>${R(cmt)}</div>
+    ${x.newSticker ? `<div class="newsticker">${x.newSticker}</div><div><b>${R('resSticker')}</b></div>` : ''}
+    <div id="savemsg" class="muted" style="margin:8px 0"></div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="btn accent big" data-act="again" data-k="${L.key}">🔁 ${R('resAgain')}</button>
+      ${next ? `<button class="btn primary big" data-act="play" data-k="${next.key}">▶️ ${R('resNext')}</button>` : ''}
+      <button class="btn ghost big" data-act="levels">🏠 ${R('resMenu')}</button></div>
+  </div>`;
+}
+function vStickers() {
+  const idx = LEVELS.map(l => l.key);
+  return `<div class="wrap"><div class="bar"><button class="btn ghost" data-act="home">⬅️ ${R('btnBack')}</button></div>
+    <h1>🎖️ ${R('stickerTitle')}</h1><div class="muted">${R('stickerHint')}</div>
+    <div class="stk">${idx.map((k, i) => `<div class="${ST.P.stk.indexOf(k) === -1 ? 'off' : ''}">${STK[i % STK.length]}</div>`).join('')}</div></div>`;
+}
+function vAdmin() {
+  const a = ST.admin;
+  const rows = a ? a.accounts.map(x => `<tr><td>${esc(x.account)}</td><td>${esc(x.created)}</td>
+    <td><button class="btn" data-act="adReset" data-a="${esc(x.account)}">${esc(TA.btnReset)}</button>
+    <button class="btn" data-act="adDel" data-a="${esc(x.account)}">${esc(TA.btnDelete)}</button></td></tr>`).join('') : '';
+  return `<div class="wrap"><div class="bar"><h1 style="margin:0">🧑‍🏫 ${esc(TA.adminTitle)}</h1><div class="grow"></div>
+    <button class="btn" data-act="adRefresh">${esc(TA.btnRefresh)}</button><button class="btn" data-act="logout">${esc(TA.btnLogout)}</button></div>
+    <div class="card">
+      <div class="row spread"><b>${esc(TA.adminAccounts)}${a ? '（' + esc(fmt(TA.count, [a.accounts.length])) + '）' : ''}</b>
+        <div class="row"><span class="chip">${a ? esc(a.regOpen ? TA.regOpen : TA.regClosed) : ''}</span>
+        <button class="btn" data-act="adReg">${a ? esc(a.regOpen ? TA.btnRegToggleClose : TA.btnRegToggleOpen) : ''}</button></div></div>
+      <div id="msg">${ST.msg || ''}</div>
+      ${a && !a.accounts.length ? `<p class="muted">${esc(TA.adminNone)}</p>` : ''}
+      ${a && a.accounts.length ? `<table class="tbl"><thead><tr><th>${esc(TA.colAccount)}</th><th>${esc(TA.colCreated)}</th><th>${esc(TA.colAction)}</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+    </div></div>`;
+}
+
+function render() {
+  const app = $('#app');
+  const v = ST.view;
+  app.innerHTML = v === 'login' ? vLogin() : v === 'register' ? vRegister() : v === 'home' ? vHome() : v === 'levels' ? vLevels()
+    : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'stickers' ? vStickers() : v === 'admin' ? vAdmin() : '';
+  if (v === 'practice') update();
+  if (v === 'result') afterResult();
+  if (v === 'login') { const a = $('#acc'); if (a && !a.value) a.focus(); }
+  if (v === 'register') { const a = $('#pw1'); if (a) a.focus(); }
+  window.scrollTo(0, 0);
+}
+function go(v) { ST.view = v; ST.msg = null; render(); }
+
+/* ================= practice engine ================= */
+function startRun(key) {
+  const L = levelByKey(key);
+  const items = genItems(L);
+  const total = items.reduce((n, it) => n + it.steps.length, 0);
+  const others = ANIMALS.filter(a => a !== ST.P.animal);
+  ST.run = { L, items, total, idx: 0, si: 0, ime: 'en', started: false, t0: 0, correct: 0, wrong: 0, done: false, paused: false,
+    stepsDone: 0, unitsDone: 0, rivalPos: 0, rivalDoneAt: 0, shiftHeld: false, shiftUsed: false, timer: null,
+    rivalAnimal: others[Math.floor(Math.random() * others.length)], itemsDone: 0 };
+  ST.view = 'practice';
+  render();
+}
+function stopRun() { const S = ST.run; if (S && S.timer) { clearInterval(S.timer); S.timer = null; } }
+function curStep() { const S = ST.run; return S.items[S.idx].steps[S.si]; }
+
+function targetHTML(it, cur) {
+  if (it.type === 'sym') {
+    return `<div class="bigsym">${esc(it.text)}${it.tone ? `<small>${R('toneName' + it.tone)}</small>` : (it.mode === 'zh' && it.steps[0].k === ' ' ? `<small>${R('toneName1')}</small>` : '')}</div>`;
+  }
+  const small = it.len > 12 ? ' style="font-size:clamp(26px,5vh,42px)"' : '';
+  const chars = [...it.text].map((c, i) => {
+    const cls = i < cur.ci ? 'done' : i === cur.ci ? 'cur' : '';
+    if (it.type === 'zh') return `<span class="ch ${cls}"${small}>${rubyChar(c, it.syls[i])}</span>`;
+    return c === ' ' ? `<span class="ch sp ${cls}">&nbsp;</span>` : `<span class="ch ${cls}"${small}>${esc(c)}</span>`;
+  }).join('');
+  return `<div class="line">${chars}</div>`;
+}
+function previewHTML(it) {
+  if (!it) return '🏁';
+  if (it.type === 'zh') return [...it.text].map((c, i) => rubyChar(c, it.syls[i])).join('');
+  if (it.type === 'sym') return esc(it.text);
+  return esc(it.text);
+}
+function hintHTML(S, cur, mismatch) {
+  if (mismatch) {
+    const to = cur.mode, from = S.ime;
+    return `<span class="dot" style="--hc:#ffd23f">⇧</span><span class="kcap">Shift</span>
+      <span>${R(to === 'zh' ? 'hintShiftToZh' : 'hintShiftToEn')}</span>
+      <span class="kcap ${from === 'zh' ? 'zyk' : ''}">${from === 'zh' ? 'ㄅ' : 'A'}</span>➡️<span class="kcap ${to === 'zh' ? 'zyk' : ''}">${to === 'zh' ? 'ㄅ' : 'A'}</span>`;
+  }
+  const f = FINGER[cur.k], [hand, fin] = FN[f];
+  const who = (hand ? R(hand) : '') + R(fin);
+  let cap;
+  if (cur.k === ' ') cap = `<span class="kcap">␣</span> ${R('spaceKey')}`;
+  else if (cur.mode === 'zh') cap = `<span class="kcap zyk">${esc(cur.sym)}</span><span class="kcap">${cur.k.toUpperCase()}</span> ${R('keyWord')}`;
+  else cap = `<span class="kcap">${cur.k.toUpperCase()}</span> ${R('keyWord')}`;
+  let tip = '';
+  if (cur.mode === 'zh') {
+    const tn = cur.k === ' ' ? 1 : TONES[cur.sym] || 0;
+    if (tn) tip = `<div class="tonetip">🎵 ${R('tone' + tn + 'Tip')}</div>`;
+  }
+  return `<span class="dot" style="--hc:${FCOLOR[f]}">🖐️</span><span>${R('use')} ${who} ${R('press')}</span>${cap}${tip}`;
+}
+function update() {
+  const S = ST.run; if (!S || ST.view !== 'practice') return;
+  if (S.idx >= S.items.length) return;
+  const it = S.items[S.idx], cur = it.steps[S.si];
+  const mismatch = S.ime !== cur.mode;
+  $('#tline').innerHTML = targetHTML(it, cur);
+  // typed buffer for zhuyin
+  const tp = $('#typing');
+  if (it.type === 'zh') {
+    const buf = it.steps.filter(s => s.ci === cur.ci && s.j < cur.j).map(s => s.sym === 'ˉ' ? '' : s.sym).join('');
+    tp.innerHTML = `<span>${R('typingNow')}</span><span class="buf">${esc(buf) || '　'}</span>`;
+  } else tp.innerHTML = '';
+  if (!S.started) tp.innerHTML = '<span>👆 ' + R('startTip') + '</span>';
+  // next two
+  const n1 = S.items[S.idx + 1], n2 = S.items[S.idx + 2];
+  $('#next').innerHTML = `<div class="lab">➡️ ${R('nextLabel')}</div>
+    ${n1 ? `<div class="nx"><b>1</b><span>${previewHTML(n1)}</span></div>` : ''}${n2 ? `<div class="nx"><b>2</b><span>${previewHTML(n2)}</span></div>` : ''}
+    ${!n1 ? '<div class="nx">🏁</div>' : ''}`;
+  // hint
+  const h = $('#hint'); h.className = 'hint' + (mismatch ? ' shift' : ''); h.innerHTML = hintHTML(S, cur, mismatch);
+  // mode badge
+  const mb = $('#modeBadge');
+  mb.className = 'badge ' + S.ime;
+  mb.innerHTML = `<span class="bi">${S.ime === 'zh' ? 'ㄅ' : 'A'}</span><span>${R(S.ime === 'zh' ? 'nowZh' : 'nowEn')}</span>`;
+  // keyboard
+  const kb = $('#kb'); kb.classList.toggle('zyk', cur.mode === 'zh');
+  $$('.key').forEach(el => el.classList.toggle('tgt', !mismatch && el.dataset.k === cur.k));
+  const f = FINGER[cur.k];
+  $$('.fg').forEach(el => el.classList.toggle('on', !mismatch && el.dataset.f === f));
+  placeRunners();
+}
+function placeRunners() {
+  const S = ST.run; if (!S) return;
+  const me = Math.min(1, S.stepsDone / S.total), rv = Math.min(1, S.rivalPos / S.total);
+  const set = (id, p) => { const el = $(id); if (el) el.style.left = 'calc(' + (p * 100) + '% - ' + (p * 28) + 'px)'; };
+  set('#runMe', me); set('#runRival', rv);
+}
+function flash(id, cls, ms) { const el = $(id); if (!el) return; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
+function startClock() {
+  const S = ST.run; S.started = true; S.t0 = Date.now();
+  S.timer = setInterval(() => {
+    if (S.paused || S.done) return;
+    S.rivalPos += S.L.rival * 0.1;
+    if (!S.rivalDoneAt && S.rivalPos >= S.total) S.rivalDoneAt = Date.now();
+    placeRunners();
+  }, 100);
+}
+function toggleIme() {
+  const S = ST.run; if (!S || S.done) return;
+  S.ime = S.ime === 'zh' ? 'en' : 'zh';
+  beep(S.ime === 'zh' ? 880 : 520, 0.1, 'square', 0.04);
+  update();
+}
+function onType(k) {
+  const S = ST.run;
+  const cur = curStep();
+  if (S.ime !== cur.mode) { flash('#hint', 'shake', 300); return; }
+  if (!S.started) startClock();
+  if (k === cur.k) {
+    S.correct++; S.stepsDone++; sOk();
+    S.si++;
+    const it = S.items[S.idx];
+    if (S.si >= it.steps.length) {
+      S.unitsDone += it.len; S.itemsDone++; S.idx++; S.si = 0;
+      if (S.itemsDone % 5 === 0 && S.idx < S.items.length) {
+        const p = $('#praise'); if (p) { p.innerHTML = '🌟 ' + R('praise' + (1 + Math.floor(Math.random() * 4))); p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 900); }
+      }
+    }
+    if (S.idx >= S.items.length) { finishRun(); return; }
+    update();
+  } else {
+    S.wrong++; sBad();
+    const el = document.querySelector('.key[data-k="' + (k === ' ' ? ' ' : k) + '"]');
+    if (el) { el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 300); }
+    const w = $('#wrongtip'); if (w) { w.classList.add('show'); setTimeout(() => w.classList.remove('show'), 700); }
+  }
+}
+function onKeyDown(e) {
+  const S = ST.run;
+  if (ST.view !== 'practice' || !S || S.done) return;
+  if (e.key === 'Escape') { e.preventDefault(); showQuit(); return; }
+  if (S.paused) return;
+  if (e.key === 'Shift') { if (!e.repeat) { S.shiftHeld = true; S.shiftUsed = false; } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const act = document.activeElement;
+  if (act && act.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) { act.blur(); }
+  const k = codeToKey(e);
+  if (!k) return;
+  e.preventDefault();
+  if (S.shiftHeld) S.shiftUsed = true;
+  if (e.repeat) return;
+  onType(k);
+}
+function onKeyUp(e) {
+  const S = ST.run;
+  if (ST.view !== 'practice' || !S || S.done || S.paused) return;
+  if (e.key === 'Shift') { if (S.shiftHeld && !S.shiftUsed) toggleIme(); S.shiftHeld = false; }
+}
+function showQuit() {
+  const S = ST.run; if (!S || S.paused) return;
+  S.paused = true;
+  const o = document.createElement('div'); o.className = 'overlay'; o.id = 'quitOv';
+  o.innerHTML = `<div class="card modal"><h2>🤔 ${R('quitTitle')}</h2><div class="row" style="justify-content:center;margin-top:14px">
+    <button class="btn primary big" data-act="quitKeep">${R('quitKeep')}</button><button class="btn ghost big" data-act="quitLeave">${R('quitLeave')}</button></div></div>`;
+  document.body.appendChild(o);
+  const b = o.querySelector('[data-act=quitKeep]'); if (b) b.focus();
+}
+function closeQuit() { const o = $('#quitOv'); if (o) o.remove(); }
+
+async function finishRun() {
+  const S = ST.run; S.done = true; stopRun();
+  const secs = Math.max(1, Math.round((Date.now() - S.t0) / 1000));
+  const total = S.correct + S.wrong;
+  const acc = total ? Math.round(1000 * S.correct / total) / 10 : 0;
+  const stars = acc >= 95 ? 3 : acc >= 80 ? 2 : 1;
+  const speed = Math.round(S.unitsDone / (secs / 60));
+  const rank = S.rivalDoneAt && S.rivalDoneAt < Date.now() ? 2 : 1;
+  const L = S.L;
+  const prev = ST.P.best[L.key];
+  if (!prev || stars > prev.s || (stars === prev.s && acc > prev.a)) ST.P.best[L.key] = { a: acc, s: stars };
+  let newSticker = null;
+  if (stars === 3 && ST.P.stk.indexOf(L.key) === -1) { ST.P.stk.push(L.key); newSticker = STK[LEVELS.findIndex(l => l.key === L.key) % STK.length]; }
+  ST.last = { L, acc, stars, speed, rank, secs, newSticker, saved: ST.sess.guest ? 'guest' : 'pending' };
+  sWin();
+  setTimeout(() => { ST.view = 'result'; render(); }, 450);
+  saveProgLocal();
+  if (!ST.sess.guest) {
+    const data = { mode: L.mode === 'mix' ? 'zh' : L.mode, type: L.type, level: L.key, game: 'race', accuracy: acc, speed, stars, seconds: secs };
+    let status = 'local';
+    try {
+      const r = await api('submitScore', Object.assign({ token: ST.sess.token }, data));
+      if (r.ok) status = 'ok';
+      else if (r.code === 'UNAUTHORIZED') { status = 'local'; ST.expired = true; }
+    } catch (e) { status = 'local'; }
+    if (status !== 'ok') { const q = queueGet(); q.push({ account: ST.sess.account, data }); queueSet(q); }
+    ST.last.saved = status;
+    if (ST.view === 'result') afterResult();
+    if (status === 'ok') { saveProg(); flushQueue(); }
+  }
+}
+function afterResult() {
+  const x = ST.last; if (!x) return;
+  const m = $('#savemsg');
+  if (m) m.innerHTML = x.saved === 'ok' ? '✅ ' + R('resSaved') : x.saved === 'guest' ? '💾 ' + R('resGuest') : x.saved === 'local' ? '💾 ' + R('resLocal') : '';
+  const c = $('#confetti');
+  if (c && !c.childNodes.length && (x.rank === 1 || x.stars === 3)) {
+    const em = ['🎉', '⭐', '🎈', '✨', '🌟', '🎊'];
+    for (let i = 0; i < 22; i++) { const s = document.createElement('span'); s.textContent = em[i % em.length]; s.style.left = (Math.random() * 95) + '%'; s.style.animationDelay = (Math.random() * 0.8) + 's'; c.appendChild(s); }
+  }
+}
+
+/* ================= auth flows ================= */
+async function startSession(r, account) {
+  ST.sess = { account: r.account || account, token: r.token, role: r.role, guest: false };
+  ssSet('typing.sess', JSON.stringify(ST.sess));
+  if (r.role === 'admin') { ST.admin = null; go('admin'); loadAdmin(); return; }
+  loadProg();
+  try {
+    const pr = await api('loadProgress', { token: ST.sess.token });
+    if (pr && pr.ok && pr.data) { ST.P = mergeProg(ST.P, pr.data); saveProgLocal(); }
+  } catch (e) { /* offline ok */ }
+  go('home');
+  saveProg(); flushQueue();
+}
+async function doLogin(acc, pwd) {
+  if (ST.busy) return; ST.busy = true;
+  const msg = $('#msg'); if (msg) msg.innerHTML = '<div class="muted">' + R('loggingIn') + '</div>';
+  try {
+    const r = await api('login', { account: acc, password: pwd });
+    if (r.ok) { await startSession(r, acc); }
+    else if (r.code === 'NEED_REGISTER') { ST.reg = { account: acc.trim().toLowerCase() }; go('register'); }
+    else { ST.msg = '<div class="err">' + errHTML(r.code, r.msg) + '</div>'; render(); const a = $('#acc'); if (a) a.value = acc; }
+  } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); const a = $('#acc'); if (a) a.value = acc; }
+  ST.busy = false;
+}
+async function doRegister(p1, p2) {
+  if (ST.busy) return;
+  if (p1 !== p2) { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + R('pwdNotSame') + '</div>'; return; }
+  ST.busy = true;
+  try {
+    const r = await api('register', { account: ST.reg.account, password: p1 });
+    if (r.ok) await startSession(r, ST.reg.account);
+    else { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + errHTML(r.code, r.msg) + '</div>'; }
+  } catch (e) { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  ST.busy = false;
+}
+function logout(msg) {
+  stopRun(); ST.run = null; closeQuit();
+  ST.sess = null; ssSet('typing.sess', null); ST.P = null; ST.admin = null; ST.regAcc = '';
+  ST.msg = msg || null; ST.view = 'login'; render();
+}
+async function loadAdmin() {
+  try {
+    const r = await api('adminList', { token: ST.sess.token });
+    if (r.ok) { ST.admin = r; ST.msg = null; }
+    else if (r.code === 'UNAUTHORIZED') { logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>'); return; }
+    else ST.msg = '<div class="err">' + esc(r.msg || '') + '</div>';
+  } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  if (ST.view === 'admin') render();
+}
+async function adminCall(action, data, okMsg) {
+  try {
+    const r = await api(action, Object.assign({ token: ST.sess.token }, data));
+    if (r.ok) { await loadAdmin(); ST.msg = okMsg ? '<div class="okmsg">' + esc(okMsg) + '</div>' : null; render(); }
+    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+    else { ST.msg = '<div class="err">' + esc(r.msg || r.code) + '</div>'; render(); }
+  } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); }
+}
+
+/* ================= events ================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  switch (a) {
+    case 'togglePwd': { const i = $('#' + el.dataset.t); if (!i) break; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.innerHTML = R(show ? 'btnHidePwd' : 'btnShowPwd'); break; }
+    case 'guest': ST.sess = { account: 'guest', token: null, role: 'student', guest: true }; loadProg(); go('home'); break;
+    case 'saveGas': {
+      const v = ($('#gasIn').value || '').trim(); const m = $('#gasMsg');
+      if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)) { m.innerHTML = '<div class="err">' + esc(TA.gasBad) + '</div>'; break; }
+      ST.GAS = v; lsSet('typing.gas', v); m.innerHTML = '<div class="okmsg">' + esc(TA.gasSaved) + '</div>'; setTimeout(render, 700); break;
+    }
+    case 'toLogin': go('login'); break;
+    case 'logout': logout(); break;
+    case 'sound': ST.snd = !ST.snd; lsSet('typing.snd', ST.snd ? '1' : '0'); render(); break;
+    case 'stickers': go('stickers'); break;
+    case 'home': go('home'); break;
+    case 'animal': ST.P.animal = el.dataset.a; saveProg(); render(); break;
+    case 'mode': ST.mode = el.dataset.m; ST.tab = 'finger'; go('levels'); break;
+    case 'tab': ST.tab = el.dataset.t; render(); break;
+    case 'levels': go('levels'); break;
+    case 'play': case 'again': startRun(el.dataset.k); break;
+    case 'quit': showQuit(); break;
+    case 'quitKeep': closeQuit(); if (ST.run) ST.run.paused = false; break;
+    case 'quitLeave': closeQuit(); stopRun(); ST.run = null; go('levels'); break;
+    case 'toggleMode': el.blur(); toggleIme(); break;
+    case 'adRefresh': loadAdmin(); break;
+    case 'adReg': adminCall('adminRegistration', { open: !ST.admin.regOpen }); break;
+    case 'adReset': { const acc = el.dataset.a; const p = window.prompt(fmt(TA.promptNewPwd, [acc])); if (p) adminCall('adminResetPassword', { account: acc, newPassword: p }, TA.resetOk); break; }
+    case 'adDel': {
+      const acc = el.dataset.a;
+      if (!window.confirm(fmt(TA.confirmDelete, [acc]))) break;
+      const clr = window.confirm(TA.confirmClearProg);
+      adminCall('adminDelete', { account: acc, clearProgress: clr }, TA.deleteOk); break;
+    }
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'loginForm') doLogin($('#acc').value, $('#pwd').value);
+  else if (e.target.id === 'regForm') doRegister($('#pw1').value, $('#pw2').value);
+});
+document.addEventListener('keydown', onKeyDown);
+document.addEventListener('keyup', onKeyUp);
+window.addEventListener('blur', () => { const S = ST.run; if (S) { S.shiftHeld = false; } });
+
+/* ================= boot ================= */
+function boot() {
+  document.title = '打字小勇士';
+  ST.snd = lsGet('typing.snd') !== '0';
+  loadGas();
+  const s = jparse(ssGet('typing.sess'), null);
+  if (s && s.token && s.account) {
+    ST.sess = s;
+    if (s.role === 'admin') { ST.view = 'admin'; render(); loadAdmin(); return; }
+    loadProg(); ST.view = 'home'; render(); flushQueue(); return;
+  }
+  render();
+}
+window.__typing = { ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey };
+boot();
+})();
+/*APP_END*/
+
+</script>
+</body>
+</html>
