@@ -552,11 +552,6 @@ function vLogin() {
     </form>
     ${ST.GAS ? '' : `<div class="err" style="margin-top:12px"><b>${R('noGasTitle')}</b><br>${R('noGasText')}</div>`}
     <p><button class="btn ghost" data-act="guest">${R('btnGuest')}</button></p>
-    <details class="teacher"><summary>${esc(TA.teacher)}</summary>
-      <label for="gasIn">${esc(TA.gasLabel)}</label>
-      <input id="gasIn" value="${esc(ST.GAS)}" placeholder="https://script.google.com/macros/s/…/exec">
-      <button type="button" class="btn" data-act="saveGas">${esc(TA.save)}</button>
-      <div id="gasMsg"></div></details>
   </div>`;
 }
 function vRegister() {
@@ -689,7 +684,12 @@ function vAdmin() {
       <div id="msg">${ST.msg || ''}</div>
       ${a && !a.accounts.length ? `<p class="muted">${esc(TA.adminNone)}</p>` : ''}
       ${a && a.accounts.length ? `<table class="tbl"><thead><tr><th>${esc(TA.colAccount)}</th><th>${esc(TA.colCreated)}</th><th>${esc(TA.colAction)}</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
-    </div></div>`;
+    </div>
+    <div class="card" style="margin-top:16px"><b>${esc(TA.teacher)}</b>
+      <div class="field"><label for="gasIn">${esc(TA.gasLabel)}</label>
+        <input id="gasIn" value="${esc(ST.GAS)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
+      <button type="button" class="btn" data-act="saveGas">${esc(TA.save)}</button>
+      <div id="gasMsg"></div></div></div>`;
 }
 
 function render() {
@@ -977,7 +977,7 @@ document.addEventListener('click', e => {
     case 'saveGas': {
       const v = ($('#gasIn').value || '').trim(); const m = $('#gasMsg');
       if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)) { m.innerHTML = '<div class="err">' + esc(TA.gasBad) + '</div>'; break; }
-      ST.GAS = v; lsSet('typing.gas', v); m.innerHTML = '<div class="okmsg">' + esc(TA.gasSaved) + '</div>'; setTimeout(render, 700); break;
+      ST.GAS = v; lsSet('typing.gas', v); logout('<div class="okmsg">' + esc(TA.gasSaved) + '</div>'); break;
     }
     case 'toLogin': go('login'); break;
     case 'logout': logout(); break;
