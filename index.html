@@ -401,6 +401,10 @@ body.noanim .c3d,body.noanim .lv,body.noanim .tcard{animation:none}
 .pr{perspective:1400px}
 .kbwrap{transform:rotateX(12deg);transform-origin:50% 0}
 .wrap{max-width:1240px}
+/* 3D 容器本身不接收點擊（否則外層方框會擋在「較遠」的卡片前面），只讓卡片接收 */
+.scene,.wall,.w3d,.hstack{pointer-events:none}
+.wall>*,.w3d>*,.hstack>*{pointer-events:auto}
+.wall>.hstack{pointer-events:none}
 .levels.w3d,.ttlgrid.w3d{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .hwall{height:clamp(420px,70vh,620px)}
 @media (max-width:900px){
