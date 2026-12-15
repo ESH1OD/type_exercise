@@ -781,7 +781,7 @@ function vHome() {
   return `<div class="wrap wide">
     <div class="bar"><div class="chip">${g ? R('guestTag') : R('hello', ST.sess.account)}</div><div class="grow"></div>
       <button class="btn ghost" data-act="sound">${ST.snd ? '🔊' : '🔇'} ${R('lblSound')}</button>
-      <button class="btn ghost" data-act="logout">🚪 ${R('btnLogout')}</button></div>
+      <button class="btn ghost" data-act="logout">🚪 ${R(g ? 'btnBackLogin' : 'btnLogout')}</button></div>
     <div class="scene"><div class="wall hwall">
       ${card('tall t3', TF.fl, 0, '#ffd9b8', 'mode', 'data-m="zh"', 'ㄅㄆㄇ', R('modeZh'), R('modeZhDesc'))}
       <div class="hstack">
