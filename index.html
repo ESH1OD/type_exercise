@@ -441,6 +441,19 @@ body.noanim .c3d,body.noanim .lv,body.noanim .tcard{animation:none}
   .pnl{transform:none!important}
   .next.pnl{flex-direction:row}
 }
+
+/* ================= 登入頁：加寬、立體晃動 ================= */
+.lscene .wall{transform:rotateY(calc(var(--mx,0)*7deg)) rotateX(calc(var(--my,0)*-5deg))}
+.login{width:min(94vw,780px);max-width:780px;border-radius:28px;background:linear-gradient(160deg,#fff 0%,#e8f1ff 100%);
+  box-shadow:0 10px 0 rgba(39,50,74,.16),0 28px 40px rgba(39,50,74,.2);position:relative;
+  animation:cin .7s cubic-bezier(.2,.8,.2,1) backwards,sway 6s ease-in-out .7s infinite}
+.login::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(39,50,74,.2);border-radius:22px;pointer-events:none}
+.login h1{text-wrap:balance}
+.login .logo{display:inline-block;margin-top:6px;animation:lbob 2.4s ease-in-out infinite}
+@keyframes lbob{50%{transform:translateY(-5px)}}
+@keyframes sway{0%,100%{transform:rotateY(-2.5deg) rotateX(1deg) translateY(0)}50%{transform:rotateY(2.5deg) rotateX(-1deg) translateY(-8px)}}
+body.noanim .login{animation:sway 6s ease-in-out infinite}
+@media (max-width:900px){.lscene .wall{transform:none}.login{animation:none}}
 </style>
 </head>
 <body>
@@ -910,6 +923,7 @@ function render() {
   ST.lastView = v;
   app.innerHTML = v === 'login' ? vLogin() : v === 'register' ? vRegister() : v === 'home' ? vHome() : v === 'levels' ? vLevels()
     : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'titles' ? vTitles() : v === 'admin' ? vAdmin() : '';
+  if (v === 'login' || v === 'register') app.innerHTML = '<div class="scene lscene"><div class="wall">' + app.innerHTML + '</div></div>';
   if (v === 'practice') update();
   if (v === 'result') afterResult();
   if (v === 'login') { const a = $('#acc'); if (a && !a.value) a.focus(); }
