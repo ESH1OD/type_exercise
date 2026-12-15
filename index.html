@@ -482,6 +482,8 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
   .tbl.rep tr{break-inside:avoid}
   .repsum{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.plate .tt .pi{font-size:1.2em;line-height:1}
+.login .ver{font-size:.8rem;color:#9aa5c4;margin-top:-6px}
 </style>
 </head>
 <body>
@@ -785,6 +787,7 @@ function vLogin() {
     </form>
     ${ST.GAS ? '' : `<div class="err" style="margin-top:12px"><b>${R('noGasTitle')}</b><br>${R('noGasText')}</div>`}
     <p><button class="btn ghost" data-act="guest">${R('btnGuest')}</button></p>
+    <div class="ver">版本 2026.12.16-a</div>
   </div>`;
 }
 function vRegister() {
@@ -806,7 +809,7 @@ function vRegister() {
   </div>`;
 }
 function lvPlate(L) {
-  return '<div class="plate"><div class="tt">' + rb(L.r.n) + '<span class="lvtag">Lv.' + L.lv + '</span></div>' +
+  return '<div class="plate"><div class="tt"><span class="pi">' + L.r.i + '</span>' + rb(L.r.n) + '<span class="lvtag">Lv.' + L.lv + '</span></div>' +
     '<div class="xpbar"><i style="width:' + L.pct + '%"></i></div>' +
     '<div class="xpline"><b>' + R('lvXp') + ' <span class="xpnum">' + L.xp + '</span></b>' + (L.to === null ? '' : ' / ' + L.to) + '</div></div>';
 }
@@ -831,7 +834,7 @@ function vHome() {
         ${card('', TF.nl, 0.1, '#cfe3ff', 'mode', 'data-m="en"', '🔤', R('modeEn'), R('modeEnDesc'))}
         ${card('', TF.nl, 0.15, '#cdf3da', 'mode', 'data-m="mix"', '🔀', R('modeMix'), R('modeMixDesc'))}
       </div>
-      <div class="hero"><div class="glow"></div><div class="pet">${g ? esc(ST.P.animal) : L.r.i}</div><div class="shd"></div>${g
+      <div class="hero"><div class="glow"></div><div class="pet">${esc(ST.P.animal)}</div><div class="shd"></div>${g
         ? `<div class="plate guestplate"><div class="tt">🔒 ${R('guestNeedLogin')}</div><button class="btn primary" data-act="logout">${R('btnGoLogin')}</button></div>`
         : lvPlate(L)}</div>
       <div class="hstack">
@@ -1372,6 +1375,11 @@ document.addEventListener('click', e => {
       const i = (ANIMALS.indexOf(ST.P.animal) + 1) % ANIMALS.length;
       ST.P.animal = ANIMALS[i]; saveProg();
       const art = el.querySelector('.art'); if (art) art.textContent = ST.P.animal;
+      const pet = $('.hero .pet');
+      if (pet) {
+        pet.textContent = ST.P.animal;
+        if (pet.animate) pet.animate([{ transform: 'scale(.3) rotate(-18deg)' }, { transform: 'scale(1.2) rotate(6deg)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+      }
       break;
     }
     case 'noticeOk': closeNotice(); break;
