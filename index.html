@@ -75,6 +75,8 @@ h2{font-size:1.5rem}
 .lvchip .lx em{font-style:normal;color:var(--ok);margin-left:4px}
 .lvchip.sm{padding:0 12px 0 6px;font-size:.95rem;gap:6px}
 .lvchip.sm .li{font-size:1.25rem}
+.lvchip.sm .lt{display:none}
+.pr-top .ttl{min-width:220px}
 .lvtag{display:inline-block;background:var(--primary);color:#fff;border-radius:10px;padding:0 8px;font-weight:900;font-size:.85em;line-height:1.5}
 .xpbar{position:relative;height:18px;background:#e7ebf6;border:3px solid var(--line);border-radius:999px;overflow:hidden}
 .xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd93d,#ff8a3d);transition:width .9s ease}
@@ -335,6 +337,82 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:1rem}
 .fg{min-width:calc(var(--k)*1.5)}
 .flab{margin:0;text-align:center;white-space:nowrap}
 .hands{gap:calc(var(--k)*.8)}
+
+/* ================= depth scene（景深舞台）================= */
+#app{position:relative;z-index:1}
+#bg,#fg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#bg{z-index:0}#fg{z-index:2}
+.bgi{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);line-height:1;opacity:var(--o,.9);filter:blur(var(--b,0px));
+  transform:translate3d(calc(var(--mx,0)*var(--d)*1px),calc(var(--my,0)*var(--d)*1px),0);transition:transform .3s ease-out}
+.bgi.bk{width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--c),rgba(255,255,255,0) 70%)}
+body[data-view=practice] #fg{display:none}
+.scene{perspective:1200px;perspective-origin:50% 35%;width:100%}
+.wall,.w3d{position:relative;transform-style:preserve-3d;transform:rotateY(calc(var(--mx,0)*3deg)) rotateX(calc(var(--my,0)*-2deg));transition:transform .3s ease-out}
+.wrap.wide{max-width:1240px}
+.hwall{display:grid;grid-template-columns:1.1fr .95fr 1.15fr .95fr 1.1fr;gap:clamp(8px,1.6vw,22px);align-items:stretch;height:clamp(390px,64vh,580px);margin-top:4px}
+.hstack{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px);transform-style:preserve-3d;min-height:0}
+.hstack>.c3d{flex:1}
+.c3d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:10px 8px;min-height:0;overflow:hidden;cursor:pointer;
+  border:4px solid var(--line);border-radius:24px;background:linear-gradient(160deg,#fff 0%,var(--cc,#e3efff) 100%);
+  box-shadow:0 9px 0 rgba(39,50,74,.16),0 24px 30px rgba(39,50,74,.2);transform:var(--tf,none);
+  transition:transform .25s,box-shadow .25s;animation:cin .7s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards}
+.c3d::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(39,50,74,.25);border-radius:18px;pointer-events:none}
+.c3d::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 5px,rgba(255,255,255,.4) 5px 6px)}
+.c3d:hover,.c3d:focus-visible{transform:var(--tf,none) translateY(-8px) scale(1.04);box-shadow:0 16px 0 rgba(39,50,74,.14),0 34px 40px rgba(39,50,74,.26)}
+.c3d .art{font-size:clamp(38px,7.5vh,78px);line-height:1.1;filter:drop-shadow(0 4px 0 rgba(39,50,74,.18))}
+.c3d.tall .art{font-size:clamp(60px,13vh,128px)}
+.c3d .art.t3{font-size:clamp(30px,6vh,58px);letter-spacing:.04em;font-weight:900}
+.c3d .ct{font-weight:900;font-size:clamp(1rem,2.3vh,1.45rem);line-height:1.3}
+.c3d .cd{font-size:clamp(.78rem,1.7vh,.95rem);color:var(--ink2);font-weight:700;line-height:1.35;padding:0 4px}
+.c3d.lock{background:linear-gradient(160deg,#f4f5fa 0%,#d9deee 100%)}
+.lkw{position:relative;display:inline-block;filter:grayscale(1) opacity(.65)}
+.lkw em{position:absolute;right:-.2em;bottom:-.1em;font-style:normal;font-size:.5em}
+@keyframes cin{from{opacity:0;transform:translateZ(-600px) translateY(60px)}}
+body.noanim .c3d,body.noanim .lv,body.noanim .tcard{animation:none}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:0;transform:translateZ(40px)}
+.hero .glow{position:absolute;left:11%;right:11%;top:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff7cf 0,rgba(255,247,207,0) 68%)}
+.hero .pet{position:relative;font-size:clamp(96px,24vh,210px);line-height:1;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 12px 0 rgba(39,50,74,.14))}
+.hero .shd{width:52%;height:16px;border-radius:50%;background:rgba(39,50,74,.24);filter:blur(4px);margin-top:-6px}
+.hero .gn{font-size:.85rem;text-align:center}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.plate{position:relative;width:100%;background:#fff;border:4px solid var(--line);border-radius:20px;padding:8px 12px;text-align:center;box-shadow:var(--shadow);transform:translateZ(30px)}
+.plate .tt{font-size:clamp(1.1rem,2.6vh,1.5rem);font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.plate .xpbar{margin:5px 0}
+.plate .xpline{font-weight:700;color:var(--ink2);font-size:.95rem}
+/* 關卡牆／頭銜牆：依左右位置自動傾斜，越外側越遠 */
+.w3d>*{transform:rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .25s,box-shadow .25s;animation:cin .6s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards}
+.w3d>*:hover{transform:rotateY(0deg) translateZ(40px) scale(1.05)}
+.lv{background:linear-gradient(160deg,#fff,#e8f1ff);position:relative}
+.lv::before{content:"";position:absolute;inset:5px;border:2px dashed rgba(39,50,74,.2);border-radius:15px;pointer-events:none}
+/* 通知框（升級／換頭銜） */
+.overlay.notice{background:rgba(20,30,60,.6);perspective:1000px}
+.np{position:relative;width:min(92vw,520px);text-align:center;padding:20px 24px 26px;border:5px solid var(--line);border-radius:28px;background:linear-gradient(160deg,#fff,#e4eeff);
+  box-shadow:0 0 0 6px rgba(79,124,255,.35),0 16px 0 rgba(39,50,74,.2),0 0 70px rgba(79,124,255,.6);transform:rotateX(7deg) rotateY(-7deg);animation:npin .6s cubic-bezier(.2,1.2,.3,1) backwards}
+.np::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(79,124,255,.55);border-radius:20px;pointer-events:none}
+.np .nh{display:flex;align-items:center;justify-content:center;gap:12px}
+.np .ni{display:grid;place-items:center;width:52px;height:52px;border:3px solid var(--line);border-radius:14px;background:#fff3b0;font-size:1.8rem}
+.np .nt{padding:4px 22px;border:3px solid var(--line);border-radius:12px;background:#fff;font-weight:900;font-size:1.6rem;letter-spacing:.15em}
+.np .nb{margin:16px 0 14px;font-size:1.5rem;font-weight:800;line-height:1.6}
+.np .nb .nbig{display:block;font-size:4rem;line-height:1.2;animation:bob 1.6s ease-in-out infinite}
+.np .nok{width:72px;height:72px;border:4px solid var(--line);border-radius:18px;background:var(--ok);color:#fff;font-size:2.4rem;font-weight:900;box-shadow:var(--shadow);line-height:1}
+.np .nok:hover{transform:translateY(-2px)}
+@keyframes npin{from{opacity:0;transform:translateZ(-500px) rotateX(40deg) scale(.6)}}
+/* 練習畫面：鍵盤微微前傾，增加立體感 */
+.pr{perspective:1400px}
+.kbwrap{transform:rotateX(12deg);transform-origin:50% 0}
+.wrap{max-width:1240px}
+.levels.w3d,.ttlgrid.w3d{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.hwall{height:clamp(420px,70vh,620px)}
+@media (max-width:900px){
+  .scene{perspective:none}
+  .wall,.w3d,.w3d>*,.hero,.plate{transform:none!important}
+  .hwall{grid-template-columns:1fr 1fr;height:auto}
+  .hero{grid-column:1/-1;order:-1;min-height:260px}
+  .hstack{display:contents}
+  .c3d{transform:none!important;min-height:150px}
+  .c3d.tall{min-height:200px}
+  .kbwrap{transform:none}
+}
 </style>
 </head>
 <body>
@@ -342,7 +420,7 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:1rem}
 <noscript>請開啟 JavaScript 才能使用打字小勇士。</noscript>
 <script>
 /*DATA_START*/
-const T = {"loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "hintAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}是{ㄕˋ} wyes 加{ㄐㄧㄚ}上{ㄕㄤˋ}班{ㄅㄢ}級{ㄐㄧˊ}和{ㄏㄢˋ}座{ㄗㄨㄛˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "帳{ㄓㄤˋ}號{ㄏㄠˋ}要{ㄧㄠˋ}有{ㄧㄡˇ} wyes，後{ㄏㄡˋ}面{ㄇㄧㄢˋ}接{ㄐㄧㄝ}班{ㄅㄢ}級{ㄐㄧˊ}和{ㄏㄢˋ}座{ㄗㄨㄛˋ}號{ㄏㄠˋ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "lvMy": "我{ㄨㄛˇ}的{˙ㄉㄜ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "lvLabel": "等{ㄉㄥˇ}級{ㄐㄧˊ}", "lvXp": "經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvNeed": "再{ㄗㄞˋ}得{ㄉㄜˊ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}就{ㄐㄧㄡˋ}升{ㄕㄥ}級{ㄐㄧˊ}囉{ㄌㄨㄛ}！", "lvMax": "已{ㄧˇ}經{ㄐㄧㄥ}滿{ㄇㄢˇ}級{ㄐㄧˊ}，你{ㄋㄧˇ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}！", "resGain": "這{ㄓㄜˋ}次{ㄘˋ}得{ㄉㄜˊ}到{ㄉㄠˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvUp": "升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！", "lvEvolve": "換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！", "btnTitles": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesTitle": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesHint": "多{ㄉㄨㄛ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}、多{ㄉㄨㄛ}得{ㄉㄜˊ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}解{ㄐㄧㄝˇ}鎖{ㄙㄨㄛˇ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}！", "titleNeed": "要{ㄧㄠˋ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "titleStart": "一{ㄧ}開{ㄎㄞ}始{ㄕˇ}就{ㄐㄧㄡˋ}有{ㄧㄡˇ}", "titleNow": "目{ㄇㄨˋ}前{ㄑㄧㄢˊ}"};
+const T = {"loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "hintAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}是{ㄕˋ} wyes 加{ㄐㄧㄚ}上{ㄕㄤˋ}班{ㄅㄢ}級{ㄐㄧˊ}和{ㄏㄢˋ}座{ㄗㄨㄛˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "帳{ㄓㄤˋ}號{ㄏㄠˋ}要{ㄧㄠˋ}有{ㄧㄡˇ} wyes，後{ㄏㄡˋ}面{ㄇㄧㄢˋ}接{ㄐㄧㄝ}班{ㄅㄢ}級{ㄐㄧˊ}和{ㄏㄢˋ}座{ㄗㄨㄛˋ}號{ㄏㄠˋ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "lvMy": "我{ㄨㄛˇ}的{˙ㄉㄜ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "lvLabel": "等{ㄉㄥˇ}級{ㄐㄧˊ}", "lvXp": "經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvNeed": "再{ㄗㄞˋ}得{ㄉㄜˊ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}就{ㄐㄧㄡˋ}升{ㄕㄥ}級{ㄐㄧˊ}囉{ㄌㄨㄛ}！", "lvMax": "已{ㄧˇ}經{ㄐㄧㄥ}滿{ㄇㄢˇ}級{ㄐㄧˊ}，你{ㄋㄧˇ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}！", "resGain": "這{ㄓㄜˋ}次{ㄘˋ}得{ㄉㄜˊ}到{ㄉㄠˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvUp": "升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！", "lvEvolve": "換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！", "btnTitles": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesTitle": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesHint": "多{ㄉㄨㄛ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}、多{ㄉㄨㄛ}得{ㄉㄜˊ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}解{ㄐㄧㄝˇ}鎖{ㄙㄨㄛˇ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}！", "titleNeed": "要{ㄧㄠˋ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "titleStart": "一{ㄧ}開{ㄎㄞ}始{ㄕˇ}就{ㄐㄧㄡˋ}有{ㄧㄡˇ}", "titleNow": "目{ㄇㄨˋ}前{ㄑㄧㄢˊ}", "noticeTitle": "通{ㄊㄨㄥ}知{ㄓ}", "noticeUp": "【升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！】", "noticeEvo": "【換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！】", "nextTitle": "下{ㄒㄧㄚˋ}一{ㄧˊ}個{ㄍㄜˋ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "nextLeft": "還{ㄏㄞˊ}差{ㄔㄚ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "nextMax": "你{ㄋㄧˇ}已{ㄧˇ}經{ㄐㄧㄥ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}囉{ㄌㄨㄛ}！", "titlesDesc": "看{ㄎㄢˋ}看{ㄎㄢˋ}有{ㄧㄡˇ}哪{ㄋㄚˇ}些{ㄒㄧㄝ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "tapSwitch": "點{ㄉㄧㄢˇ}一{ㄧˋ}下{ㄒㄧㄚˋ}換{ㄏㄨㄢˋ}一{ㄧ}隻{ㄓ}"};
 const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colLevel": "等級／頭銜", "colXp": "經驗", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的等級與經驗嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號"};
 /* 等級與頭銜：每個頭銜分 3 級（總等級 Lv.1～27），最後的「打字大王」是 Lv.28。min 要和後端 REALMS 一致 */
 const LV = [
@@ -658,25 +736,37 @@ function vRegister() {
     <p><button class="btn ghost" data-act="toLogin">${R('btnBackLogin')}</button></p>
   </div>`;
 }
+function lvPlate(L) {
+  return '<div class="plate"><div class="tt">' + rb(L.r.n) + '<span class="lvtag">Lv.' + L.lv + '</span></div>' +
+    '<div class="xpbar"><i style="width:' + L.pct + '%"></i></div>' +
+    '<div class="xpline"><b>' + R('lvXp') + ' <span class="xpnum">' + L.xp + '</span></b>' + (L.to === null ? '' : ' / ' + L.to) + '</div></div>';
+}
 function vHome() {
   const g = ST.sess.guest;
-  const name = g ? R('guestTag') : esc(ST.sess.account);
-  const L = lvInfo(ST.P.xp);
-  return `<div class="wrap">
-    <div class="bar"><div class="chip">${name}</div><div class="grow"></div>
-      <button class="btn ghost" data-act="titles">🏅 ${R('btnTitles')}</button>
+  const L = lvInfo(ST.P.xp), nx = LV[L.idx + 1];
+  const TF = { fl: 'translateZ(-130px) rotateY(26deg)', nl: 'translateZ(-45px) rotateY(15deg)', nr: 'translateZ(-45px) rotateY(-15deg)', fr: 'translateZ(-130px) rotateY(-26deg)' };
+  const card = (cls, tf, dl, cc, act, attrs, art, title, desc) =>
+    `<button class="c3d ${cls}" style="--tf:${tf};--dl:${dl}s;--cc:${cc}" data-act="${act}" ${attrs}><div class="art${cls.indexOf('t3') > -1 ? ' t3' : ''}">${art}</div><div class="ct">${title}</div><div class="cd">${desc}</div></button>`;
+  const farR = nx
+    ? card('tall lock', TF.fr, 0.3, '#d9deee', 'titles', '', `<span class="lkw">${nx.i}<em>🔒</em></span>`, R('nextTitle'), rb(nx.n) + '<br>' + R('nextLeft', nx.min - L.xp))
+    : card('tall', TF.fr, 0.3, '#fff0b3', 'titles', '', '👑', R('lvMax'), R('nextMax'));
+  return `<div class="wrap wide">
+    <div class="bar"><div class="chip">${g ? R('guestTag') : R('hello', ST.sess.account)}</div><div class="grow"></div>
       <button class="btn ghost" data-act="sound">${ST.snd ? '🔊' : '🔇'} ${R('lblSound')}</button>
       <button class="btn ghost" data-act="logout">🚪 ${R('btnLogout')}</button></div>
-    <h1>${g ? '' : R('hello', ST.sess.account)}</h1>
-    <div class="card pcard"><div class="muted">${R('lvMy')}</div>${lvBlock(L, L.pct)}${g ? `<div class="muted" style="margin-top:6px">${R('resGuest')}</div>` : ''}</div>
-    <h2>${R('chooseMode')}</h2>
-    <div class="modes">
-      <button class="mode en" data-act="mode" data-m="en"><div class="ic">🔤</div><h2>${R('modeEn')}</h2><div class="muted">${R('modeEnDesc')}</div></button>
-      <button class="mode zh" data-act="mode" data-m="zh"><div class="ic">ㄅㄆㄇ</div><h2>${R('modeZh')}</h2><div class="muted">${R('modeZhDesc')}</div></button>
-      <button class="mode mix" data-act="mode" data-m="mix"><div class="ic">🔀</div><h2>${R('modeMix')}</h2><div class="muted">${R('modeMixDesc')}</div></button>
-    </div>
-    <div class="row" style="margin-top:18px"><b>${R('lblAnimal')}</b>
-      <div class="animals">${ANIMALS.map(a => `<button data-act="animal" data-a="${a}" class="${a === ST.P.animal ? 'on' : ''}" aria-label="${a}">${a}</button>`).join('')}</div></div>
+    <div class="scene"><div class="wall hwall">
+      ${card('tall t3', TF.fl, 0, '#ffd9b8', 'mode', 'data-m="zh"', 'ㄅㄆㄇ', R('modeZh'), R('modeZhDesc'))}
+      <div class="hstack">
+        ${card('', TF.nl, 0.1, '#cfe3ff', 'mode', 'data-m="en"', '🔤', R('modeEn'), R('modeEnDesc'))}
+        ${card('', TF.nl, 0.15, '#cdf3da', 'mode', 'data-m="mix"', '🔀', R('modeMix'), R('modeMixDesc'))}
+      </div>
+      <div class="hero"><div class="glow"></div><div class="pet">${L.r.i}</div><div class="shd"></div>${lvPlate(L)}${g ? `<div class="muted gn">${R('resGuest')}</div>` : ''}</div>
+      <div class="hstack">
+        ${card('', TF.nr, 0.2, '#fff0b3', 'titles', '', '🏅', R('btnTitles'), R('titlesDesc'))}
+        ${card('pet', TF.nr, 0.25, '#ffd6e5', 'animal', 'data-a="next"', esc(ST.P.animal), R('lblAnimal'), R('tapSwitch'))}
+      </div>
+      ${farR}
+    </div></div>
     <div class="tip">💡 ${R('tipShift')}</div>
   </div>`;
 }
@@ -700,7 +790,7 @@ function vLevels() {
     ${m === 'mix' ? '' : `<div class="tabs"><button class="tab ${tab === 'finger' ? 'on' : ''}" data-act="tab" data-t="finger">🖐️ ${R('tabFinger')}</button>
       <button class="tab ${tab === 'word' ? 'on' : ''}" data-act="tab" data-t="word">📝 ${R('tabWord')}</button></div>
       <div class="muted" style="margin-bottom:12px">${R(tab === 'finger' ? 'descFinger' : 'descWord')}</div>`}
-    <div class="levels">${cards}</div></div>`;
+    <div class="scene"><div class="levels w3d">${cards}</div></div></div>`;
 }
 function kbHTML() {
   const rows = KB_ROWS.map((r, i) => `<div class="kb-row r${i}">${[...r].map(k =>
@@ -755,10 +845,10 @@ function vTitles() {
   return `<div class="wrap"><div class="bar"><button class="btn ghost" data-act="home">⬅️ ${R('btnBack')}</button><div class="grow"></div>
       <div class="lvchip">${lvChip(ST.P.xp)}</div></div>
     <h1>🏅 ${R('titlesTitle')}</h1><div class="muted">${R('titlesHint')}</div>
-    <div class="ttlgrid">${LV.map((t, i) => `<div class="tcard ${i <= cur ? '' : 'off'} ${i === cur ? 'now' : ''}">
+    <div class="scene"><div class="ttlgrid w3d">${LV.map((t, i) => `<div class="tcard ${i <= cur ? '' : 'off'} ${i === cur ? 'now' : ''}">
       <div class="ti">${t.i}</div><div class="tn">${rb(t.n)}</div>
       <div class="muted">${t.min === 0 ? R('titleStart') : R('titleNeed', t.min)}</div>
-      ${i === cur ? `<div class="tnow">${R('titleNow')}</div>` : ''}</div>`).join('')}</div></div>`;
+      ${i === cur ? `<div class="tnow">${R('titleNow')}</div>` : ''}</div>`).join('')}</div></div></div>`;
 }
 function vAdmin() {
   const a = ST.admin;
@@ -785,12 +875,17 @@ function vAdmin() {
 function render() {
   const app = $('#app');
   const v = ST.view;
+  document.body.dataset.view = v;
+  document.body.classList.toggle('noanim', v === ST.lastView);
+  ST.lastView = v;
   app.innerHTML = v === 'login' ? vLogin() : v === 'register' ? vRegister() : v === 'home' ? vHome() : v === 'levels' ? vLevels()
     : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'titles' ? vTitles() : v === 'admin' ? vAdmin() : '';
   if (v === 'practice') update();
   if (v === 'result') afterResult();
   if (v === 'login') { const a = $('#acc'); if (a && !a.value) a.focus(); }
   if (v === 'register') { const a = $('#pw1'); if (a) a.focus(); }
+  if (v === 'levels') applyDepth('.lv');
+  if (v === 'titles') applyDepth('.tcard');
   window.scrollTo(0, 0);
 }
 function go(v) { ST.view = v; ST.msg = null; render(); }
@@ -1012,12 +1107,69 @@ function afterResult() {
   const m = $('#savemsg');
   if (m) m.innerHTML = x.saved === 'ok' ? '✅ ' + R('resSaved') : x.saved === 'guest' ? '💾 ' + R('resGuest') : x.saved === 'local' ? '💾 ' + R('resLocal') : '';
   renderXp(!x.animated); x.animated = true;
+  if (x.after.lv > x.before.lv && !x.noticed) { x.noticed = true; setTimeout(() => { if (ST.view === 'result') showNotice(x); }, 1100); }
   const c = $('#confetti');
   if (c && !c.childNodes.length && (x.rank === 1 || x.acc >= 95 || x.after.lv > x.before.lv)) {
     const em = ['🎉', '⭐', '🎈', '✨', '🌟', '🎊'];
     for (let i = 0; i < 22; i++) { const s = document.createElement('span'); s.textContent = em[i % em.length]; s.style.left = (Math.random() * 95) + '%'; s.style.animationDelay = (Math.random() * 0.8) + 's'; c.appendChild(s); }
   }
 }
+
+/* ================= depth: 背景景深、視差、關卡牆傾斜、通知框 ================= */
+/* 依卡片在畫面左右的位置，自動轉向中間、越外側越遠 */
+function applyDepth(sel) {
+  const els = $$(sel); if (!els.length) return;
+  const par = els[0].parentElement, pr = par.getBoundingClientRect(), cx = pr.left + pr.width / 2, half = Math.max(1, pr.width / 2);
+  els.forEach((el, i) => {
+    const mid = pr.left + el.offsetLeft + el.offsetWidth / 2;
+    const dx = Math.max(-1, Math.min(1, (mid - cx) / half));
+    el.style.setProperty('--ry', (-dx * 24).toFixed(1) + 'deg');
+    el.style.setProperty('--tz', (-Math.abs(dx) * 90).toFixed(0) + 'px');
+    el.style.setProperty('--dl', (i * 0.06).toFixed(2) + 's');
+  });
+}
+function buildBg() {
+  if ($('#bg')) return;
+  const mk = (id, items) => {
+    const box = document.createElement('div'); box.id = id;
+    box.innerHTML = items.map(it => it.k
+      ? `<span class="bgi bk" style="--x:${it.x}%;--y:${it.y}%;--s:${it.s}px;--d:${it.d};--b:${it.b}px;--o:${it.o};--c:${it.k}"></span>`
+      : `<span class="bgi" style="--x:${it.x}%;--y:${it.y}%;--s:${it.s}px;--d:${it.d};--b:${it.b}px;--o:${it.o}">${it.e}</span>`).join('');
+    document.body.appendChild(box);
+  };
+  // 遠景：大朵雲、模糊；中景：星星氣球；近景：前方的光斑（模糊）
+  mk('bg', [
+    { e: '☁️', x: 4, y: 8, s: 130, d: 6, b: 2, o: 0.75 }, { e: '☁️', x: 68, y: 5, s: 160, d: 6, b: 2, o: 0.7 }, { e: '☁️', x: 36, y: 74, s: 140, d: 8, b: 2, o: 0.6 },
+    { e: '⭐', x: 22, y: 42, s: 34, d: 18, b: 0, o: 0.85 }, { e: '🎈', x: 90, y: 52, s: 46, d: 20, b: 0, o: 0.9 }, { e: '✨', x: 55, y: 20, s: 30, d: 16, b: 0, o: 0.9 }, { e: '🌈', x: 8, y: 78, s: 70, d: 14, b: 0, o: 0.8 }
+  ]);
+  mk('fg', [
+    { k: 'rgba(255,200,87,.9)', x: -4, y: 68, s: 190, d: 46, b: 7, o: 0.45 }, { k: 'rgba(124,198,255,.9)', x: 90, y: -5, s: 170, d: 46, b: 7, o: 0.45 },
+    { k: 'rgba(255,143,171,.9)', x: 88, y: 82, s: 210, d: 54, b: 9, o: 0.4 }, { k: 'rgba(123,216,143,.9)', x: 3, y: -6, s: 150, d: 42, b: 6, o: 0.4 }
+  ]);
+  let raf = 0;
+  document.addEventListener('pointermove', e => {
+    if (ST.view === 'practice' || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const st = document.documentElement.style;
+      st.setProperty('--mx', (e.clientX / window.innerWidth * 2 - 1).toFixed(3));
+      st.setProperty('--my', (e.clientY / window.innerHeight * 2 - 1).toFixed(3));
+    });
+  });
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (ST.view === 'levels') applyDepth('.lv'); if (ST.view === 'titles') applyDepth('.tcard'); }, 120); });
+}
+function showNotice(x) {
+  closeNotice();
+  const a = x.after, evo = a.idx > x.before.idx;
+  const o = document.createElement('div'); o.className = 'overlay notice'; o.id = 'noticeOv';
+  o.innerHTML = `<div class="np"><div class="nh"><span class="ni">❗</span><span class="nt">${R('noticeTitle')}</span></div>
+    <div class="nb">${R(evo ? 'noticeEvo' : 'noticeUp')}<span class="nbig">${a.r.i}</span><b>${rb(a.r.n)} <span class="lvtag">Lv.${a.lv}</span></b></div>
+    <button class="nok" data-act="noticeOk" aria-label="OK">✔</button></div>`;
+  document.body.appendChild(o);
+  const b = o.querySelector('.nok'); if (b) b.focus();
+}
+function closeNotice() { const o = $('#noticeOv'); if (o) o.remove(); }
 
 /* ================= auth flows ================= */
 async function startSession(r, account) {
@@ -1098,7 +1250,13 @@ document.addEventListener('click', e => {
     case 'sound': ST.snd = !ST.snd; lsSet('typing.snd', ST.snd ? '1' : '0'); render(); break;
     case 'titles': go('titles'); break;
     case 'home': go('home'); break;
-    case 'animal': ST.P.animal = el.dataset.a; saveProg(); render(); break;
+    case 'animal': {
+      const i = (ANIMALS.indexOf(ST.P.animal) + 1) % ANIMALS.length;
+      ST.P.animal = ANIMALS[i]; saveProg();
+      const art = el.querySelector('.art'); if (art) art.textContent = ST.P.animal;
+      break;
+    }
+    case 'noticeOk': closeNotice(); break;
     case 'mode': ST.mode = el.dataset.m; ST.tab = 'finger'; go('levels'); break;
     case 'tab': ST.tab = el.dataset.t; render(); break;
     case 'levels': go('levels'); break;
@@ -1123,6 +1281,7 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'loginForm') doLogin($('#acc').value, $('#pwd').value);
   else if (e.target.id === 'regForm') doRegister($('#pw1').value, $('#pw2').value);
 });
+document.addEventListener('keydown', e => { if ($('#noticeOv') && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) { e.preventDefault(); closeNotice(); } });
 document.addEventListener('keydown', onKeyDown);
 document.addEventListener('keyup', onKeyUp);
 window.addEventListener('blur', () => { const S = ST.run; if (S) { S.shiftHeld = false; } });
@@ -1130,6 +1289,7 @@ window.addEventListener('blur', () => { const S = ST.run; if (S) { S.shiftHeld =
 /* ================= boot ================= */
 function boot() {
   document.title = '打字小勇士';
+  buildBg();
   ST.snd = lsGet('typing.snd') !== '0';
   loadGas();
   const s = jparse(ssGet('typing.sess'), null);
@@ -1140,7 +1300,7 @@ function boot() {
   }
   render();
 }
-window.__typing = { ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey, lvInfo, calcXp };
+window.__typing = { applyDepth, showNotice, ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey, lvInfo, calcXp };
 boot();
 })();
 /*APP_END*/
