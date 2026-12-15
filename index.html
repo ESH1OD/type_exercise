@@ -417,6 +417,30 @@ body.noanim .c3d,body.noanim .lv,body.noanim .tcard{animation:none}
   .c3d.tall{min-height:200px}
   .kbwrap{transform:none}
 }
+
+/* ================= 練習畫面：懸浮立體面板 ================= */
+.pr{max-width:1180px}
+.prwall{transform:none!important;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,12px)}
+.prrow{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,2.5fr) minmax(200px,1fr);gap:clamp(10px,1.6vw,22px);align-items:stretch;transform-style:preserve-3d;pointer-events:none}
+.prrow>*{pointer-events:auto}
+.pnl{position:relative;border:4px solid var(--line);border-radius:24px;background:linear-gradient(160deg,#fff 0%,var(--cc,#eef4ff) 100%);
+  box-shadow:0 8px 0 rgba(39,50,74,.16),0 20px 28px rgba(39,50,74,.18);transform:var(--tf,none)}
+.pnl::before{content:"";position:absolute;inset:5px;border:2px dashed rgba(39,50,74,.2);border-radius:18px;pointer-events:none}
+.target.pnl{--cc:#fff;box-shadow:0 0 0 5px rgba(79,124,255,.28),0 8px 0 rgba(39,50,74,.16),0 22px 34px rgba(79,124,255,.3)}
+.next.pnl{align-items:center;text-align:center}
+.hint.pnl{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;text-align:center;gap:8px;min-height:0;padding:10px 12px}
+.hint.shift{background:#fff3b0}
+.track.pnl{padding:6px 14px}
+.kbp{padding:10px 20px 6px;transform-origin:50% 0;align-self:center;width:max-content;max-width:100%}
+.kbp .kbwrap{transform:none}
+.kbp .hands{gap:calc(var(--k)*.5)}
+.kbp .fg{min-width:calc(var(--k)*1.3)}
+@media (max-width:1200px){.kbp .hand .hlab{display:none}}
+@media (max-width:900px){
+  .prrow{grid-template-columns:1fr}
+  .pnl{transform:none!important}
+  .next.pnl{flex-direction:row}
+}
 </style>
 </head>
 <body>
@@ -813,17 +837,19 @@ function vPractice() {
       <div class="ttl">${modeName(L.mode)}・${R(L.nameKey)}</div>
       <div class="lvchip sm" id="lvLive"></div>
       <button class="badge" id="modeBadge" data-act="toggleMode" aria-live="polite"></button></div>
-    <div class="track">
-      <div class="lane"><div class="ln">${R('trackMe')}</div><div class="road"><span class="runner" id="runMe">${esc(ST.P.animal)}</span><span class="flag">🏁</span></div></div>
-      <div class="lane"><div class="ln">${R('trackRival')}</div><div class="road"><span class="runner" id="runRival">${esc(S.rivalAnimal)}</span><span class="flag">🏁</span></div></div>
-    </div>
-    <div class="stage">
-      <div class="target" id="target"><div id="tline"></div><div class="typing" id="typing"></div>
-        <div class="praise" id="praise"></div><div class="wrongtip" id="wrongtip">${R('wrongTip')}</div></div>
-      <div class="next" id="next"></div>
-    </div>
-    <div class="hint" id="hint" aria-live="polite"></div>
-    <div class="kbwrap"><div class="kb" id="kb">${kbHTML()}</div><div class="hands">${handsHTML()}</div></div>
+    <div class="scene"><div class="wall prwall">
+      <div class="pnl track" style="--tf:translateZ(-50px);--cc:#e4f4ff">
+        <div class="lane"><div class="ln">${R('trackMe')}</div><div class="road"><span class="runner" id="runMe">${esc(ST.P.animal)}</span><span class="flag">🏁</span></div></div>
+        <div class="lane"><div class="ln">${R('trackRival')}</div><div class="road"><span class="runner" id="runRival">${esc(S.rivalAnimal)}</span><span class="flag">🏁</span></div></div>
+      </div>
+      <div class="prrow">
+        <div class="pnl next" id="next" style="--tf:translateZ(-70px) rotateY(13deg);--cc:#fff4d6"></div>
+        <div class="pnl target" id="target" style="--tf:translateZ(25px)"><div id="tline"></div><div class="typing" id="typing"></div>
+          <div class="praise" id="praise"></div><div class="wrongtip" id="wrongtip">${R('wrongTip')}</div></div>
+        <div class="pnl hint" id="hint" aria-live="polite" style="--tf:translateZ(-70px) rotateY(-13deg);--cc:#e6f7ea"></div>
+      </div>
+      <div class="pnl kbp" style="--tf:rotateX(7deg);--cc:#eef3ff"><div class="kbwrap"><div class="kb" id="kb">${kbHTML()}</div><div class="hands">${handsHTML()}</div></div></div>
+    </div></div>
   </div>`;
 }
 function vResult() {
@@ -969,7 +995,7 @@ function update() {
   $('#next').innerHTML = `<div class="lab">➡️ ${R('nextLabel')}</div>
     ${n1 ? `<div class="nx"><b>1</b><span>${previewHTML(n1)}</span></div>` : ''}${n2 ? `<div class="nx"><b>2</b><span>${previewHTML(n2)}</span></div>` : ''}
     ${!n1 ? '<div class="nx">🏁</div>' : ''}`;
-  const h = $('#hint'); h.className = 'hint' + (mismatch ? ' shift' : ''); h.innerHTML = hintHTML(S, cur, mismatch);
+  const h = $('#hint'); h.className = 'hint pnl' + (mismatch ? ' shift' : ''); h.innerHTML = hintHTML(S, cur, mismatch);
   const mb = $('#modeBadge');
   mb.className = 'badge ' + S.ime;
   mb.innerHTML = `<span class="bi">${S.ime === 'zh' ? 'ㄅ' : 'A'}</span><span>${R(S.ime === 'zh' ? 'nowZh' : 'nowEn')}</span>`;
