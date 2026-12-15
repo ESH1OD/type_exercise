@@ -15,9 +15,10 @@
   --k:clamp(34px,min(5.1vw,8.4vh),58px);
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%}
 body{
-  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  font-family:"Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
   color:var(--ink);font-size:18px;line-height:1.5;
   background:linear-gradient(160deg,var(--bg1),var(--bg2));
   background-attachment:fixed;
@@ -285,7 +286,8 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:1rem}
 /* ---------- vertical zhuyin (Taiwan textbook style) ---------- */
 .zc{display:inline-flex;align-items:center;white-space:nowrap}
 .zy{position:relative;display:inline-block;margin-left:.04em;padding-right:.55em;font-size:.62em;line-height:1;font-weight:700;color:#4a5578;flex:none}
-.zb{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;line-height:1.02;letter-spacing:-.06em}
+.zb{display:flex;flex-direction:column;align-items:center;width:1em;line-height:1}
+.zb i{display:block;font-style:normal;width:1em;height:.96em;line-height:.96em;text-align:center;white-space:nowrap}
 .zt{position:absolute;right:.02em;top:50%;transform:translateY(-35%);font-size:1em;line-height:1}
 .zt.t5{top:-.05em;transform:none}
 .btn.primary .zy,.tab.on .zy,.lvtag .zy{color:#e6edff}
@@ -436,6 +438,7 @@ body.noanim .c3d,body.noanim .lv,body.noanim .tcard{animation:none}
 .kbp .hands{gap:calc(var(--k)*.5)}
 .kbp .fg{min-width:calc(var(--k)*1.3)}
 @media (max-width:1200px){.kbp .hand .hlab{display:none}}
+@media (max-width:1000px){.kbp .hands{display:none}}
 @media (max-width:900px){
   .prrow{grid-template-columns:1fr}
   .pnl{transform:none!important}
@@ -457,6 +460,28 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 
 .plate.guestplate{display:flex;flex-direction:column;align-items:center;gap:8px}
 .plate.guestplate .tt{font-size:clamp(.9rem,2vh,1.1rem);text-wrap:balance;line-height:1.7}
+
+/* ================= 班級紀錄報表（含列印／存成 PDF） ================= */
+.repcard h1{font-size:1.6rem;margin:0 0 6px}
+.repmeta{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px;color:var(--ink2)}
+.tbl.rep{font-size:.95rem}
+.tbl.rep td.n{text-align:right}.tbl.rep td.c{text-align:center}.tbl.rep th{text-align:center}
+.repsum{margin-top:12px;padding:8px 12px;border:2px solid #cdd4ea;border-radius:10px;background:#f6f8ff}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  #bg,#fg,.noprint{display:none!important}
+  html,body{height:auto;background:#fff!important}
+  body{font-size:11pt}
+  #app{display:block;padding:0!important;min-height:0}
+  .wrap,.wrap.wide{max-width:none}
+  .repcard{border:none;box-shadow:none;padding:0;background:#fff;border-radius:0}
+  .repcard h1{font-size:18pt}
+  .tbl.rep{font-size:10pt}
+  .tbl.rep th{background:#e9edf7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl.rep thead{display:table-header-group}
+  .tbl.rep tr{break-inside:avoid}
+  .repsum{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -465,7 +490,7 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 <script>
 /*DATA_START*/
 const T = {"loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "請{ㄑㄧㄥˇ}諮{ㄗ}詢{ㄒㄩㄣˊ}老{ㄌㄠˇ}師{ㄕ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "lvMy": "我{ㄨㄛˇ}的{˙ㄉㄜ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "lvLabel": "等{ㄉㄥˇ}級{ㄐㄧˊ}", "lvXp": "經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvNeed": "再{ㄗㄞˋ}得{ㄉㄜˊ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}就{ㄐㄧㄡˋ}升{ㄕㄥ}級{ㄐㄧˊ}囉{ㄌㄨㄛ}！", "lvMax": "已{ㄧˇ}經{ㄐㄧㄥ}滿{ㄇㄢˇ}級{ㄐㄧˊ}，你{ㄋㄧˇ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}！", "resGain": "這{ㄓㄜˋ}次{ㄘˋ}得{ㄉㄜˊ}到{ㄉㄠˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvUp": "升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！", "lvEvolve": "換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！", "btnTitles": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesTitle": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesHint": "多{ㄉㄨㄛ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}、多{ㄉㄨㄛ}得{ㄉㄜˊ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}解{ㄐㄧㄝˇ}鎖{ㄙㄨㄛˇ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}！", "titleNeed": "要{ㄧㄠˋ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "titleStart": "一{ㄧ}開{ㄎㄞ}始{ㄕˇ}就{ㄐㄧㄡˋ}有{ㄧㄡˇ}", "titleNow": "目{ㄇㄨˋ}前{ㄑㄧㄢˊ}", "noticeTitle": "通{ㄊㄨㄥ}知{ㄓ}", "noticeUp": "【升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！】", "noticeEvo": "【換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！】", "nextTitle": "下{ㄒㄧㄚˋ}一{ㄧˊ}個{ㄍㄜˋ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "nextLeft": "還{ㄏㄞˊ}差{ㄔㄚ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "nextMax": "你{ㄋㄧˇ}已{ㄧˇ}經{ㄐㄧㄥ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}囉{ㄌㄨㄛ}！", "titlesDesc": "看{ㄎㄢˋ}看{ㄎㄢˋ}有{ㄧㄡˇ}哪{ㄋㄚˇ}些{ㄒㄧㄝ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "tapSwitch": "點{ㄉㄧㄢˇ}一{ㄧˋ}下{ㄒㄧㄚˋ}換{ㄏㄨㄢˋ}一{ㄧ}隻{ㄓ}", "guestNeedLogin": "登{ㄉㄥ}入{ㄖㄨˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}才{ㄘㄞˊ}能{ㄋㄥˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}和{ㄏㄢˋ}等{ㄉㄥˇ}級{ㄐㄧˊ}喔{ㄛ}！", "btnGoLogin": "去{ㄑㄩˋ}登{ㄉㄥ}入{ㄖㄨˋ}"};
-const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colLevel": "等級／頭銜", "colXp": "經驗", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的等級與經驗嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號"};
+const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colLevel": "等級／頭銜", "colXp": "經驗", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的等級與經驗嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號", "exportTitle": "班級帳號紀錄匯出", "pickClass": "選擇班級", "btnExport": "匯出 PDF", "clsOther": "其他（帳號格式不符）", "exporting": "整理資料中…", "noClass": "目前沒有可匯出的班級", "exportHint": "班級依帳號中的班級數字自動分組，匯出內容含帳號、經驗等級與練習統計，不含密碼。"};
 /* 等級與頭銜：每個頭銜分 3 級（總等級 Lv.1～27），最後的「打字大王」是 Lv.28。min 要和後端 REALMS 一致 */
 const LV = [
   {n: "毛{ㄇㄠˊ}毛{ㄇㄠˊ}蟲{ㄔㄨㄥˊ}爬{ㄆㄚˊ}爬{ㄆㄚˊ}", i: "🐛", min: 0},
@@ -495,7 +520,7 @@ const zyHTML = z => {
   let tone = '', base = z, m;
   if ((m = /^˙(.+)$/.exec(z))) { tone = '˙'; base = m[1]; }
   else if ((m = /^(.+?)([ˊˇˋ])$/.exec(z))) { base = m[1]; tone = m[2]; }
-  return '<span class="zy"><span class="zb">' + esc(base) + '</span>' + (tone ? '<span class="zt' + (tone === '˙' ? ' t5' : '') + '">' + tone + '</span>' : '') + '</span>';
+  return '<span class="zy"><span class="zb">' + [...base].map(c => '<i>' + esc(c) + '</i>').join('') + '</span>' + (tone ? '<span class="zt' + (tone === '˙' ? ' t5' : '') + '">' + tone + '</span>' : '') + '</span>';
 };
 const zc = (c, z) => '<span class="zc">' + esc(c) + zyHTML(z) + '</span>';
 const rb = s => esc(s).replace(/([一-鿿])\{([^}]+)\}/g, (m, c, z) => zc(c, z));
@@ -902,11 +927,21 @@ function vTitles() {
 }
 function vAdmin() {
   const a = ST.admin;
+  const groups = {};
+  if (a) a.accounts.forEach(x => { const k = x.cls || 'other'; groups[k] = (groups[k] || 0) + 1; });
+  const gkeys = Object.keys(groups).sort((p, q) => p === 'other' ? 1 : q === 'other' ? -1 : p < q ? -1 : 1);
+  const opts = gkeys.map(k => `<option value="${esc(k)}">${k === 'other' ? esc(TA.clsOther) : esc(k) + ' 班'}（${groups[k]} 人）</option>`).join('');
   const rows = a ? a.accounts.map(x => `<tr><td>${esc(x.account)}</td><td>${esc(x.label || '')}</td><td>${esc(x.xp || 0)}</td><td>${esc(x.created)}</td>
     <td><button class="btn" data-act="adReset" data-a="${esc(x.account)}">${esc(TA.btnReset)}</button>
     <button class="btn" data-act="adDel" data-a="${esc(x.account)}">${esc(TA.btnDelete)}</button></td></tr>`).join('') : '';
   return `<div class="wrap"><div class="bar"><h1 style="margin:0">🧑‍🏫 ${esc(TA.adminTitle)}</h1><div class="grow"></div>
     <button class="btn" data-act="adRefresh">${esc(TA.btnRefresh)}</button><button class="btn" data-act="logout">${esc(TA.btnLogout)}</button></div>
+    <div class="card" style="margin-bottom:16px"><b>📄 ${esc(TA.exportTitle)}</b>
+      ${gkeys.length ? `<div class="row" style="margin-top:8px"><label for="clsSel"><b>${esc(TA.pickClass)}</b></label>
+        <select id="clsSel" style="font:inherit;font-size:1.1rem;padding:6px 10px;border:3px solid var(--line);border-radius:12px;background:#fffdf5">${opts}</select>
+        <button type="button" class="btn primary" data-act="adReport">${esc(TA.btnExport)}</button></div>
+        <div class="muted" style="margin-top:6px;font-size:.95rem">${esc(TA.exportHint)}</div>` : `<p class="muted">${esc(TA.noClass)}</p>`}
+      <div id="repMsg"></div></div>
     <div class="card">
       <div class="row spread"><b>${esc(TA.adminAccounts)}${a ? '（' + esc(fmt(TA.count, [a.accounts.length])) + '）' : ''}</b>
         <div class="row"><span class="chip">${a ? esc(a.regOpen ? TA.regOpen : TA.regClosed) : ''}</span>
@@ -922,6 +957,27 @@ function vAdmin() {
       <div id="gasMsg"></div></div></div>`;
 }
 
+function vReport() {
+  const r = ST.report, st = r.students;
+  const label = r.cls === 'other' ? TA.clsOther : r.cls + ' 班';
+  const runs = st.reduce((n, x) => n + x.runs, 0);
+  const active = st.filter(x => x.runs > 0).length;
+  const accAvg = runs ? Math.round(st.reduce((n, x) => n + x.avgAcc * x.runs, 0) / runs * 10) / 10 : 0;
+  const xpSum = st.reduce((n, x) => n + x.xp, 0);
+  const rows = st.map(x => `<tr><td class="c">${esc(x.seat || '-')}</td><td>${esc(x.account)}</td><td>${esc(x.label)}</td><td class="n">${x.xp}</td>
+    <td class="n">${x.runs}</td><td class="n">${x.runs ? x.avgAcc + '%' : '-'}</td><td class="n">${x.runs ? x.bestSpeed : '-'}</td><td class="n">${x.runs ? x.minutes : '-'}</td>
+    <td class="c">${esc(x.last || '-')}</td><td class="c">${esc((x.created || '').slice(0, 10))}</td></tr>`).join('');
+  return `<div class="wrap report">
+    <div class="bar noprint"><button class="btn" data-act="repBack">⬅️ 返回</button><div class="grow"></div>
+      <span class="muted">按下右邊按鈕後，在列印視窗的「目的地」選「另存為 PDF」</span>
+      <button class="btn primary" data-act="repPrint">🖨️ 存成 PDF</button></div>
+    <div class="card repcard">
+      <h1>打字小勇士　班級帳號紀錄</h1>
+      <div class="repmeta"><span>班級：<b>${esc(label)}</b></span><span>人數：<b>${st.length}</b></span><span>產生時間：${esc(r.generated || '')}</span></div>
+      ${st.length ? `<table class="tbl rep"><thead><tr><th>座號</th><th>帳號</th><th>等級／頭銜</th><th>總經驗</th><th>練習次數</th><th>平均準確率</th><th>最高速度<br>(字/分)</th><th>累計時間<br>(分)</th><th>最近練習</th><th>建立日期</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="repsum">全班：有練習 <b>${active}</b> / ${st.length} 人　總練習次數 <b>${runs}</b>　平均準確率 <b>${runs ? accAvg + '%' : '-'}</b>　總經驗 <b>${xpSum}</b></div>` : '<p class="muted">這個班目前沒有帳號。</p>'}
+    </div></div>`;
+}
 function render() {
   const app = $('#app');
   const v = ST.view;
@@ -929,7 +985,7 @@ function render() {
   document.body.classList.toggle('noanim', v === ST.lastView);
   ST.lastView = v;
   app.innerHTML = v === 'login' ? vLogin() : v === 'register' ? vRegister() : v === 'home' ? vHome() : v === 'levels' ? vLevels()
-    : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'titles' ? vTitles() : v === 'admin' ? vAdmin() : '';
+    : v === 'report' ? vReport() : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'titles' ? vTitles() : v === 'admin' ? vAdmin() : '';
   if (v === 'login' || v === 'register') app.innerHTML = '<div class="scene lscene"><div class="wall">' + app.innerHTML + '</div></div>';
   if (v === 'practice') update();
   if (v === 'result') afterResult();
@@ -1276,6 +1332,16 @@ async function loadAdmin() {
   } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
   if (ST.view === 'admin') render();
 }
+async function openReport() {
+  const sel = $('#clsSel'); if (!sel) return;
+  const m = $('#repMsg'); if (m) m.innerHTML = '<div class="muted">' + esc(TA.exporting) + '</div>';
+  try {
+    const r = await api('adminClassReport', { token: ST.sess.token, cls: sel.value });
+    if (r.ok) { ST.report = r; go('report'); }
+    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+    else if (m) m.innerHTML = '<div class="err">' + esc(r.msg || r.code) + '</div>';
+  } catch (e) { if (m) m.innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+}
 async function adminCall(action, data, okMsg) {
   try {
     const r = await api(action, Object.assign({ token: ST.sess.token }, data));
@@ -1318,6 +1384,13 @@ document.addEventListener('click', e => {
     case 'quitLeave': closeQuit(); stopRun(); ST.run = null; go('levels'); break;
     case 'toggleMode': el.blur(); toggleIme(); break;
     case 'adRefresh': loadAdmin(); break;
+    case 'adReport': openReport(); break;
+    case 'repBack': go('admin'); break;
+    case 'repPrint': {
+      const t = document.title, r = ST.report;
+      document.title = '打字小勇士_班級紀錄_' + (r ? r.cls : '') + '_' + new Date().toISOString().slice(0, 10);
+      window.print(); document.title = t; break;
+    }
     case 'adReg': adminCall('adminRegistration', { open: !ST.admin.regOpen }); break;
     case 'adReset': { const acc = el.dataset.a; const p = window.prompt(fmt(TA.promptNewPwd, [acc])); if (p) adminCall('adminResetPassword', { account: acc, newPassword: p }, TA.resetOk); break; }
     case 'adDel': {
