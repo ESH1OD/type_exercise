@@ -484,6 +484,41 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 }
 .plate .tt .pi{font-size:1.2em;line-height:1}
 .login .ver{font-size:.8rem;color:#9aa5c4;margin-top:-6px}
+
+/* ================= 金幣與紙娃娃 ================= */
+.cn{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.17em;position:relative;
+  background:radial-gradient(circle at 35% 30%,#fff3a8,#ffcf33 55%,#e0a100);border:2px solid #b87a00;box-sizing:border-box}
+.cn::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:.55em;line-height:1;color:#b87a00}
+
+.chip.coin{background:#fff3b0}
+.coinnum{font-weight:900;color:#c98a00;font-size:1.15em}
+.doll{position:relative;display:inline-block;width:1.15em;height:1.15em;line-height:1;vertical-align:middle}
+.doll>span{position:absolute;line-height:1;white-space:nowrap}
+.d-base{inset:0;display:flex!important;align-items:center;justify-content:center;z-index:1}
+.d-aura{left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.5em;opacity:.55;z-index:0}
+.d-hat{left:50%;top:-.2em;transform:translateX(-50%);font-size:.6em;z-index:3}
+.d-face{left:50%;top:.3em;transform:translateX(-50%);font-size:.55em;z-index:3}
+.d-neck{left:50%;top:.74em;transform:translateX(-50%);font-size:.45em;z-index:3}
+.d-hand{right:-.14em;bottom:-.06em;font-size:.5em;z-index:3}
+.hero .pet[data-act]{cursor:pointer}
+.scene>.pnl{pointer-events:auto}
+.dgrid{display:grid;grid-template-columns:minmax(260px,.8fr) 2fr;gap:clamp(12px,2vw,28px);align-items:start;margin-top:8px}
+.dprev{padding:14px;text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.dpet{font-size:clamp(110px,22vh,190px);line-height:1.2;animation:bob 2.4s ease-in-out infinite}
+.dani{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dani button{font-size:1.6rem;border:3px solid transparent;border-radius:14px;background:rgba(255,255,255,.8);padding:0 6px;line-height:1.5}
+.dani button.on{border-color:var(--primary);background:#fff;transform:scale(1.12)}
+.itemgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;position:relative}
+.itm{position:relative;text-align:center;padding:10px 8px;background:linear-gradient(160deg,#fff,#eef4ff);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.itm::before{content:"";position:absolute;inset:5px;border:2px dashed rgba(39,50,74,.18);border-radius:13px;pointer-events:none}
+.itm .ie{font-size:3rem;line-height:1.2}
+.ie.big{font-size:4.5rem;line-height:1.2}
+.itm .in{font-weight:900}
+.itm .ist{margin-top:4px;font-weight:800}
+.ist.buy{color:#c98a00}.ist.own{color:var(--primary-d)}.ist.on{color:var(--ok)}
+.itm.on{border-color:var(--ok);background:linear-gradient(160deg,#fff,#e2f8ec)}
+.itm.cant{filter:grayscale(.55);opacity:.8}
+@media (max-width:900px){.dgrid{grid-template-columns:1fr}.scene>.pnl{transform:none!important}}
 </style>
 </head>
 <body>
@@ -491,7 +526,7 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 <noscript>請開啟 JavaScript 才能使用打字小勇士。</noscript>
 <script>
 /*DATA_START*/
-const T = {"loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "請{ㄑㄧㄥˇ}諮{ㄗ}詢{ㄒㄩㄣˊ}老{ㄌㄠˇ}師{ㄕ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "lvMy": "我{ㄨㄛˇ}的{˙ㄉㄜ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "lvLabel": "等{ㄉㄥˇ}級{ㄐㄧˊ}", "lvXp": "經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvNeed": "再{ㄗㄞˋ}得{ㄉㄜˊ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}就{ㄐㄧㄡˋ}升{ㄕㄥ}級{ㄐㄧˊ}囉{ㄌㄨㄛ}！", "lvMax": "已{ㄧˇ}經{ㄐㄧㄥ}滿{ㄇㄢˇ}級{ㄐㄧˊ}，你{ㄋㄧˇ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}！", "resGain": "這{ㄓㄜˋ}次{ㄘˋ}得{ㄉㄜˊ}到{ㄉㄠˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvUp": "升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！", "lvEvolve": "換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！", "btnTitles": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesTitle": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesHint": "多{ㄉㄨㄛ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}、多{ㄉㄨㄛ}得{ㄉㄜˊ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}解{ㄐㄧㄝˇ}鎖{ㄙㄨㄛˇ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}！", "titleNeed": "要{ㄧㄠˋ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "titleStart": "一{ㄧ}開{ㄎㄞ}始{ㄕˇ}就{ㄐㄧㄡˋ}有{ㄧㄡˇ}", "titleNow": "目{ㄇㄨˋ}前{ㄑㄧㄢˊ}", "noticeTitle": "通{ㄊㄨㄥ}知{ㄓ}", "noticeUp": "【升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！】", "noticeEvo": "【換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！】", "nextTitle": "下{ㄒㄧㄚˋ}一{ㄧˊ}個{ㄍㄜˋ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "nextLeft": "還{ㄏㄞˊ}差{ㄔㄚ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "nextMax": "你{ㄋㄧˇ}已{ㄧˇ}經{ㄐㄧㄥ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}囉{ㄌㄨㄛ}！", "titlesDesc": "看{ㄎㄢˋ}看{ㄎㄢˋ}有{ㄧㄡˇ}哪{ㄋㄚˇ}些{ㄒㄧㄝ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "tapSwitch": "點{ㄉㄧㄢˇ}一{ㄧˋ}下{ㄒㄧㄚˋ}換{ㄏㄨㄢˋ}一{ㄧ}隻{ㄓ}", "guestNeedLogin": "登{ㄉㄥ}入{ㄖㄨˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}才{ㄘㄞˊ}能{ㄋㄥˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}和{ㄏㄢˋ}等{ㄉㄥˇ}級{ㄐㄧˊ}喔{ㄛ}！", "btnGoLogin": "去{ㄑㄩˋ}登{ㄉㄥ}入{ㄖㄨˋ}"};
+const T = {"loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "請{ㄑㄧㄥˇ}諮{ㄗ}詢{ㄒㄩㄣˊ}老{ㄌㄠˇ}師{ㄕ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "lvMy": "我{ㄨㄛˇ}的{˙ㄉㄜ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "lvLabel": "等{ㄉㄥˇ}級{ㄐㄧˊ}", "lvXp": "經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvNeed": "再{ㄗㄞˋ}得{ㄉㄜˊ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}就{ㄐㄧㄡˋ}升{ㄕㄥ}級{ㄐㄧˊ}囉{ㄌㄨㄛ}！", "lvMax": "已{ㄧˇ}經{ㄐㄧㄥ}滿{ㄇㄢˇ}級{ㄐㄧˊ}，你{ㄋㄧˇ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}！", "resGain": "這{ㄓㄜˋ}次{ㄘˋ}得{ㄉㄜˊ}到{ㄉㄠˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvUp": "升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！", "lvEvolve": "換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！", "btnTitles": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesTitle": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesHint": "多{ㄉㄨㄛ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}、多{ㄉㄨㄛ}得{ㄉㄜˊ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}解{ㄐㄧㄝˇ}鎖{ㄙㄨㄛˇ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}！", "titleNeed": "要{ㄧㄠˋ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "titleStart": "一{ㄧ}開{ㄎㄞ}始{ㄕˇ}就{ㄐㄧㄡˋ}有{ㄧㄡˇ}", "titleNow": "目{ㄇㄨˋ}前{ㄑㄧㄢˊ}", "noticeTitle": "通{ㄊㄨㄥ}知{ㄓ}", "noticeUp": "【升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！】", "noticeEvo": "【換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！】", "nextTitle": "下{ㄒㄧㄚˋ}一{ㄧˊ}個{ㄍㄜˋ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "nextLeft": "還{ㄏㄞˊ}差{ㄔㄚ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "nextMax": "你{ㄋㄧˇ}已{ㄧˇ}經{ㄐㄧㄥ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}囉{ㄌㄨㄛ}！", "titlesDesc": "看{ㄎㄢˋ}看{ㄎㄢˋ}有{ㄧㄡˇ}哪{ㄋㄚˇ}些{ㄒㄧㄝ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "tapSwitch": "點{ㄉㄧㄢˇ}一{ㄧˋ}下{ㄒㄧㄚˋ}換{ㄏㄨㄢˋ}一{ㄧ}隻{ㄓ}", "guestNeedLogin": "登{ㄉㄥ}入{ㄖㄨˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}才{ㄘㄞˊ}能{ㄋㄥˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}和{ㄏㄢˋ}等{ㄉㄥˇ}級{ㄐㄧˊ}喔{ㄛ}！", "btnGoLogin": "去{ㄑㄩˋ}登{ㄉㄥ}入{ㄖㄨˋ}", "btnDress": "換{ㄏㄨㄢˋ}裝{ㄓㄨㄤ}商{ㄕㄤ}店{ㄉㄧㄢˋ}", "dressTitle": "小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}換{ㄏㄨㄢˋ}裝{ㄓㄨㄤ}", "dressHint": "用{ㄩㄥˋ}金{ㄐㄧㄣ}幣{ㄅㄧˋ}買{ㄇㄞˇ}道{ㄉㄠˋ}具{ㄐㄩˋ}，點{ㄉㄧㄢˇ}一{ㄧˊ}下{ㄒㄧㄚˋ}就{ㄐㄧㄡˋ}能{ㄋㄥˊ}穿{ㄔㄨㄢ}上{ㄕㄤˋ}或{ㄏㄨㄛˋ}脫{ㄊㄨㄛ}下{ㄒㄧㄚˋ}！", "slotHat": "帽{ㄇㄠˋ}子{˙ㄗ}", "slotFace": "眼{ㄧㄢˇ}鏡{ㄐㄧㄥˋ}", "slotNeck": "脖{ㄅㄛˊ}子{˙ㄗ}", "slotHand": "手{ㄕㄡˇ}上{ㄕㄤˋ}", "slotAura": "背{ㄅㄟˋ}景{ㄐㄧㄥˇ}", "itemWear": "穿{ㄔㄨㄢ}上{ㄕㄤˋ}", "itemOn": "穿{ㄔㄨㄢ}著{˙ㄓㄜ}中{ㄓㄨㄥ}", "btnUndress": "全{ㄑㄩㄢˊ}部{ㄅㄨˋ}脫{ㄊㄨㄛ}掉{ㄉㄧㄠˋ}", "buyAsk": "要{ㄧㄠˋ}花{ㄏㄨㄚ} %1 枚{ㄇㄟˊ}金{ㄐㄧㄣ}幣{ㄅㄧˋ}買{ㄇㄞˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}嗎{˙ㄇㄚ}？", "btnBuy": "買{ㄇㄞˇ}", "btnCancel": "取{ㄑㄩˇ}消{ㄒㄧㄠ}", "noCoin": "金{ㄐㄧㄣ}幣{ㄅㄧˋ}不{ㄅㄨˋ}夠{ㄍㄡˋ}，還{ㄏㄞˊ}差{ㄔㄚ} %1 枚{ㄇㄟˊ}", "resCoin": "金{ㄐㄧㄣ}幣{ㄅㄧˋ}"};
 const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colLevel": "等級／頭銜", "colXp": "經驗", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的等級與經驗嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號", "exportTitle": "班級帳號紀錄匯出", "pickClass": "選擇班級", "btnExport": "匯出 PDF", "clsOther": "其他（帳號格式不符）", "exporting": "整理資料中…", "noClass": "目前沒有可匯出的班級", "exportHint": "班級依帳號中的班級數字自動分組，匯出內容含帳號、經驗等級與練習統計，不含密碼。"};
 /* 等級與頭銜：每個頭銜分 3 級（總等級 Lv.1～27），最後的「打字大王」是 Lv.28。min 要和後端 REALMS 一致 */
 const LV = [
@@ -505,6 +540,33 @@ const LV = [
   {n: "流{ㄌㄧㄡˊ}星{ㄒㄧㄥ}快{ㄎㄨㄞˋ}打{ㄉㄚˇ}", i: "☄️", min: 10500},
   {n: "閃{ㄕㄢˇ}電{ㄉㄧㄢˋ}旋{ㄒㄩㄢˊ}風{ㄈㄥ}", i: "⚡", min: 15000},
   {n: "打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}", i: "👑", min: 21000}
+];
+/* 換裝道具：id 與價格要和後端 ITEMS 一致（價格以後端為準）。部位：hat 帽子、face 眼鏡、neck 脖子、hand 手上、aura 背景 */
+const SLOT_KEYS = ["hat", "face", "neck", "hand", "aura"];
+const SLOT_T = { hat: "slotHat", face: "slotFace", neck: "slotNeck", hand: "slotHand", aura: "slotAura" };
+const SLOT_ICON = { hat: "🎩", face: "👓", neck: "🧣", hand: "🎈", aura: "🌈" };
+const ITEMS_UI = [
+  {id: "cap", s: "hat", e: "🧢", p: 30, n: "棒{ㄅㄤˋ}球{ㄑㄧㄡˊ}帽{ㄇㄠˋ}"},
+  {id: "bow", s: "hat", e: "🎀", p: 40, n: "蝴{ㄏㄨˊ}蝶{ㄉㄧㄝˊ}結{ㄐㄧㄝˊ}"},
+  {id: "straw", s: "hat", e: "👒", p: 60, n: "草{ㄘㄠˇ}帽{ㄇㄠˋ}"},
+  {id: "grad", s: "hat", e: "🎓", p: 100, n: "畢{ㄅㄧˋ}業{ㄧㄝˋ}帽{ㄇㄠˋ}"},
+  {id: "magic", s: "hat", e: "🎩", p: 150, n: "魔{ㄇㄛˊ}術{ㄕㄨˋ}帽{ㄇㄠˋ}"},
+  {id: "crown", s: "hat", e: "👑", p: 300, n: "皇{ㄏㄨㄤˊ}冠{ㄍㄨㄢ}"},
+  {id: "glass", s: "face", e: "👓", p: 40, n: "眼{ㄧㄢˇ}鏡{ㄐㄧㄥˋ}"},
+  {id: "shade", s: "face", e: "🕶️", p: 80, n: "墨{ㄇㄛˋ}鏡{ㄐㄧㄥˋ}"},
+  {id: "lens", s: "face", e: "🔍", p: 120, n: "放{ㄈㄤˋ}大{ㄉㄚˋ}鏡{ㄐㄧㄥˋ}"},
+  {id: "bell", s: "neck", e: "🔔", p: 40, n: "鈴{ㄌㄧㄥˊ}鐺{ㄉㄤ}"},
+  {id: "scarf", s: "neck", e: "🧣", p: 70, n: "圍{ㄨㄟˊ}巾{ㄐㄧㄣ}"},
+  {id: "medal", s: "neck", e: "🏅", p: 150, n: "金{ㄐㄧㄣ}牌{ㄆㄞˊ}"},
+  {id: "balloon", s: "hand", e: "🎈", p: 30, n: "氣{ㄑㄧˋ}球{ㄑㄧㄡˊ}"},
+  {id: "lolli", s: "hand", e: "🍭", p: 40, n: "棒{ㄅㄤˋ}棒{ㄅㄤˋ}糖{ㄊㄤˊ}"},
+  {id: "ball", s: "hand", e: "⚽", p: 70, n: "足{ㄗㄨˊ}球{ㄑㄧㄡˊ}"},
+  {id: "guitar", s: "hand", e: "🎸", p: 120, n: "吉{ㄐㄧˊ}他{ㄊㄚ}"},
+  {id: "crystal", s: "hand", e: "🔮", p: 200, n: "水{ㄕㄨㄟˇ}晶{ㄐㄧㄥ}球{ㄑㄧㄡˊ}"},
+  {id: "trophy", s: "hand", e: "🏆", p: 250, n: "獎{ㄐㄧㄤˇ}盃{ㄅㄟ}"},
+  {id: "cloud", s: "aura", e: "☁️", p: 60, n: "雲{ㄩㄣˊ}朵{ㄉㄨㄛˇ}"},
+  {id: "rainbow", s: "aura", e: "🌈", p: 150, n: "彩{ㄘㄞˇ}虹{ㄏㄨㄥˊ}"},
+  {id: "star", s: "aura", e: "🌟", p: 200, n: "星{ㄒㄧㄥ}空{ㄎㄨㄥ}"}
 ];
 const WORDS_ZH = {"wl": [["爸爸", ["ㄅㄚˋ", "˙ㄅㄚ"]], ["媽媽", ["ㄇㄚ", "˙ㄇㄚ"]], ["大人", ["ㄉㄚˋ", "ㄖㄣˊ"]], ["小狗", ["ㄒㄧㄠˇ", "ㄍㄡˇ"]], ["小貓", ["ㄒㄧㄠˇ", "ㄇㄠ"]], ["太陽", ["ㄊㄞˋ", "ㄧㄤˊ"]], ["月亮", ["ㄩㄝˋ", "ㄌㄧㄤˋ"]], ["星星", ["ㄒㄧㄥ", "˙ㄒㄧㄥ"]], ["山水", ["ㄕㄢ", "ㄕㄨㄟˇ"]], ["花朵", ["ㄏㄨㄚ", "ㄉㄨㄛˇ"]], ["學校", ["ㄒㄩㄝˊ", "ㄒㄧㄠˋ"]], ["老師", ["ㄌㄠˇ", "ㄕ"]], ["同學", ["ㄊㄨㄥˊ", "ㄒㄩㄝˊ"]], ["朋友", ["ㄆㄥˊ", "ㄧㄡˇ"]], ["蘋果", ["ㄆㄧㄥˊ", "ㄍㄨㄛˇ"]], ["香蕉", ["ㄒㄧㄤ", "ㄐㄧㄠ"]], ["牛奶", ["ㄋㄧㄡˊ", "ㄋㄞˇ"]], ["米飯", ["ㄇㄧˇ", "ㄈㄢˋ"]], ["下雨", ["ㄒㄧㄚˋ", "ㄩˇ"]], ["天空", ["ㄊㄧㄢ", "ㄎㄨㄥ"]], ["白雲", ["ㄅㄞˊ", "ㄩㄣˊ"]], ["小鳥", ["ㄒㄧㄠˇ", "ㄋㄧㄠˇ"]], ["魚兒", ["ㄩˊ", "ㄦˊ"]], ["書包", ["ㄕㄨ", "ㄅㄠ"]], ["鉛筆", ["ㄑㄧㄢ", "ㄅㄧˇ"]], ["笑臉", ["ㄒㄧㄠˋ", "ㄌㄧㄢˇ"]], ["開心", ["ㄎㄞ", "ㄒㄧㄣ"]], ["快樂", ["ㄎㄨㄞˋ", "ㄌㄜˋ"]], ["唱歌", ["ㄔㄤˋ", "ㄍㄜ"]], ["跑步", ["ㄆㄠˇ", "ㄅㄨˋ"]], ["吃飯", ["ㄔ", "ㄈㄢˋ"]]], "wm": [["圖書館", ["ㄊㄨˊ", "ㄕㄨ", "ㄍㄨㄢˇ"]], ["操場", ["ㄘㄠ", "ㄔㄤˇ"]], ["教室", ["ㄐㄧㄠˋ", "ㄕˋ"]], ["黑板", ["ㄏㄟ", "ㄅㄢˇ"]], ["運動", ["ㄩㄣˋ", "ㄉㄨㄥˋ"]], ["游泳", ["ㄧㄡˊ", "ㄩㄥˇ"]], ["籃球", ["ㄌㄢˊ", "ㄑㄧㄡˊ"]], ["音樂", ["ㄧㄣ", "ㄩㄝˋ"]], ["美術", ["ㄇㄟˇ", "ㄕㄨˋ"]], ["電腦", ["ㄉㄧㄢˋ", "ㄋㄠˇ"]], ["鍵盤", ["ㄐㄧㄢˋ", "ㄆㄢˊ"]], ["滑鼠", ["ㄏㄨㄚˊ", "ㄕㄨˇ"]], ["春天", ["ㄔㄨㄣ", "ㄊㄧㄢ"]], ["夏天", ["ㄒㄧㄚˋ", "ㄊㄧㄢ"]], ["秋天", ["ㄑㄧㄡ", "ㄊㄧㄢ"]], ["冬天", ["ㄉㄨㄥ", "ㄊㄧㄢ"]], ["彩虹", ["ㄘㄞˇ", "ㄏㄨㄥˊ"]], ["森林", ["ㄙㄣ", "ㄌㄧㄣˊ"]], ["海洋", ["ㄏㄞˇ", "ㄧㄤˊ"]], ["動物", ["ㄉㄨㄥˋ", "ㄨˋ"]], ["植物", ["ㄓˊ", "ㄨˋ"]], ["爺爺", ["ㄧㄝˊ", "˙ㄧㄝ"]], ["奶奶", ["ㄋㄞˇ", "˙ㄋㄞ"]], ["家人", ["ㄐㄧㄚ", "ㄖㄣˊ"]], ["生日快樂", ["ㄕㄥ", "ㄖˋ", "ㄎㄨㄞˋ", "ㄌㄜˋ"]], ["努力", ["ㄋㄨˇ", "ㄌㄧˋ"]], ["認真", ["ㄖㄣˋ", "ㄓㄣ"]], ["勇敢", ["ㄩㄥˇ", "ㄍㄢˇ"]], ["誠實", ["ㄔㄥˊ", "ㄕˊ"]], ["讀書", ["ㄉㄨˊ", "ㄕㄨ"]]], "wh": [["環保", ["ㄏㄨㄢˊ", "ㄅㄠˇ"]], ["資源回收", ["ㄗ", "ㄩㄢˊ", "ㄏㄨㄟˊ", "ㄕㄡ"]], ["地球", ["ㄉㄧˋ", "ㄑㄧㄡˊ"]], ["科學", ["ㄎㄜ", "ㄒㄩㄝˊ"]], ["實驗", ["ㄕˊ", "ㄧㄢˋ"]], ["歷史", ["ㄌㄧˋ", "ㄕˇ"]], ["地理", ["ㄉㄧˋ", "ㄌㄧˇ"]], ["社會", ["ㄕㄜˋ", "ㄏㄨㄟˋ"]], ["自然", ["ㄗˋ", "ㄖㄢˊ"]], ["團隊合作", ["ㄊㄨㄢˊ", "ㄉㄨㄟˋ", "ㄏㄜˊ", "ㄗㄨㄛˋ"]], ["尊重", ["ㄗㄨㄣ", "ㄓㄨㄥˋ"]], ["負責", ["ㄈㄨˋ", "ㄗㄜˊ"]], ["關心", ["ㄍㄨㄢ", "ㄒㄧㄣ"]], ["感謝", ["ㄍㄢˇ", "ㄒㄧㄝˋ"]], ["畢業", ["ㄅㄧˋ", "ㄧㄝˋ"]], ["夢想", ["ㄇㄥˋ", "ㄒㄧㄤˇ"]], ["未來", ["ㄨㄟˋ", "ㄌㄞˊ"]], ["挑戰", ["ㄊㄧㄠˇ", "ㄓㄢˋ"]], ["成功", ["ㄔㄥˊ", "ㄍㄨㄥ"]], ["堅持", ["ㄐㄧㄢ", "ㄔˊ"]], ["智慧", ["ㄓˋ", "ㄏㄨㄟˋ"]], ["網路", ["ㄨㄤˇ", "ㄌㄨˋ"]], ["資訊", ["ㄗ", "ㄒㄩㄣˋ"]], ["安全", ["ㄢ", "ㄑㄩㄢˊ"]], ["密碼", ["ㄇㄧˋ", "ㄇㄚˇ"]], ["程式", ["ㄔㄥˊ", "ㄕˋ"]], ["創意", ["ㄔㄨㄤˋ", "ㄧˋ"]], ["今天天氣很好", ["ㄐㄧㄣ", "ㄊㄧㄢ", "ㄊㄧㄢ", "ㄑㄧˋ", "ㄏㄣˇ", "ㄏㄠˇ"]], ["我愛我的學校", ["ㄨㄛˇ", "ㄞˋ", "ㄨㄛˇ", "˙ㄉㄜ", "ㄒㄩㄝˊ", "ㄒㄧㄠˋ"]], ["小明在讀書", ["ㄒㄧㄠˇ", "ㄇㄧㄥˊ", "ㄗㄞˋ", "ㄉㄨˊ", "ㄕㄨ"]], ["我們去操場玩", ["ㄨㄛˇ", "˙ㄇㄣ", "ㄑㄩˋ", "ㄘㄠ", "ㄔㄤˇ", "ㄨㄢˊ"]], ["下課了", ["ㄒㄧㄚˋ", "ㄎㄜˋ", "˙ㄌㄜ"]], ["我會打字", ["ㄨㄛˇ", "ㄏㄨㄟˋ", "ㄉㄚˇ", "ㄗˋ"]]]};
 const WORDS_EN = {"wl": ["all", "ask", "dad", "sad", "fall", "flag", "glad", "salad", "has", "gas", "had", "jar", "egg", "dog", "cat", "sun", "map", "red", "pig", "hat", "cup", "bag", "fish", "book", "milk", "star", "moon", "tree", "bird", "duck", "rain", "cake", "hand", "door", "desk", "pen", "bus", "car", "box", "ten"], "wm": ["apple", "water", "school", "friend", "happy", "mother", "father", "orange", "banana", "rabbit", "window", "pencil", "teacher", "flower", "yellow", "purple", "garden", "summer", "winter", "monkey", "pizza", "tiger", "sister", "brother", "family", "animal", "number", "letter", "music", "sports"], "wh": ["i like to read books", "the sun is hot today", "we play in the park", "my cat likes milk", "please be quiet in class", "typing is fun", "good morning teacher", "i have a red apple", "she can sing very well", "let us go to school", "the bird can fly high", "i love my family"]};
@@ -667,6 +729,14 @@ function lvBlock(L, w) {
     (L.to === null ? R('lvMax') : R('lvNeed', L.to - L.xp)) + '</div></div></div>';
 }
 
+/* 紙娃娃：小動物當底圖，帽子／眼鏡／脖子／手上／背景用表情符號疊上去 */
+const IT = {}; ITEMS_UI.forEach(i => { IT[i.id] = i; });
+function dollHTML(animal, eq) {
+  eq = eq || {};
+  const g = k => (eq[k] && IT[eq[k]] && IT[eq[k]].s === k) ? '<span class="d-' + k + '">' + IT[eq[k]].e + '</span>' : '';
+  return '<span class="doll">' + g('aura') + '<span class="d-base">' + esc(animal) + '</span>' + g('neck') + g('face') + g('hat') + g('hand') + '</span>';
+}
+
 /* ================= state ================= */
 const ST = { view: 'login', mode: 'en', tab: 'finger', sess: null, P: null, GAS: '', msg: null, reg: null, snd: true, run: null, last: null, admin: null, busy: false };
 
@@ -679,19 +749,25 @@ function loadGas() {
 
 /* ================= progress ================= */
 const progKey = () => 'typing.prog.' + (ST.sess ? ST.sess.account : 'guest');
-function blankProg() { return { best: {}, animal: ANIMALS[0], xp: 0 }; }
+function blankProg() { return { best: {}, animal: ANIMALS[0], xp: 0, coins: 0, owned: [], eq: {} }; }
 function loadProg() {
   const p = jparse(lsGet(progKey()), null);
   ST.P = p && p.best ? p : blankProg();
   if (!ST.P.animal) ST.P.animal = ANIMALS[0];
   ST.P.xp = Math.max(0, Math.floor(+ST.P.xp || 0));
-  if (ST.sess && ST.sess.guest) ST.P.xp = 0;
+  ST.P.coins = Math.max(0, Math.floor(+ST.P.coins || 0));
+  if (!Array.isArray(ST.P.owned)) ST.P.owned = [];
+  if (!ST.P.eq || typeof ST.P.eq !== 'object') ST.P.eq = {};
+  if (ST.sess && ST.sess.guest) { ST.P.xp = 0; ST.P.coins = 0; ST.P.owned = []; ST.P.eq = {}; }
 }
 function saveProgLocal() { lsSet(progKey(), JSON.stringify(ST.P)); }
 function mergeProg(a, b) {
   const r = blankProg();
   r.animal = (a && a.animal) || (b && b.animal) || ANIMALS[0];
   r.xp = (a && a.xp) || 0;
+  r.coins = (a && a.coins) || 0;
+  r.owned = (a && a.owned) || [];
+  r.eq = (a && a.eq) || {};
   [a, b].forEach(src => {
     if (!src || !src.best) return;
     Object.keys(src.best).forEach(k => {
@@ -721,6 +797,13 @@ const queueGet = () => jparse(lsGet('typing.queue'), []);
 const queueSet = q => lsSet('typing.queue', JSON.stringify(q.slice(-200)));
 /* 還沒傳到後端的成績，先用預估經驗算在畫面上 */
 const pendingXp = () => ST.sess ? queueGet().filter(x => x.account === ST.sess.account).reduce((n, x) => n + (x.xp || 0), 0) : 0;
+const pendingCoins = () => ST.sess ? queueGet().filter(x => x.account === ST.sess.account).reduce((n, x) => n + (x.coin || 0), 0) : 0;
+/* 後端回傳的金幣、道具、裝備一律以後端為準 */
+function applyShop(pr) {
+  if (typeof pr.coins === 'number') ST.P.coins = pr.coins + pendingCoins();
+  if (Array.isArray(pr.owned)) ST.P.owned = pr.owned;
+  if (pr.eq && typeof pr.eq === 'object') ST.P.eq = pr.eq;
+}
 async function flushQueue() {
   if (!ST.sess || ST.sess.guest || ST.sess.role !== 'student') return;
   let q = queueGet();
@@ -732,6 +815,7 @@ async function flushQueue() {
       if (r.ok) {
         q = q.filter(x => x !== item);
         if (r.after) ST.P.xp = r.after.xp + q.filter(x => x.account === ST.sess.account).reduce((n, x) => n + (x.xp || 0), 0);
+        if (typeof r.coins === 'number') ST.P.coins = r.coins + q.filter(x => x.account === ST.sess.account).reduce((n, x) => n + (x.coin || 0), 0);
       } else if (r.code === 'UNAUTHORIZED') break;
       else if (r.code === 'BAD_INPUT') q = q.filter(x => x !== item);
       else break;
@@ -747,7 +831,7 @@ async function refreshXp() {
   try {
     const pr = await api('loadProgress', { token: ST.sess.token });
     if (pr && pr.ok && pr.level) {
-      ST.P.xp = pr.level.xp + pendingXp(); saveProgLocal();
+      ST.P.xp = pr.level.xp + pendingXp(); applyShop(pr); saveProgLocal();
       if (ST.view === 'home' || ST.view === 'levels' || ST.view === 'titles') render();
     }
   } catch (e) { /* offline ok */ }
@@ -825,7 +909,8 @@ function vHome() {
     ? card('tall lock', TF.fr, 0.3, '#d9deee', 'titles', '', `<span class="lkw">${nx.i}<em>🔒</em></span>`, R('nextTitle'), rb(nx.n) + '<br>' + R('nextLeft', nx.min - L.xp))
     : card('tall', TF.fr, 0.3, '#fff0b3', 'titles', '', '👑', R('lvMax'), R('nextMax'));
   return `<div class="wrap wide">
-    <div class="bar"><div class="chip">${g ? R('guestTag') : R('hello', ST.sess.account)}</div><div class="grow"></div>
+    <div class="bar"><div class="chip">${g ? R('guestTag') : R('hello', ST.sess.account)}</div>${g ? '' : `<div class="chip coin"><i class="cn"></i> ${ST.P.coins}</div>`}<div class="grow"></div>
+      ${g ? '' : `<button class="btn ghost" data-act="dress">👗 ${R('btnDress')}</button>`}
       <button class="btn ghost" data-act="sound">${ST.snd ? '🔊' : '🔇'} ${R('lblSound')}</button>
       <button class="btn ghost" data-act="logout">🚪 ${R(g ? 'btnBackLogin' : 'btnLogout')}</button></div>
     <div class="scene"><div class="wall hwall">
@@ -834,7 +919,7 @@ function vHome() {
         ${card('', TF.nl, 0.1, '#cfe3ff', 'mode', 'data-m="en"', '🔤', R('modeEn'), R('modeEnDesc'))}
         ${card('', TF.nl, 0.15, '#cdf3da', 'mode', 'data-m="mix"', '🔀', R('modeMix'), R('modeMixDesc'))}
       </div>
-      <div class="hero"><div class="glow"></div><div class="pet">${esc(ST.P.animal)}</div><div class="shd"></div>${g
+      <div class="hero"><div class="glow"></div><div class="pet"${g ? '' : ' data-act="dress"'}>${dollHTML(ST.P.animal, g ? {} : ST.P.eq)}</div><div class="shd"></div>${g
         ? `<div class="plate guestplate"><div class="tt">🔒 ${R('guestNeedLogin')}</div><button class="btn primary" data-act="logout">${R('btnGoLogin')}</button></div>`
         : lvPlate(L)}</div>
       <div class="hstack">
@@ -915,6 +1000,7 @@ function vResult() {
     <div class="row" style="justify-content:center;margin-top:10px">
       <button class="btn accent big" data-act="again" data-k="${L.key}">🔁 ${R('resAgain')}</button>
       ${next ? `<button class="btn primary big" data-act="play" data-k="${next.key}">▶️ ${R('resNext')}</button>` : ''}
+      ${ST.sess.guest ? '' : `<button class="btn ghost big" data-act="dress">👗 ${R('btnDress')}</button>`}
       <button class="btn ghost big" data-act="levels">🏠 ${R('resMenu')}</button></div>
   </div>`;
 }
@@ -981,6 +1067,25 @@ function vReport() {
       <div class="repsum">全班：有練習 <b>${active}</b> / ${st.length} 人　總練習次數 <b>${runs}</b>　平均準確率 <b>${runs ? accAvg + '%' : '-'}</b>　總經驗 <b>${xpSum}</b></div>` : '<p class="muted">這個班目前沒有帳號。</p>'}
     </div></div>`;
 }
+function vDress() {
+  const tab = ST.dtab || 'hat', eq = ST.P.eq;
+  const cards = ITEMS_UI.filter(i => i.s === tab).map(i => {
+    const own = ST.P.owned.indexOf(i.id) > -1, on = eq[i.s] === i.id;
+    const st = on ? '<div class="ist on">✔ ' + R('itemOn') + '</div>' : own ? '<div class="ist own">' + R('itemWear') + '</div>' : '<div class="ist buy"><i class="cn"></i> ' + i.p + '</div>';
+    return `<button class="itm ${on ? 'on' : own ? 'own' : ST.P.coins >= i.p ? '' : 'cant'}" data-act="item" data-id="${i.id}"><div class="ie">${i.e}</div><div class="in">${rb(i.n)}</div>${st}</button>`;
+  }).join('');
+  return `<div class="wrap wide">
+    <div class="bar"><button class="btn ghost" data-act="home">⬅️ ${R('btnBack')}</button><div class="chip coin"><i class="cn"></i> ${ST.P.coins}</div><div class="grow"></div>
+      <button class="btn ghost" data-act="undress">${R('btnUndress')}</button></div>
+    <h1>👗 ${R('dressTitle')}</h1><div class="muted">${R('dressHint')}</div>
+    <div class="dgrid">
+      <div class="scene"><div class="pnl dprev" style="--tf:rotateY(9deg) translateZ(20px);--cc:#fff6d9">
+        <div class="dpet">${dollHTML(ST.P.animal, eq)}</div>
+        <div class="dani">${ANIMALS.map(a => `<button data-act="pickAnimal" data-a="${a}" class="${a === ST.P.animal ? 'on' : ''}" aria-label="${a}">${a}</button>`).join('')}</div></div></div>
+      <div class="dshop"><div class="tabs">${SLOT_KEYS.map(k => `<button class="tab ${k === tab ? 'on' : ''}" data-act="dtab" data-t="${k}">${SLOT_ICON[k]} ${R(SLOT_T[k])}</button>`).join('')}</div>
+        <div class="scene"><div class="itemgrid w3d">${cards}</div></div><div id="dmsg"></div></div>
+    </div></div>`;
+}
 function render() {
   const app = $('#app');
   const v = ST.view;
@@ -988,7 +1093,7 @@ function render() {
   document.body.classList.toggle('noanim', v === ST.lastView);
   ST.lastView = v;
   app.innerHTML = v === 'login' ? vLogin() : v === 'register' ? vRegister() : v === 'home' ? vHome() : v === 'levels' ? vLevels()
-    : v === 'report' ? vReport() : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'titles' ? vTitles() : v === 'admin' ? vAdmin() : '';
+    : v === 'report' ? vReport() : v === 'dress' ? vDress() : v === 'practice' ? vPractice() : v === 'result' ? vResult() : v === 'titles' ? vTitles() : v === 'admin' ? vAdmin() : '';
   if (v === 'login' || v === 'register') app.innerHTML = '<div class="scene lscene"><div class="wall">' + app.innerHTML + '</div></div>';
   if (v === 'practice') update();
   if (v === 'result') afterResult();
@@ -996,6 +1101,7 @@ function render() {
   if (v === 'register') { const a = $('#pw1'); if (a) a.focus(); }
   if (v === 'levels') applyDepth('.lv');
   if (v === 'titles') applyDepth('.tcard');
+  if (v === 'dress') applyDepth('.itm');
   window.scrollTo(0, 0);
 }
 function go(v) { ST.view = v; ST.msg = null; render(); }
@@ -1178,8 +1284,9 @@ async function finishRun() {
   // 先用預估經驗立刻顯示，後端回覆後再換成正式分數
   const est = ST.sess.guest ? 0 : calcXp(S.correct, acc, secs);
   const before = lvInfo(ST.P.xp);
-  ST.P.xp += est;
-  ST.last = { L, acc, speed, rank, secs, gain: est, before, after: lvInfo(ST.P.xp), saved: ST.sess.guest ? 'guest' : 'pending', animated: false };
+  const estCoin = est > 0 ? Math.round(est * 0.5) + (acc >= 100 ? 5 : 0) : 0;
+  ST.P.xp += est; ST.P.coins += estCoin;
+  ST.last = { L, acc, speed, rank, secs, gain: est, coinGain: estCoin, before, after: lvInfo(ST.P.xp), saved: ST.sess.guest ? 'guest' : 'pending', animated: false };
   sWin();
   setTimeout(() => { ST.view = 'result'; render(); }, 450);
   saveProgLocal();
@@ -1193,8 +1300,9 @@ async function finishRun() {
     } catch (e) { status = 'local'; }
     if (status === 'ok') {
       if (r.after) { ST.P.xp = r.after.xp + pendingXp(); ST.last.gain = r.gain; ST.last.after = lvInfo(ST.P.xp); }
+      if (typeof r.coins === 'number') { ST.P.coins = r.coins + pendingCoins(); ST.last.coinGain = r.coinGain; }
     } else {
-      const q = queueGet(); q.push({ account: ST.sess.account, data, xp: est }); queueSet(q);
+      const q = queueGet(); q.push({ account: ST.sess.account, data, xp: est, coin: estCoin }); queueSet(q);
     }
     ST.last.saved = status;
     saveProgLocal();
@@ -1208,7 +1316,7 @@ function renderXp(animate) {
   if (ST.sess && ST.sess.guest) { box.innerHTML = `<div class="xpgain">🔒 ${R('guestNeedLogin')}</div><button class="btn primary" data-act="logout">${R('btnGoLogin')}</button>`; return; }
   const b = x.before, a = x.after, evo = a.idx > b.idx, up = a.lv > b.lv;
   const w0 = animate ? (a.lv === b.lv ? b.pct : 0) : a.pct;
-  box.innerHTML = `<div class="xpgain">${R('resGain')} <span class="xpnum">+${x.gain}</span></div>` +
+  box.innerHTML = `<div class="xpgain">${R('resGain')} <span class="xpnum">+${x.gain}</span>　${R('resCoin')} <span class="coinnum"><i class="cn"></i> +${x.coinGain || 0}</span></div>` +
     (evo ? `<div class="newsticker">${a.r.i}</div><div class="rank">🎊 ${R('lvEvolve')}</div>` : up ? `<div class="rank">🆙 ${R('lvUp')}</div>` : '') +
     lvBlock(a, w0);
   if (animate) { const i = box.querySelector('.xpbar i'); if (i) setTimeout(() => { i.style.width = a.pct + '%'; }, 150); }
@@ -1293,6 +1401,7 @@ async function startSession(r, account) {
     if (pr && pr.ok) {
       if (pr.data) ST.P = mergeProg(ST.P, pr.data);
       if (pr.level) ST.P.xp = pr.level.xp + pendingXp();
+      applyShop(pr);
       saveProgLocal();
     }
   } catch (e) { /* offline ok */ }
@@ -1354,6 +1463,45 @@ async function adminCall(action, data, okMsg) {
   } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); }
 }
 
+/* ================= 金幣商店：購買、穿脫、存檔 ================= */
+function dmsg(html) { const m = $('#dmsg'); if (m) m.innerHTML = html || ''; }
+async function saveEq() {
+  saveProgLocal();
+  if (!ST.sess || ST.sess.guest) return;
+  try {
+    const r = await api('equip', { token: ST.sess.token, eq: ST.P.eq });
+    if (!r.ok) dmsg('<div class="err">' + errHTML(r.code, r.msg) + '</div>');
+  } catch (e) { dmsg('<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'); }
+}
+function toggleItem(id) {
+  const it = IT[id]; if (!it) return;
+  const owned = ST.P.owned.indexOf(id) > -1;
+  if (owned) {
+    if (ST.P.eq[it.s] === id) delete ST.P.eq[it.s]; else ST.P.eq[it.s] = id;
+    saveEq(); render(); return;
+  }
+  if (ST.P.coins < it.p) { dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', it.p - ST.P.coins) + '</div>'); return; }
+  closeBuy();
+  const o = document.createElement('div'); o.className = 'overlay'; o.id = 'buyOv';
+  o.innerHTML = `<div class="card modal"><div class="ie big">${it.e}</div><h2>${rb(it.n)}</h2><div style="margin:6px 0 14px">${R('buyAsk', it.p)}</div>
+    <div class="row" style="justify-content:center"><button class="btn primary big" data-act="buyYes" data-id="${it.id}"><i class="cn"></i> ${R('btnBuy')}</button><button class="btn ghost big" data-act="buyNo">${R('btnCancel')}</button></div></div>`;
+  document.body.appendChild(o);
+}
+function closeBuy() { const o = $('#buyOv'); if (o) o.remove(); }
+async function buyItem(id) {
+  const it = IT[id]; closeBuy(); if (!it) return;
+  try {
+    const r = await api('buyItem', { token: ST.sess.token, id });
+    if (r.ok) {
+      ST.P.coins = r.coins + pendingCoins(); ST.P.owned = r.owned; ST.P.eq[it.s] = id;
+      saveEq(); render();
+    } else if (r.code === 'OWNED') { if (ST.P.owned.indexOf(id) === -1) ST.P.owned.push(id); render(); }
+    else if (r.code === 'NO_COIN') dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', Math.max(0, it.p - ST.P.coins)) + '</div>');
+    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+    else dmsg('<div class="err">' + errHTML(r.code, r.msg) + '</div>');
+  } catch (e) { dmsg('<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'); }
+}
+
 /* ================= events ================= */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
@@ -1377,12 +1525,19 @@ document.addEventListener('click', e => {
       const art = el.querySelector('.art'); if (art) art.textContent = ST.P.animal;
       const pet = $('.hero .pet');
       if (pet) {
-        pet.textContent = ST.P.animal;
+        pet.innerHTML = dollHTML(ST.P.animal, ST.sess.guest ? {} : ST.P.eq);
         if (pet.animate) pet.animate([{ transform: 'scale(.3) rotate(-18deg)' }, { transform: 'scale(1.2) rotate(6deg)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
       }
       break;
     }
     case 'noticeOk': closeNotice(); break;
+    case 'dress': if (!ST.sess.guest) go('dress'); break;
+    case 'dtab': ST.dtab = el.dataset.t; render(); break;
+    case 'item': toggleItem(el.dataset.id); break;
+    case 'buyYes': buyItem(el.dataset.id); break;
+    case 'buyNo': closeBuy(); break;
+    case 'undress': ST.P.eq = {}; saveEq(); render(); break;
+    case 'pickAnimal': ST.P.animal = el.dataset.a; saveProg(); render(); break;
     case 'mode': ST.mode = el.dataset.m; ST.tab = 'finger'; go('levels'); break;
     case 'tab': ST.tab = el.dataset.t; render(); break;
     case 'levels': go('levels'); break;
