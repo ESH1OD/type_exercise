@@ -1741,6 +1741,112 @@ function boot() {
   }
   render();
 }
+/* ================= 擴充：帳號補學年度、改管理者密碼、過關經驗金幣、穿戴位置 ================= */
+/* 貼在 index.html 裡「window.__typing = {」那一行的正上方 */
+
+/* ---- 過關經驗與金幣參數 ---- */
+const EXTRA_CFG = { xpRate: 1, xpBase: 0, coinBase: 0 };
+Object.assign(CFG0, EXTRA_CFG);
+ST.CFG = Object.assign({}, EXTRA_CFG, ST.CFG);
+CFG_FIELDS.push(
+  ['xpRate', '過關經驗整體比例（2＝兩倍）', '經驗'],
+  ['xpBase', '每過一關的基礎經驗', '經驗'],
+  ['coinBase', '每過一關的基礎金幣', '金幣']
+);
+const keyXp = calcXp;
+calcXp = function (keys, acc, secs) {
+  return keys > 0 ? Math.round(keyXp(keys, acc, secs) * ST.CFG.xpRate + ST.CFG.xpBase) : 0;
+};
+liveXp = function (S) {   // 練習中不先算基礎經驗，過關才加
+  const t = S.correct + S.wrong;
+  const secs = S.started ? Math.max(1, Math.round((Date.now() - S.t0) / 1000)) : 1;
+  return Math.round(keyXp(S.correct, t ? 100 * S.correct / t : 100, secs) * ST.CFG.xpRate);
+};
+cfgPreview = function (c) {
+  const raw = Math.round(Math.min(20, 25 * c.maxKeysPerSec) * c.xpPerKey * c.xpMult95);
+  const xp = Math.round(raw * c.xpRate + c.xpBase);
+  return '例：打 20 個鍵、全對 → 經驗 ' + xp + '、金幣 ' + (Math.round(xp * c.coinRate) + c.coinBase + c.coinPerfect) + '（不含升級獎勵）';
+};
+
+/* ---- 管理頁新增兩張卡片 ---- */
+const baseAdmin = vAdmin;
+vAdmin = function () {
+  const inp = 'style="font:inherit;padding:6px 10px;border:3px solid var(--line);border-radius:12px"';
+  const cards = `
+  <div class="card" style="margin-top:16px"><b>🔁 舊帳號補上學年度</b>
+    <div class="muted">例：wyes30524 → wyes11530524。密碼、經驗、金幣、成績都保留。</div>
+    <div class="row" style="margin-top:8px"><input id="yrIn" maxlength="3" inputmode="numeric" placeholder="115" ${inp}>
+    <button type="button" class="btn primary" data-act="yrRename">預覽並修改</button></div><div id="yrMsg"></div></div>
+  <div class="card" style="margin-top:16px"><b>🔑 修改管理者密碼</b>
+    <div class="row" style="margin-top:8px">
+    <input id="apOld" type="password" placeholder="目前密碼" autocomplete="current-password" ${inp}>
+    <input id="apNew" type="password" placeholder="新密碼（至少 8 字）" autocomplete="new-password" ${inp}>
+    <input id="apNew2" type="password" placeholder="再輸入一次新密碼" autocomplete="new-password" ${inp}>
+    <button type="button" class="btn primary" data-act="apSave">修改密碼</button></div><div id="apMsg"></div></div>`;
+  return baseAdmin().replace(/<\/div>\s*$/, () => cards + '</div>');
+};
+function boxMsg(id, ok, text) {
+  const m = $(id); if (m) m.innerHTML = '<div class="' + (ok ? 'okmsg' : 'err') + '">' + esc(text) + '</div>';
+}
+function renameYear() {
+  const year = $('#yrIn').value.trim();
+  if (!/^\d{3}$/.test(year)) { boxMsg('#yrMsg', false, '學年度要填 3 位數字'); return; }
+  busy(R('busyTitle'), async function () {
+    try {
+      const call = apply => api('adminRenameYear', { token: ST.sess.token, year, apply });
+      let r = await call(false);
+      if (!r.ok) { boxMsg('#yrMsg', false, r.msg || r.code); return; }
+      const skip = r.skipped.length ? '\n\n略過（新帳號已存在）' + r.skipped.length + ' 個：' + r.skipped.slice(0, 10).join('、') : '';
+      if (!r.pairs.length) { boxMsg('#yrMsg', true, '沒有需要修改的舊帳號' + skip); return; }
+      const sample = r.pairs.slice(0, 8).map(p => p.from + ' → ' + p.to).join('\n');
+      if (!window.confirm('將修改 ' + r.pairs.length + ' 個帳號：\n' + sample + (r.pairs.length > 8 ? '\n…' : '') + skip + '\n\n確定修改？')) return;
+      r = await call(true);
+      if (!r.ok) { boxMsg('#yrMsg', false, r.msg || r.code); return; }
+      await loadAdmin();
+      boxMsg('#yrMsg', true, '已修改 ' + r.pairs.length + ' 個帳號，請通知學生使用新帳號。');
+    } catch (e) { boxMsg('#yrMsg', false, '沒收到回應，請重新整理後再按一次確認結果'); }
+  });
+}
+function changeAdminPwd() {
+  const oldPassword = $('#apOld').value, newPassword = $('#apNew').value;
+  if (newPassword !== $('#apNew2').value) { boxMsg('#apMsg', false, '兩次新密碼不同'); return; }
+  busy(R('busyTitle'), async function () {
+    try {
+      const r = await api('adminChangePassword', { token: ST.sess.token, oldPassword, newPassword });
+      if (!r.ok) { boxMsg('#apMsg', false, r.msg || r.code); return; }
+      ST.sess.token = r.token; ssSet('typing.sess', JSON.stringify(ST.sess));
+      render(); boxMsg('#apMsg', true, '密碼已修改，下次登入請用新密碼。');
+    } catch (e) { boxMsg('#apMsg', false, '沒收到回應，請登出後用新、舊密碼確認'); }
+  });
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || ST.lock) return;
+  switch (el.dataset.act) {
+    case 'yrRename': renameYear(); break;
+    case 'apSave': changeAdminPwd(); break;
+    /* 下面三個按鈕原本的程式被註解掉了，這裡補回 */
+    case 'undress': changeEq(() => { ST.P.eq = {}; }); break;
+    case 'pickAnimal': ST.P.animal = el.dataset.a; saveProgSoon(); render(); break;
+    case 'adRefresh': busy(R('busyTitle'), loadAdmin); break;
+  }
+});
+
+/* ---- 穿戴位置：每個道具以「中心點」定位 [水平, 垂直, 大小]，單位是小動物大小的比例 ---- */
+const FIT = { hat: [.5, .08, .48], face: [.5, .55, .48], neck: [.5, 1.04, .36], hand: [1.02, .86, .42], aura: [.5, .5, 1.5] };
+/* 個別小動物微調垂直位置，覺得偏高就加大數字、偏低就減小 */
+const FIT_Y = { '🐰': { hat: .16, face: .62 }, '🐸': { hat: .02, face: .32 }, '🐥': { face: .42 } };
+dollHTML = function (animal, eq) {
+  eq = eq || {};
+  const g = k => {
+    const it = eq[k] && IT[eq[k]];
+    if (!it || it.s !== k) return '';
+    let [x, y, s] = FIT[k];
+    if (FIT_Y[animal] && FIT_Y[animal][k] !== undefined) y = FIT_Y[animal][k];
+    if (it.id === 'lens') { x = .76; y = .62; s = .4; }   // 放大鏡放在臉旁
+    return `<span class="d-${k}" style="left:${x}em;top:${y}em;right:auto;bottom:auto;transform:translate(-50%,-50%);font-size:1em"><span style="display:block;font-size:${s}em;line-height:1">${it.e}</span></span>`;
+  };
+  return '<span class="doll" style="width:1em;height:1em;margin:.25em .2em">' + g('aura') + '<span class="d-base">' + esc(animal) + '</span>' + g('neck') + g('face') + g('hat') + g('hand') + '</span>';
+};  
 window.__typing = { applyDepth, showNotice, ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey, lvInfo, calcXp };
 boot();
 })();
