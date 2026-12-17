@@ -523,6 +523,13 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 .cfgrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px dashed #cdd4ea}
 .cfgrow small{color:var(--ink2)}
 .cfgrow input{width:110px;font:inherit;padding:4px 8px;border:2px solid #9aa5c4;border-radius:10px;text-align:right}
+  /* ---------- 處理中鎖定 ---------- */
+.overlay.busy{z-index:60;background:rgba(39,50,74,.45);animation:bfade .15s ease .25s backwards;cursor:progress;outline:none}
+@keyframes bfade{from{opacity:0}}
+.spin{width:52px;height:52px;margin:0 auto 10px;border:6px solid #e7ebf6;border-top-color:var(--primary);border-radius:50%;animation:spin .9s linear infinite}
+.spin.sm{display:inline-block;width:1.1em;height:1.1em;border-width:3px;margin:0 8px 0 0;vertical-align:-.15em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:spin 2s linear infinite!important}}
 </style>
 </head>
 <body>
@@ -579,7 +586,12 @@ const MIX_WORDS = [["打字", ["ㄉㄚˇ", "ㄗˋ"], "typing"], ["學校", ["ㄒ
 /*APP_START*/
 (function () {
 'use strict';
-
+Object.assign(T, {
+  busyTitle: '處{ㄔㄨˇ}理{ㄌㄧˇ}中{ㄓㄨㄥ}…',
+  busyHint: '請{ㄑㄧㄥˇ}稍{ㄕㄠ}等{ㄉㄥˇ}一{ㄧˊ}下{ㄒㄧㄚˋ}，不{ㄅㄨˊ}要{ㄧㄠˋ}重{ㄔㄨㄥˊ}複{ㄈㄨˋ}按{ㄢˋ}喔{ㄛ}！',
+  buying: '購{ㄍㄡˋ}買{ㄇㄞˇ}中{ㄓㄨㄥ}…',
+  resSaving: '成{ㄔㄥˊ}績{ㄐㄧ}儲{ㄔㄨˇ}存{ㄘㄨㄣˊ}中{ㄓㄨㄥ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}等{ㄉㄥˇ}…'
+});
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -795,13 +807,41 @@ async function saveProg() {
 /* ================= network ================= */
 async function api(action, data) {
   if (!ST.GAS) throw { code: 'NOGAS' };
-  let res;
+  const ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+  const tm = ctl ? setTimeout(() => ctl.abort(), 25000) : 0;
   try {
-    res = await fetch(ST.GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, data || {})) });
+    const res = await fetch(ST.GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, data || {})), signal: ctl ? ctl.signal : undefined });
+    return await res.json();
   } catch (e) { throw { code: 'NET' }; }
-  try { return await res.json(); } catch (e) { throw { code: 'NET' }; }
+  finally { if (tm) clearTimeout(tm); }
 }
 function errHTML(code, msg) { return T['e_' + code] ? R('e_' + code) : esc(msg || ''); }
+  /* ================= 處理中鎖定：送出資料時整個畫面鎖住，等後端回覆才放開 ================= */
+function busyShow(title) {
+  busyHide();
+  const a = document.activeElement; if (a && a.blur) a.blur();
+  const o = document.createElement('div');
+  o.className = 'overlay busy'; o.id = 'busyOv'; o.tabIndex = -1;
+  o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-live', 'assertive');
+  o.innerHTML = '<div class="card modal"><div class="spin"></div><h2>⏳ ' + title + '</h2><div class="muted">' + R('busyHint') + '</div></div>';
+  document.body.appendChild(o);
+  o.focus();
+}
+function busyHide() { const o = $('#busyOv'); if (o) o.remove(); }
+/** 執行 fn 期間鎖住畫面；已經在處理中就直接忽略這次呼叫（防狂點）。 */
+async function busy(title, fn) {
+  if (ST.lock) return;
+  ST.lock = true;
+  busyShow(title || R('busyTitle'));
+  try { return await fn(); }
+  finally { ST.lock = false; busyHide(); }
+}
+let progTimer = 0;
+/** 換動物等小改動：先存本機，停手 1.2 秒後才送一次到後端。 */
+function saveProgSoon() {
+  saveProgLocal(); clearTimeout(progTimer);
+  progTimer = setTimeout(function () { progTimer = 0; saveProg(); }, 1200);
+}
 const queueGet = () => jparse(lsGet('typing.queue'), []);
 const queueSet = q => lsSet('typing.queue', JSON.stringify(q.slice(-200)));
 /* 還沒傳到後端的成績，先用預估經驗算在畫面上 */
@@ -881,7 +921,7 @@ function vLogin() {
     </form>
     ${ST.GAS ? '' : `<div class="err" style="margin-top:12px"><b>${R('noGasTitle')}</b><br>${R('noGasText')}</div>`}
     <p><button class="btn ghost" data-act="guest">${R('btnGuest')}</button></p>
-    <div class="ver">版本 2026.12.16-a</div>
+    <div class="ver">版本 2026.12.17-a</div>
   </div>`;
 }
 function vRegister() {
@@ -1068,12 +1108,14 @@ async function saveCfg(reset) {
     }
     body.cfg = cfg;
   }
-  try {
-    const r = await api('adminSetConfig', body);
-    if (r.ok) { a.cfg = r.cfg; render(); $('#cfgMsg').innerHTML = '<div class="okmsg">已儲存，全班一起套用。</div>'; }
-    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
-    else $('#cfgMsg').innerHTML = '<div class="err">' + esc(r.msg || r.code) + '</div>';
-  } catch (e) { $('#cfgMsg').innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  await busy(R('busyTitle'), async function () {
+    try {
+      const r = await api('adminSetConfig', body);
+      if (r.ok) { a.cfg = r.cfg; render(); $('#cfgMsg').innerHTML = '<div class="okmsg">已儲存，全班一起套用。</div>'; }
+      else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+      else $('#cfgMsg').innerHTML = '<div class="err">' + esc(r.msg || r.code) + '</div>';
+    } catch (e) { $('#cfgMsg').innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  });
 }
 function vAdmin() {
   const a = ST.admin;
@@ -1391,7 +1433,9 @@ function renderXp(animate) {
 function afterResult() {
   const x = ST.last; if (!x) return;
   const m = $('#savemsg');
-  if (m) m.innerHTML = x.saved === 'ok' ? '✅ ' + R('resSaved') : x.saved === 'guest' ? '💾 ' + R('resGuest') : x.saved === 'local' ? '💾 ' + R('resLocal') : '';
+  const pend = x.saved === 'pending';
+  if (m) m.innerHTML = pend ? '<span class="spin sm"></span>' + R('resSaving') : x.saved === 'ok' ? '✅ ' + R('resSaved') : x.saved === 'guest' ? '💾 ' + R('resGuest') : x.saved === 'local' ? '💾 ' + R('resLocal') : '';
+  $$('.res .btn[data-act]').forEach(function (b) { b.disabled = pend; });
   renderXp(!x.animated); x.animated = true;
   if (x.after.lv > x.before.lv && !x.noticed) { x.noticed = true; setTimeout(() => { if (ST.view === 'result') showNotice(x); }, 1100); }
   const c = $('#confetti');
@@ -1461,7 +1505,7 @@ function closeNotice() { const o = $('#noticeOv'); if (o) o.remove(); }
 async function startSession(r, account) {
   ST.sess = { account: r.account || account, token: r.token, role: r.role, guest: false };
   ssSet('typing.sess', JSON.stringify(ST.sess));
-  if (r.role === 'admin') { ST.admin = null; go('admin'); loadAdmin(); return; }
+   if (r.role === 'admin') { ST.admin = null; go('admin'); await loadAdmin(); return; }
   loadProg();
   try {
     const pr = await api('loadProgress', { token: ST.sess.token });
@@ -1476,29 +1520,29 @@ async function startSession(r, account) {
   saveProg(); flushQueue();
 }
 async function doLogin(acc, pwd) {
-  if (ST.busy) return; ST.busy = true;
-  const msg = $('#msg'); if (msg) msg.innerHTML = '<div class="muted">' + R('loggingIn') + '</div>';
-  try {
-    const r = await api('login', { account: acc, password: pwd });
-    if (r.ok) { await startSession(r, acc); }
-    else if (r.code === 'NEED_REGISTER') { ST.reg = { account: acc.trim().toLowerCase() }; go('register'); }
-    else { ST.msg = '<div class="err">' + errHTML(r.code, r.msg) + '</div>'; render(); const a = $('#acc'); if (a) a.value = acc; }
-  } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); const a = $('#acc'); if (a) a.value = acc; }
-  ST.busy = false;
+  await busy(R('loggingIn'), async function () {
+    try {
+      const r = await api('login', { account: acc, password: pwd });
+      if (r.ok) { await startSession(r, acc); }
+      else if (r.code === 'NEED_REGISTER') { ST.reg = { account: acc.trim().toLowerCase() }; go('register'); }
+      else { ST.msg = '<div class="err">' + errHTML(r.code, r.msg) + '</div>'; render(); const a = $('#acc'); if (a) a.value = acc; }
+    } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); const a = $('#acc'); if (a) a.value = acc; }
+  });
 }
 async function doRegister(p1, p2) {
-  if (ST.busy) return;
+  if (ST.lock) return;
   if (p1 !== p2) { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + R('pwdNotSame') + '</div>'; return; }
-  ST.busy = true;
-  try {
-    const r = await api('register', { account: ST.reg.account, password: p1 });
-    if (r.ok) await startSession(r, ST.reg.account);
-    else { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + errHTML(r.code, r.msg) + '</div>'; }
-  } catch (e) { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
-  ST.busy = false;
+  await busy(R('busyTitle'), async function () {
+    try {
+      const r = await api('register', { account: ST.reg.account, password: p1 });
+      if (r.ok) await startSession(r, ST.reg.account);
+      else { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + errHTML(r.code, r.msg) + '</div>'; }
+    } catch (e) { const m = $('#msg'); if (m) m.innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  });
 }
 function logout(msg) {
   stopRun(); ST.run = null; closeQuit();
+    if (progTimer) { clearTimeout(progTimer); progTimer = 0; if (ST.sess && !ST.sess.guest) saveProg(); }
   ST.sess = null; ssSet('typing.sess', null); ST.P = null; ST.admin = null; ST.regAcc = '';
   ST.msg = msg || null; ST.view = 'login'; render();
 }
@@ -1516,39 +1560,57 @@ async function loadAdmin() {
 }
 async function openReport() {
   const sel = $('#clsSel'); if (!sel) return;
-  const m = $('#repMsg'); if (m) m.innerHTML = '<div class="muted">' + esc(TA.exporting) + '</div>';
-  try {
-    const r = await api('adminClassReport', { token: ST.sess.token, cls: sel.value });
-    if (r.ok) { ST.report = r; go('report'); }
-    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
-    else if (m) m.innerHTML = '<div class="err">' + esc(r.msg || r.code) + '</div>';
-  } catch (e) { if (m) m.innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  const cls = sel.value, m = $('#repMsg');
+  await busy(R('busyTitle'), async function () {
+    try {
+      const r = await api('adminClassReport', { token: ST.sess.token, cls: cls });
+      if (r.ok) { ST.report = r; go('report'); }
+      else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+      else if (m) m.innerHTML = '<div class="err">' + esc(r.msg || r.code) + '</div>';
+    } catch (e) { if (m) m.innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
+  });
 }
 async function adminCall(action, data, okMsg) {
-  try {
-    const r = await api(action, Object.assign({ token: ST.sess.token }, data));
-    if (r.ok) { await loadAdmin(); ST.msg = okMsg ? '<div class="okmsg">' + esc(okMsg) + '</div>' : null; render(); }
-    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
-    else { ST.msg = '<div class="err">' + esc(r.msg || r.code) + '</div>'; render(); }
-  } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); }
+  await busy(R('busyTitle'), async function () {
+    try {
+      const r = await api(action, Object.assign({ token: ST.sess.token }, data));
+      if (r.ok) { await loadAdmin(); ST.msg = okMsg ? '<div class="okmsg">' + esc(okMsg) + '</div>' : null; render(); }
+      else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+      else { ST.msg = '<div class="err">' + esc(r.msg || r.code) + '</div>'; render(); }
+    } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; render(); }
+  });
 }
 
 /* ================= 金幣商店：購買、穿脫、存檔 ================= */
 function dmsg(html) { const m = $('#dmsg'); if (m) m.innerHTML = html || ''; }
-async function saveEq() {
+  function closeBuy() { const o = $('#buyOv'); if (o) o.remove(); }
+/** 把目前裝備送到後端；失敗就退回 prev，並回傳錯誤訊息 HTML（成功回傳空字串）。 */
+async function saveEq(prev) {
   saveProgLocal();
-  if (!ST.sess || ST.sess.guest) return;
+  if (!ST.sess || ST.sess.guest) return '';
+  let bad = '';
   try {
     const r = await api('equip', { token: ST.sess.token, eq: ST.P.eq });
-    if (!r.ok) dmsg('<div class="err">' + errHTML(r.code, r.msg) + '</div>');
-  } catch (e) { dmsg('<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'); }
+    if (!r.ok) bad = errHTML(r.code, r.msg);
+  } catch (e) { bad = errHTML(e.code || 'ERROR'); }
+  if (bad && prev) { ST.P.eq = prev; saveProgLocal(); }
+  return bad;
+}
+/** 穿脫道具：鎖住畫面，等後端存好才重畫。 */
+function changeEq(mutate) {
+  return busy(R('busyTitle'), async function () {
+    const prev = Object.assign({}, ST.P.eq);
+    mutate();
+    const bad = await saveEq(prev);
+    render();
+    if (bad) dmsg('<div class="err">' + bad + '</div>');
+  });
 }
 function toggleItem(id) {
   const it = IT[id]; if (!it) return;
-  const owned = ST.P.owned.indexOf(id) > -1;
-  if (owned) {
-    if (ST.P.eq[it.s] === id) delete ST.P.eq[it.s]; else ST.P.eq[it.s] = id;
-    saveEq(); render(); return;
+  if (ST.P.owned.indexOf(id) > -1) {
+    changeEq(function () { if (ST.P.eq[it.s] === id) delete ST.P.eq[it.s]; else ST.P.eq[it.s] = id; });
+    return;
   }
   if (ST.P.coins < priceOf(it)) { dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', priceOf(it) - ST.P.coins) + '</div>'); return; }
   closeBuy();
@@ -1557,24 +1619,33 @@ function toggleItem(id) {
     <div class="row" style="justify-content:center"><button class="btn primary big" data-act="buyYes" data-id="${it.id}"><i class="cn"></i> ${R('btnBuy')}</button><button class="btn ghost big" data-act="buyNo">${R('btnCancel')}</button></div></div>`;
   document.body.appendChild(o);
 }
-function closeBuy() { const o = $('#buyOv'); if (o) o.remove(); }
 async function buyItem(id) {
-  const it = IT[id]; closeBuy(); if (!it) return;
-  try {
-    const r = await api('buyItem', { token: ST.sess.token, id });
-    if (r.ok) {
-      ST.P.coins = r.coins + pendingCoins(); ST.P.owned = r.owned; ST.P.eq[it.s] = id;
-      saveEq(); render();
-    } else if (r.code === 'OWNED') { if (ST.P.owned.indexOf(id) === -1) ST.P.owned.push(id); render(); }
-    else if (r.code === 'NO_COIN') dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', Math.max(0, priceOf(it) - ST.P.coins)) + '</div>');
-    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
-    else dmsg('<div class="err">' + errHTML(r.code, r.msg) + '</div>');
-  } catch (e) { dmsg('<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'); }
+  const it = IT[id]; if (!it) { closeBuy(); return; }
+  await busy(R('buying'), async function () {
+    closeBuy();
+    let bad = '';
+    try {
+      const r = await api('buyItem', { token: ST.sess.token, id });
+      if (r.ok) {
+        const prev = Object.assign({}, ST.P.eq);
+        ST.P.coins = r.coins + pendingCoins(); ST.P.owned = r.owned; ST.P.eq[it.s] = id;
+        bad = await saveEq(prev);
+        render();
+        if (bad) dmsg('<div class="err">' + bad + '</div>');
+        return;
+      }
+      if (r.code === 'OWNED') { if (ST.P.owned.indexOf(id) === -1) ST.P.owned.push(id); render(); return; }
+      if (r.code === 'UNAUTHORIZED') { logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>'); return; }
+      bad = r.code === 'NO_COIN' ? '<i class="cn"></i> ' + R('noCoin', Math.max(0, priceOf(it) - ST.P.coins)) : errHTML(r.code, r.msg);
+    } catch (e) { bad = errHTML(e.code || 'ERROR'); }
+    dmsg('<div class="err">' + bad + '</div>');
+  });
 }
 
 /* ================= events ================= */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
+  if (ST.lock) { e.preventDefault(); return; }
   const a = el.dataset.act;
   switch (a) {
     case 'togglePwd': { const i = $('#' + el.dataset.t); if (!i) break; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.innerHTML = R(show ? 'btnHidePwd' : 'btnShowPwd'); break; }
@@ -1591,7 +1662,7 @@ document.addEventListener('click', e => {
     case 'home': go('home'); break;
     case 'animal': {
       const i = (ANIMALS.indexOf(ST.P.animal) + 1) % ANIMALS.length;
-      ST.P.animal = ANIMALS[i]; saveProg();
+            ST.P.animal = ANIMALS[i]; saveProgSoon();
       const art = el.querySelector('.art'); if (art) art.textContent = ST.P.animal;
       const pet = $('.hero .pet');
       if (pet) {
@@ -1606,8 +1677,8 @@ document.addEventListener('click', e => {
     case 'item': toggleItem(el.dataset.id); break;
     case 'buyYes': buyItem(el.dataset.id); break;
     case 'buyNo': closeBuy(); break;
-    case 'undress': ST.P.eq = {}; saveEq(); render(); break;
-    case 'pickAnimal': ST.P.animal = el.dataset.a; saveProg(); render(); break;
+    /* case 'undress': ST.P.eq = {}; saveEq(); render(); break; */
+    /* case 'pickAnimal': ST.P.animal = el.dataset.a; saveProg(); render(); break; */
     case 'mode': ST.mode = el.dataset.m; ST.tab = 'finger'; go('levels'); break;
     case 'tab': ST.tab = el.dataset.t; render(); break;
     case 'levels': go('levels'); break;
@@ -1616,7 +1687,7 @@ document.addEventListener('click', e => {
     case 'quitKeep': closeQuit(); if (ST.run) ST.run.paused = false; break;
     case 'quitLeave': closeQuit(); stopRun(); ST.run = null; go('levels'); break;
     case 'toggleMode': el.blur(); toggleIme(); break;
-    case 'adRefresh': loadAdmin(); break;
+    /* case 'adRefresh': loadAdmin(); break; */
     case 'adReport': openReport(); break;
     case 'cfgSave': saveCfg(false); break;
     case 'cfgReset': if (window.confirm('要把所有參數還原成預設值嗎？')) saveCfg(true); break;
