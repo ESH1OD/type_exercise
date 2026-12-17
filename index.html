@@ -519,6 +519,10 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 .itm.on{border-color:var(--ok);background:linear-gradient(160deg,#fff,#e2f8ec)}
 .itm.cant{filter:grayscale(.55);opacity:.8}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr}.scene>.pnl{transform:none!important}}
+.cfggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:8px 20px}
+.cfgrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px dashed #cdd4ea}
+.cfgrow small{color:var(--ink2)}
+.cfgrow input{width:110px;font:inherit;padding:4px 8px;border:2px solid #9aa5c4;border-radius:10px;text-align:right}
 </style>
 </head>
 <body>
@@ -527,7 +531,7 @@ body.noanim .login{animation:sway 6s ease-in-out infinite}
 <script>
 /*DATA_START*/
 const T = {"loginTitle": "歡{ㄏㄨㄢ}迎{ㄧㄥˊ}來{ㄌㄞˊ}到{ㄉㄠˋ}打{ㄉㄚˇ}字{ㄗˋ}小{ㄒㄧㄠˇ}勇{ㄩㄥˇ}士{ㄕˋ}", "tagline": "天{ㄊㄧㄢ}天{ㄊㄧㄢ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，變{ㄅㄧㄢˋ}成{ㄔㄥˊ}打{ㄉㄚˇ}字{ㄗˋ}高{ㄍㄠ}手{ㄕㄡˇ}！", "lblAccount": "帳{ㄓㄤˋ}號{ㄏㄠˋ}", "lblPassword": "密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnLogin": "登{ㄉㄥ}入{ㄖㄨˋ}", "btnGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}（不{ㄅㄨˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}成{ㄔㄥˊ}績{ㄐㄧ}）", "btnShowPwd": "看{ㄎㄢˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnHidePwd": "藏{ㄘㄤˊ}起{ㄑㄧˇ}來{ㄌㄞˊ}", "loggingIn": "登{ㄉㄥ}入{ㄖㄨˋ}中{ㄓㄨㄥ}…", "regTitle": "第{ㄉㄧˋ}一{ㄧ}次{ㄘˋ}來{ㄌㄞˊ}，請{ㄑㄧㄥˇ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "regHint": "請{ㄑㄧㄥˇ}輸{ㄕㄨ}入{ㄖㄨˋ}兩{ㄌㄧㄤˇ}次{ㄘˋ}相{ㄒㄧㄤ}同{ㄊㄨㄥˊ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}，至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}，要{ㄧㄠˋ}記{ㄐㄧˋ}住{ㄓㄨˋ}喔{ㄛ}！", "lblPassword2": "確{ㄑㄩㄝˋ}認{ㄖㄣˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}", "btnRegister": "完{ㄨㄢˊ}成{ㄔㄥˊ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}", "pwdNotSame": "兩{ㄌㄧㄤˇ}次{ㄘˋ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}密{ㄇㄧˋ}碼{ㄇㄚˇ}不{ㄅㄨˋ}同{ㄊㄨㄥˊ}", "btnBackLogin": "回{ㄏㄨㄟˊ}登{ㄉㄥ}入{ㄖㄨˋ}頁{ㄧㄝˋ}", "noGasTitle": "還{ㄏㄞˊ}沒{ㄇㄟˊ}有{ㄧㄡˇ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}", "noGasText": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}，或{ㄏㄨㄛˋ}選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}訪{ㄈㄤˇ}客{ㄎㄜˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}。", "e_WRONG_PASSWORD": "帳{ㄓㄤˋ}號{ㄏㄠˋ}或{ㄏㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}有{ㄧㄡˇ}錯{ㄘㄨㄛˋ}，再{ㄗㄞˋ}試{ㄕˋ}試{ㄕˋ}看{ㄎㄢˋ}", "e_LOCKED": "錯{ㄘㄨㄛˋ}太{ㄊㄞˋ}多{ㄉㄨㄛ}次{ㄘˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}等{ㄉㄥˇ} 5 分{ㄈㄣ}鐘{ㄓㄨㄥ}，或{ㄏㄨㄛˋ}請{ㄑㄧㄥˇ}老{ㄌㄠˇ}師{ㄕ}幫{ㄅㄤ}忙{ㄇㄤˊ}", "e_REG_CLOSED": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}無{ㄨˊ}法{ㄈㄚˇ}新{ㄒㄧㄣ}增{ㄗㄥ}帳{ㄓㄤˋ}號{ㄏㄠˋ}，請{ㄑㄧㄥˇ}找{ㄓㄠˇ}老{ㄌㄠˇ}師{ㄕ}", "e_EXISTS": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}已{ㄧˇ}經{ㄐㄧㄥ}設{ㄕㄜˋ}定{ㄉㄧㄥˋ}過{ㄍㄨㄛˋ}密{ㄇㄧˋ}碼{ㄇㄚˇ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}直{ㄓˊ}接{ㄐㄧㄝ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_BAD_ACCOUNT": "請{ㄑㄧㄥˇ}諮{ㄗ}詢{ㄒㄩㄣˊ}老{ㄌㄠˇ}師{ㄕ}", "e_BAD_INPUT": "請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}輸{ㄕㄨ}入{ㄖㄨˋ}的{˙ㄉㄜ}內{ㄋㄟˋ}容{ㄖㄨㄥˊ}，密{ㄇㄧˋ}碼{ㄇㄚˇ}至{ㄓˋ}少{ㄕㄠˇ} 4 個{ㄍㄜˋ}字{ㄗˋ}", "e_NOT_READY": "老{ㄌㄠˇ}師{ㄕ}還{ㄏㄞˊ}沒{ㄇㄟˊ}準{ㄓㄨㄣˇ}備{ㄅㄟˋ}好{ㄏㄠˇ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_UNAUTHORIZED": "登{ㄉㄥ}入{ㄖㄨˋ}時{ㄕˊ}間{ㄐㄧㄢ}到{ㄉㄠˋ}了{˙ㄌㄜ}，請{ㄑㄧㄥˇ}重{ㄔㄨㄥˊ}新{ㄒㄧㄣ}登{ㄉㄥ}入{ㄖㄨˋ}", "e_ERROR": "系{ㄒㄧˋ}統{ㄊㄨㄥˇ}有{ㄧㄡˇ}點{ㄉㄧㄢˇ}忙{ㄇㄤˊ}，請{ㄑㄧㄥˇ}稍{ㄕㄠ}後{ㄏㄡˋ}再{ㄗㄞˋ}試{ㄕˋ}", "e_NET": "連{ㄌㄧㄢˊ}不{ㄅㄨˊ}上{ㄕㄤˋ}網{ㄨㄤˇ}路{ㄌㄨˋ}，請{ㄑㄧㄥˇ}檢{ㄐㄧㄢˇ}查{ㄔㄚˊ}網{ㄨㄤˇ}路{ㄌㄨˋ}", "e_NOGAS": "找{ㄓㄠˇ}不{ㄅㄨˊ}到{ㄉㄠˋ}連{ㄌㄧㄢˊ}線{ㄒㄧㄢˋ}網{ㄨㄤˇ}址{ㄓˇ}，請{ㄑㄧㄥˇ}用{ㄩㄥˋ}老{ㄌㄠˇ}師{ㄕ}給{ㄍㄟˇ}的{˙ㄉㄜ}連{ㄌㄧㄢˊ}結{ㄐㄧㄝˊ}進{ㄐㄧㄣˋ}來{ㄌㄞˊ}", "e_FORBIDDEN": "這{ㄓㄜˋ}個{ㄍㄜˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}沒{ㄇㄟˊ}有{ㄧㄡˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}功{ㄍㄨㄥ}能{ㄋㄥˊ}", "hello": "你{ㄋㄧˇ}好{ㄏㄠˇ}，%1！", "chooseMode": "今{ㄐㄧㄣ}天{ㄊㄧㄢ}想{ㄒㄧㄤˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}什{ㄕㄣˊ}麼{˙ㄇㄜ}？", "modeEn": "英{ㄧㄥ}文{ㄨㄣˊ}打{ㄉㄚˇ}字{ㄗˋ}", "modeEnDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} A B C 和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}單{ㄉㄢ}字{ㄗˋ}", "modeZh": "注{ㄓㄨˋ}音{ㄧㄣ}打{ㄉㄚˇ}字{ㄗˋ}", "modeZhDesc": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ} ㄅㄆㄇ 和{ㄏㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}字{ㄗˋ}詞{ㄘˊ}", "modeMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "modeMixDesc": "用{ㄩㄥˋ} Shift 鍵{ㄐㄧㄢˋ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}中{ㄓㄨㄥ}文{ㄨㄣˊ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}", "btnLogout": "登{ㄉㄥ}出{ㄔㄨ}", "lblSound": "聲{ㄕㄥ}音{ㄧㄣ}", "lblAnimal": "我{ㄨㄛˇ}的{˙ㄉㄜ}小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}", "tipShift": "小{ㄒㄧㄠˇ}提{ㄊㄧˊ}醒{ㄒㄧㄥˇ}：按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，可{ㄎㄜˇ}以{ㄧˇ}切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}注{ㄓㄨˋ}音{ㄧㄣ}和{ㄏㄢˋ}英{ㄧㄥ}文{ㄨㄣˊ}喔{ㄛ}！", "guestTag": "訪{ㄈㄤˇ}客{ㄎㄜˋ}", "chooseLevel": "選{ㄒㄩㄢˇ}擇{ㄗㄜˊ}關{ㄍㄨㄢ}卡{ㄎㄚˇ}", "tabFinger": "指{ㄓˇ}法{ㄈㄚˇ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "tabWord": "字{ㄗˋ}詞{ㄘˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "descFinger": "照{ㄓㄠˋ}著{˙ㄓㄜ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}的{˙ㄉㄜ}列{ㄌㄧㄝˋ}來{ㄌㄞˊ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}，手{ㄕㄡˇ}指{ㄓˇ}越{ㄩㄝˋ}來{ㄌㄞˊ}越{ㄩㄝˋ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}", "descWord": "練{ㄌㄧㄢˋ}習{ㄒㄧˊ}打{ㄉㄚˇ}出{ㄔㄨ}完{ㄨㄢˊ}整{ㄓㄥˇ}的{˙ㄉㄜ}字{ㄗˋ}和{ㄏㄢˋ}詞{ㄘˊ}", "btnBack": "回{ㄏㄨㄟˊ}上{ㄕㄤˋ}一{ㄧˊ}頁{ㄧㄝˋ}", "lvRow1": "基{ㄐㄧ}本{ㄅㄣˇ}列{ㄌㄧㄝˋ}", "lvRow2": "上{ㄕㄤˋ}列{ㄌㄧㄝˋ}", "lvRow3": "下{ㄒㄧㄚˋ}列{ㄌㄧㄝˋ}", "lvRow4En": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}", "lvRow4Zh": "數{ㄕㄨˋ}字{ㄗˋ}列{ㄌㄧㄝˋ}和{ㄏㄢˋ}聲{ㄕㄥ}調{ㄉㄧㄠˋ}", "lvReview": "總{ㄗㄨㄥˇ}複{ㄈㄨˋ}習{ㄒㄧˊ}", "lvWordLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvWordHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}字{ㄗˋ}詞{ㄘˊ}", "lvEnLow": "低{ㄉㄧ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnMid": "中{ㄓㄨㄥ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}單{ㄉㄢ}字{ㄗˋ}", "lvEnHigh": "高{ㄍㄠ}年{ㄋㄧㄢˊ}級{ㄐㄧˊ}句{ㄐㄩˋ}子{˙ㄗ}", "lvMix": "中{ㄓㄨㄥ}英{ㄧㄥ}混{ㄏㄨㄣˋ}打{ㄉㄚˇ}", "bestAcc": "最{ㄗㄨㄟˋ}佳{ㄐㄧㄚ}準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ} %1%", "notYet": "還{ㄏㄞˊ}沒{ㄇㄟˊ}玩{ㄨㄢˊ}過{ㄍㄨㄛˋ}", "quit": "離{ㄌㄧˊ}開{ㄎㄞ}", "trackMe": "我{ㄨㄛˇ}", "trackRival": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}", "startTip": "開{ㄎㄞ}始{ㄕˇ}打{ㄉㄚˇ}字{ㄗˋ}，比{ㄅㄧˇ}賽{ㄙㄞˋ}就{ㄐㄧㄡˋ}開{ㄎㄞ}始{ㄕˇ}囉{ㄌㄨㄛ}！", "nextLabel": "接{ㄐㄧㄝ}下{ㄒㄧㄚˋ}來{ㄌㄞˊ}", "nowZh": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "nowEn": "現{ㄒㄧㄢˋ}在{ㄗㄞˋ}是{ㄕˋ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToZh": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}注{ㄓㄨˋ}音{ㄧㄣ}輸{ㄕㄨ}入{ㄖㄨˋ}", "hintShiftToEn": "請{ㄑㄧㄥˇ}按{ㄢˋ} Shift 鍵{ㄐㄧㄢˋ}，切{ㄑㄧㄝˋ}換{ㄏㄨㄢˋ}成{ㄔㄥˊ}英{ㄧㄥ}文{ㄨㄣˊ}輸{ㄕㄨ}入{ㄖㄨˋ}", "use": "請{ㄑㄧㄥˇ}用{ㄩㄥˋ}", "press": "按{ㄢˋ}", "keyWord": "鍵{ㄐㄧㄢˋ}", "spaceKey": "空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "fnL": "左{ㄗㄨㄛˇ}手{ㄕㄡˇ}", "fnR": "右{ㄧㄡˋ}手{ㄕㄡˇ}", "fSmall": "小{ㄒㄧㄠˇ}指{ㄓˇ}", "fRing": "無{ㄨˊ}名{ㄇㄧㄥˊ}指{ㄓˇ}", "fMid": "中{ㄓㄨㄥ}指{ㄓˇ}", "fIdx": "食{ㄕˊ}指{ㄓˇ}", "fThumb": "大{ㄉㄚˋ}拇{ㄇㄨˇ}指{ㄓˇ}", "tone1Tip": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}：按{ㄢˋ}空{ㄎㄨㄥ}白{ㄅㄞˊ}鍵{ㄐㄧㄢˋ}", "tone2Tip": "第{ㄉㄧˋ} 2 聲{ㄕㄥ} ˊ：按{ㄢˋ} 6 鍵{ㄐㄧㄢˋ}", "tone3Tip": "第{ㄉㄧˋ} 3 聲{ㄕㄥ} ˇ：按{ㄢˋ} 3 鍵{ㄐㄧㄢˋ}", "tone4Tip": "第{ㄉㄧˋ} 4 聲{ㄕㄥ} ˋ：按{ㄢˋ} 4 鍵{ㄐㄧㄢˋ}", "tone5Tip": "輕{ㄑㄧㄥ}聲{ㄕㄥ} ˙：按{ㄢˋ} 7 鍵{ㄐㄧㄢˋ}", "toneName1": "第{ㄉㄧˋ} 1 聲{ㄕㄥ}", "toneName2": "第{ㄉㄧˋ} 2 聲{ㄕㄥ}", "toneName3": "第{ㄉㄧˋ} 3 聲{ㄕㄥ}", "toneName4": "第{ㄉㄧˋ} 4 聲{ㄕㄥ}", "toneName5": "輕{ㄑㄧㄥ}聲{ㄕㄥ}", "typingNow": "輸{ㄕㄨ}入{ㄖㄨˋ}中{ㄓㄨㄥ}", "praise1": "太{ㄊㄞˋ}棒{ㄅㄤˋ}了{˙ㄌㄜ}！", "praise2": "好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "praise3": "繼{ㄐㄧˋ}續{ㄒㄩˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "praise4": "手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}靈{ㄌㄧㄥˊ}活{ㄏㄨㄛˊ}！", "wrongTip": "再{ㄗㄞˋ}試{ㄕˋ}一{ㄧˊ}次{ㄘˋ}！", "quitTitle": "要{ㄧㄠˋ}離{ㄌㄧˊ}開{ㄎㄞ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}嗎{˙ㄇㄚ}？", "quitKeep": "繼{ㄐㄧˋ}續{ㄒㄩˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "quitLeave": "離{ㄌㄧˊ}開{ㄎㄞ}", "resDone": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！", "resRank": "第{ㄉㄧˋ} %1 名{ㄇㄧㄥˊ}", "resAcc": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}", "resSpeed": "速{ㄙㄨˋ}度{ㄉㄨˋ}", "resSpeedUnit": "每{ㄇㄟˇ}分{ㄈㄣ}鐘{ㄓㄨㄥ} %1 字{ㄗˋ}", "resAgain": "再{ㄗㄞˋ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}", "resMenu": "回{ㄏㄨㄟˊ}選{ㄒㄩㄢˇ}單{ㄉㄢ}", "resNext": "下{ㄒㄧㄚˋ}一{ㄧˋ}關{ㄍㄨㄢ}", "resSaved": "成{ㄔㄥˊ}績{ㄐㄧ}已{ㄧˇ}經{ㄐㄧㄥ}存{ㄘㄨㄣˊ}好{ㄏㄠˇ}了{˙ㄌㄜ}", "resLocal": "成{ㄔㄥˊ}績{ㄐㄧ}先{ㄒㄧㄢ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}，之{ㄓ}後{ㄏㄡˋ}再{ㄗㄞˋ}傳{ㄔㄨㄢˊ}送{ㄙㄨㄥˋ}", "resGuest": "訪{ㄈㄤˇ}客{ㄎㄜˋ}的{˙ㄉㄜ}成{ㄔㄥˊ}績{ㄐㄧ}只{ㄓˇ}存{ㄘㄨㄣˊ}在{ㄗㄞˋ}這{ㄓㄜˋ}台{ㄊㄞˊ}電{ㄉㄧㄢˋ}腦{ㄋㄠˇ}", "rank1Msg": "你{ㄋㄧˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}最{ㄗㄨㄟˋ}快{ㄎㄨㄞˋ}！", "rank2Msg": "對{ㄉㄨㄟˋ}手{ㄕㄡˇ}跑{ㄆㄠˇ}得{˙ㄉㄜ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}快{ㄎㄨㄞˋ}，下{ㄒㄧㄚˋ}次{ㄘˋ}再{ㄗㄞˋ}加{ㄐㄧㄚ}油{ㄧㄡˊ}！", "cmt3": "準{ㄓㄨㄣˇ}確{ㄑㄩㄝˋ}率{ㄌㄩˋ}很{ㄏㄣˇ}高{ㄍㄠ}，手{ㄕㄡˇ}指{ㄓˇ}好{ㄏㄠˇ}厲{ㄌㄧˋ}害{ㄏㄞˋ}！", "cmt2": "做{ㄗㄨㄛˋ}得{˙ㄉㄜ}很{ㄏㄣˇ}好{ㄏㄠˇ}！再{ㄗㄞˋ}仔{ㄗˇ}細{ㄒㄧˋ}看{ㄎㄢˋ}鍵{ㄐㄧㄢˋ}盤{ㄆㄢˊ}，會{ㄏㄨㄟˋ}更{ㄍㄥˋ}準{ㄓㄨㄣˇ}喔{ㄛ}！", "cmt1": "完{ㄨㄢˊ}成{ㄔㄥˊ}了{˙ㄌㄜ}！慢{ㄇㄢˋ}慢{ㄇㄢˋ}打{ㄉㄚˇ}，打{ㄉㄚˇ}準{ㄓㄨㄣˇ}比{ㄅㄧˇ}較{ㄐㄧㄠˋ}重{ㄓㄨㄥˋ}要{ㄧㄠˋ}喔{ㄛ}！", "lvMy": "我{ㄨㄛˇ}的{˙ㄉㄜ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "lvLabel": "等{ㄉㄥˇ}級{ㄐㄧˊ}", "lvXp": "經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvNeed": "再{ㄗㄞˋ}得{ㄉㄜˊ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}就{ㄐㄧㄡˋ}升{ㄕㄥ}級{ㄐㄧˊ}囉{ㄌㄨㄛ}！", "lvMax": "已{ㄧˇ}經{ㄐㄧㄥ}滿{ㄇㄢˇ}級{ㄐㄧˊ}，你{ㄋㄧˇ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}！", "resGain": "這{ㄓㄜˋ}次{ㄘˋ}得{ㄉㄜˊ}到{ㄉㄠˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "lvUp": "升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！", "lvEvolve": "換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！", "btnTitles": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesTitle": "頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}圖{ㄊㄨˊ}鑑{ㄐㄧㄢˋ}", "titlesHint": "多{ㄉㄨㄛ}練{ㄌㄧㄢˋ}習{ㄒㄧˊ}、多{ㄉㄨㄛ}得{ㄉㄜˊ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}，就{ㄐㄧㄡˋ}能{ㄋㄥˊ}解{ㄐㄧㄝˇ}鎖{ㄙㄨㄛˇ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}！", "titleNeed": "要{ㄧㄠˋ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "titleStart": "一{ㄧ}開{ㄎㄞ}始{ㄕˇ}就{ㄐㄧㄡˋ}有{ㄧㄡˇ}", "titleNow": "目{ㄇㄨˋ}前{ㄑㄧㄢˊ}", "noticeTitle": "通{ㄊㄨㄥ}知{ㄓ}", "noticeUp": "【升{ㄕㄥ}級{ㄐㄧˊ}啦{˙ㄌㄚ}！】", "noticeEvo": "【換{ㄏㄨㄢˋ}新{ㄒㄧㄣ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}囉{ㄌㄨㄛ}！】", "nextTitle": "下{ㄒㄧㄚˋ}一{ㄧˊ}個{ㄍㄜˋ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "nextLeft": "還{ㄏㄞˊ}差{ㄔㄚ} %1 點{ㄉㄧㄢˇ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}", "nextMax": "你{ㄋㄧˇ}已{ㄧˇ}經{ㄐㄧㄥ}是{ㄕˋ}打{ㄉㄚˇ}字{ㄗˋ}大{ㄉㄚˋ}王{ㄨㄤˊ}囉{ㄌㄨㄛ}！", "titlesDesc": "看{ㄎㄢˋ}看{ㄎㄢˋ}有{ㄧㄡˇ}哪{ㄋㄚˇ}些{ㄒㄧㄝ}頭{ㄊㄡˊ}銜{ㄒㄧㄢˊ}", "tapSwitch": "點{ㄉㄧㄢˇ}一{ㄧˋ}下{ㄒㄧㄚˋ}換{ㄏㄨㄢˋ}一{ㄧ}隻{ㄓ}", "guestNeedLogin": "登{ㄉㄥ}入{ㄖㄨˋ}帳{ㄓㄤˋ}號{ㄏㄠˋ}才{ㄘㄞˊ}能{ㄋㄥˊ}記{ㄐㄧˋ}錄{ㄌㄨˋ}經{ㄐㄧㄥ}驗{ㄧㄢˋ}和{ㄏㄢˋ}等{ㄉㄥˇ}級{ㄐㄧˊ}喔{ㄛ}！", "btnGoLogin": "去{ㄑㄩˋ}登{ㄉㄥ}入{ㄖㄨˋ}", "btnDress": "換{ㄏㄨㄢˋ}裝{ㄓㄨㄤ}商{ㄕㄤ}店{ㄉㄧㄢˋ}", "dressTitle": "小{ㄒㄧㄠˇ}動{ㄉㄨㄥˋ}物{ㄨˋ}換{ㄏㄨㄢˋ}裝{ㄓㄨㄤ}", "dressHint": "用{ㄩㄥˋ}金{ㄐㄧㄣ}幣{ㄅㄧˋ}買{ㄇㄞˇ}道{ㄉㄠˋ}具{ㄐㄩˋ}，點{ㄉㄧㄢˇ}一{ㄧˊ}下{ㄒㄧㄚˋ}就{ㄐㄧㄡˋ}能{ㄋㄥˊ}穿{ㄔㄨㄢ}上{ㄕㄤˋ}或{ㄏㄨㄛˋ}脫{ㄊㄨㄛ}下{ㄒㄧㄚˋ}！", "slotHat": "帽{ㄇㄠˋ}子{˙ㄗ}", "slotFace": "眼{ㄧㄢˇ}鏡{ㄐㄧㄥˋ}", "slotNeck": "脖{ㄅㄛˊ}子{˙ㄗ}", "slotHand": "手{ㄕㄡˇ}上{ㄕㄤˋ}", "slotAura": "背{ㄅㄟˋ}景{ㄐㄧㄥˇ}", "itemWear": "穿{ㄔㄨㄢ}上{ㄕㄤˋ}", "itemOn": "穿{ㄔㄨㄢ}著{˙ㄓㄜ}中{ㄓㄨㄥ}", "btnUndress": "全{ㄑㄩㄢˊ}部{ㄅㄨˋ}脫{ㄊㄨㄛ}掉{ㄉㄧㄠˋ}", "buyAsk": "要{ㄧㄠˋ}花{ㄏㄨㄚ} %1 枚{ㄇㄟˊ}金{ㄐㄧㄣ}幣{ㄅㄧˋ}買{ㄇㄞˇ}這{ㄓㄜˋ}個{ㄍㄜˋ}嗎{˙ㄇㄚ}？", "btnBuy": "買{ㄇㄞˇ}", "btnCancel": "取{ㄑㄩˇ}消{ㄒㄧㄠ}", "noCoin": "金{ㄐㄧㄣ}幣{ㄅㄧˋ}不{ㄅㄨˋ}夠{ㄍㄡˋ}，還{ㄏㄞˊ}差{ㄔㄚ} %1 枚{ㄇㄟˊ}", "resCoin": "金{ㄐㄧㄣ}幣{ㄅㄧˋ}"};
-const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colLevel": "等級／頭銜", "colXp": "經驗", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnAdjust": "調整", "colCoin": "金幣", "promptXp": "「%1」的【經驗】要增加或減少多少？\n正數＝增加、負數＝減少（例如 50 或 -30），不調整請填 0", "promptCoin": "【金幣】要增加或減少多少？\n正數＝增加、負數＝減少，不調整請填 0", "promptNote": "備註（可不填，例如：幫忙同學、補發）", "needInt": "請輸入整數，例如 50 或 -30", "adjustOk": "已調整，並記錄在「調整紀錄」工作表。",  "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的等級與經驗嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號", "exportTitle": "班級帳號紀錄匯出", "pickClass": "選擇班級", "btnExport": "匯出 PDF", "clsOther": "其他（帳號格式不符）", "exporting": "整理資料中…", "noClass": "目前沒有可匯出的班級", "exportHint": "班級依帳號中的班級數字自動分組，匯出內容含帳號、經驗等級與練習統計，不含密碼。"};
+const TA = {"teacher": "老師設定", "gasLabel": "貼上 GAS 網頁應用程式網址（/exec 結尾）", "save": "儲存", "gasBad": "網址格式不對，要以 https://script.google.com/ 開頭、/exec 結尾", "gasSaved": "已儲存連線網址", "adminTitle": "老師管理", "adminAccounts": "學生帳號", "adminNone": "目前沒有學生帳號", "colAccount": "帳號", "colLevel": "等級／頭銜", "colXp": "經驗", "colCreated": "建立時間", "colAction": "操作", "btnReset": "重設密碼", "btnAdjust": "調整", "colCoin": "金幣", "promptXp": "「%1」的【經驗】要增加或減少多少？\n正數＝增加、負數＝減少（例如 50 或 -30），不調整請填 0", "promptCoin": "【金幣】要增加或減少多少？\n正數＝增加、負數＝減少，不調整請填 0", "promptNote": "備註（可不填，例如：幫忙同學、補發）", "needInt": "請輸入整數，例如 50 或 -30", "adjustOk": "已調整，並記錄在「調整紀錄」工作表。",  "btnDelete": "刪除帳密", "btnRefresh": "重新整理", "btnLogout": "登出", "regOpen": "學生註冊：開放中", "regClosed": "學生註冊：已關閉", "btnRegToggleClose": "關閉註冊", "btnRegToggleOpen": "開放註冊", "promptNewPwd": "請輸入「%1」的新密碼（4 到 32 個字）：", "resetOk": "已重設密碼，該學生需要用新密碼登入。", "confirmDelete": "確定要刪除「%1」的帳號密碼嗎？（成績紀錄會保留）", "confirmClearProg": "要同時清除這位學生的等級與經驗嗎？\n按「確定」＝清除；按「取消」＝保留。", "deleteOk": "已刪除。", "count": "共 %1 個帳號", "exportTitle": "班級帳號紀錄匯出", "pickClass": "選擇班級", "btnExport": "匯出 PDF", "clsOther": "其他（帳號格式不符）", "exporting": "整理資料中…", "noClass": "目前沒有可匯出的班級", "exportHint": "班級依帳號中的數字自動分組：學年度 3 碼＋年級班級 3 碼＋座號 2 碼（例：11530101＝115 學年度 3 年 1 班 1 號）。匯出內容含帳號、經驗等級與練習統計，不含密碼。"};
 /* 等級與頭銜：每個頭銜分 3 級（總等級 Lv.1～27），最後的「打字大王」是 Lv.28。min 要和後端 REALMS 一致 */
 const LV = [
   {n: "毛{ㄇㄠˊ}毛{ㄇㄠˊ}蟲{ㄔㄨㄥˊ}爬{ㄆㄚˊ}爬{ㄆㄚˊ}", i: "🐛", min: 0},
@@ -697,22 +701,27 @@ function genItems(L) {
 
 /* ================= experience & titles ================= */
 /* 經驗 = 正確按鍵數 × 準確率加成；每秒最多算 10 鍵（與後端 calcXp_ 相同，後端才是正式分數） */
+/* 遊戲參數：預設值與後端 CFG_DEFAULT 相同；登入後以後端回傳的為準（老師可在後台整體調整） */
+const CFG0 = { xpPerKey: 1, xpMult95: 1.5, xpMult80: 1.2, xpMult0: 1, maxKeysPerSec: 10, coinRate: 0.5, coinPerfect: 5, coinPerLevel: 20, coinPerTitle: 100, priceMult: 1, levelMult: 1 };
 function calcXp(keys, acc, secs) {
-  const base = Math.min(Math.max(0, Math.min(keys, 400)), Math.max(1, secs) * 10);
-  return Math.round(base * (acc >= 95 ? 1.5 : acc >= 80 ? 1.2 : 1));
+  const C = ST.CFG;
+  const base = Math.min(Math.max(0, Math.min(keys, 400)), Math.max(1, secs) * C.maxKeysPerSec);
+  return Math.round(base * C.xpPerKey * (acc >= 95 ? C.xpMult95 : acc >= 80 ? C.xpMult80 : C.xpMult0));
 }
-/* 依經驗算出頭銜、總等級（Lv.1～28）、目前這一級的經驗範圍（與後端 realmInfo_ 相同） */
+const lvMin = i => Math.round(LV[i].min * ST.CFG.levelMult);
+/* 依經驗算出頭銜、總等級（Lv.1～28）、目前這一級的經驗範圍（與後端 realmInfo_ 相同，門檻含倍率） */
 function lvInfo(xp) {
   xp = Math.max(0, Math.floor(+xp || 0));
   let idx = 0;
-  for (let i = 0; i < LV.length; i++) if (xp >= LV[i].min) idx = i;
-  const r = LV[idx], nx = LV[idx + 1];
-  if (!nx) return { xp, idx, r, lv: idx * 3 + 1, from: r.min, to: null, pct: 100 };
-  const span = nx.min - r.min, b1 = r.min + Math.ceil(span / 3), b2 = r.min + Math.ceil(span * 2 / 3);
-  let s = 0, from = r.min, to = b1;
-  if (xp >= b2) { s = 2; from = b2; to = nx.min; } else if (xp >= b1) { s = 1; from = b1; to = b2; }
-  return { xp, idx, r, lv: idx * 3 + s + 1, from, to, pct: Math.min(100, Math.floor(100 * (xp - from) / Math.max(1, to - from))) };
+  for (let i = 0; i < LV.length; i++) if (xp >= lvMin(i)) idx = i;
+  const r = LV[idx], rmin = lvMin(idx);
+  if (idx + 1 >= LV.length) return { xp, idx, r, lv: idx * 3 + 1, from: rmin, to: null, pct: 100 };
+  const nmin = lvMin(idx + 1), span = nmin - rmin, b1 = rmin + Math.ceil(span / 3), b2 = rmin + Math.ceil(span * 2 / 3);
+  let t = 0, from = rmin, to = b1;
+  if (xp >= b2) { t = 2; from = b2; to = nmin; } else if (xp >= b1) { t = 1; from = b1; to = b2; }
+  return { xp, idx, r, lv: idx * 3 + t + 1, from, to, pct: Math.min(100, Math.floor(100 * (xp - from) / Math.max(1, to - from))) };
 }
+const priceOf = it => Math.max(1, Math.round(it.p * ST.CFG.priceMult));
 /* 小膠囊：圖示 頭銜 Lv 經驗條 經驗分數（plus=練習中即時加分） */
 function lvChip(xp, plus) {
   const L = lvInfo(xp);
@@ -738,7 +747,7 @@ function dollHTML(animal, eq) {
 }
 
 /* ================= state ================= */
-const ST = { view: 'login', mode: 'en', tab: 'finger', sess: null, P: null, GAS: '', msg: null, reg: null, snd: true, run: null, last: null, admin: null, busy: false };
+const ST = { CFG: Object.assign({}, CFG0), view: 'login', mode: 'en', tab: 'finger', sess: null, P: null, GAS: '', msg: null, reg: null, snd: true, run: null, last: null, admin: null, busy: false };
 
 function loadGas() {
   let g = '';
@@ -800,6 +809,7 @@ const pendingXp = () => ST.sess ? queueGet().filter(x => x.account === ST.sess.a
 const pendingCoins = () => ST.sess ? queueGet().filter(x => x.account === ST.sess.account).reduce((n, x) => n + (x.coin || 0), 0) : 0;
 /* 後端回傳的金幣、道具、裝備一律以後端為準 */
 function applyShop(pr) {
+  if (pr.cfg && typeof pr.cfg === 'object') ST.CFG = Object.assign({}, CFG0, pr.cfg);
   if (typeof pr.coins === 'number') ST.P.coins = pr.coins + pendingCoins();
   if (Array.isArray(pr.owned)) ST.P.owned = pr.owned;
   if (pr.eq && typeof pr.eq === 'object') ST.P.eq = pr.eq;
@@ -906,7 +916,7 @@ function vHome() {
   const farR = g
     ? card('tall lock', TF.fr, 0.3, '#d9deee', 'logout', '', '🔒', R('btnGoLogin'), R('guestNeedLogin'))
     : nx
-    ? card('tall lock', TF.fr, 0.3, '#d9deee', 'titles', '', `<span class="lkw">${nx.i}<em>🔒</em></span>`, R('nextTitle'), rb(nx.n) + '<br>' + R('nextLeft', nx.min - L.xp))
+    ? card('tall lock', TF.fr, 0.3, '#d9deee', 'titles', '', `<span class="lkw">${nx.i}<em>🔒</em></span>`, R('nextTitle'), rb(nx.n) + '<br>' + R('nextLeft', lvMin(L.idx + 1) - L.xp))
     : card('tall', TF.fr, 0.3, '#fff0b3', 'titles', '', '👑', R('lvMax'), R('nextMax'));
   return `<div class="wrap wide">
     <div class="bar"><div class="chip">${g ? R('guestTag') : R('hello', ST.sess.account)}</div>${g ? '' : `<div class="chip coin"><i class="cn"></i> ${ST.P.coins}</div>`}<div class="grow"></div>
@@ -1011,21 +1021,77 @@ function vTitles() {
     <h1>🏅 ${R('titlesTitle')}</h1><div class="muted">${g ? '🔒 ' + R('guestNeedLogin') : R('titlesHint')}</div>
     <div class="scene"><div class="ttlgrid w3d">${LV.map((t, i) => `<div class="tcard ${i <= cur ? '' : 'off'} ${i === cur ? 'now' : ''}">
       <div class="ti">${t.i}</div><div class="tn">${rb(t.n)}</div>
-      <div class="muted">${t.min === 0 ? R('titleStart') : R('titleNeed', t.min)}</div>
+      <div class="muted">${i === 0 ? R('titleStart') : R('titleNeed', lvMin(i))}</div>
       ${i === cur ? `<div class="tnow">${R('titleNow')}</div>` : ''}</div>`).join('')}</div></div></div>`;
+}
+const CFG_FIELDS = [
+  ['xpPerKey', '每個正確按鍵的基本經驗', '經驗'],
+  ['xpMult95', '準確率 95% 以上的經驗倍率', '經驗'],
+  ['xpMult80', '準確率 80～94% 的經驗倍率', '經驗'],
+  ['xpMult0', '準確率 80% 以下的經驗倍率', '經驗'],
+  ['maxKeysPerSec', '每秒最多計算幾個按鍵（防作弊）', '經驗'],
+  ['coinRate', '金幣比例（金幣＝經驗×這個數）', '金幣'],
+  ['coinPerfect', '準確率 100% 的額外金幣', '金幣'],
+  ['coinPerLevel', '每升一級的獎勵金幣', '金幣'],
+  ['coinPerTitle', '每換新頭銜的額外獎勵金幣', '金幣'],
+  ['priceMult', '商店價格倍率（1＝原價，2＝兩倍）', '商店'],
+  ['levelMult', '升級門檻倍率（1＝原本，2＝要兩倍經驗）', '升級']
+];
+function cfgPreview(c) {
+  const xp = Math.round(Math.min(20, 25 * c.maxKeysPerSec) * c.xpPerKey * c.xpMult95);
+  return '例：打 20 個鍵、全對 → 經驗 ' + xp + '、金幣 ' + (Math.round(xp * c.coinRate) + c.coinPerfect) + '（不含升級獎勵）';
+}
+function cfgCardHTML() {
+  const a = ST.admin; if (!a || !a.cfg || !a.cfgDef || !a.cfgRange) return '';
+  const rows = CFG_FIELDS.map(f => { const k = f[0], rg = a.cfgRange[k]; if (!rg || a.cfg[k] === undefined) return '';
+    return `<label class="cfgrow" for="cfg_${k}"><span><b>${esc(f[2])}</b>　${esc(f[1])}<small>　（預設 ${a.cfgDef[k]}，範圍 ${rg[0]}～${rg[1]}）</small></span>
+      <input id="cfg_${k}" type="number" step="any" min="${rg[0]}" max="${rg[1]}" value="${esc(a.cfg[k])}"></label>`; }).join('');
+  return `<div class="card" style="margin-bottom:16px"><b>⚙️ 經驗與金幣設定（全班一起生效）</b>
+    <div class="muted" style="margin:4px 0 8px;font-size:.95rem">調整後，學生下次登入或重新整理頁面就會套用。已經累積的經驗與金幣不會被改動；調整「升級門檻」時，等級會依現有經驗重新計算。</div>
+    <div class="cfggrid">${rows}</div>
+    <div class="muted" style="margin:8px 0">${esc(cfgPreview(a.cfg))}</div>
+    <div class="row"><button type="button" class="btn primary" data-act="cfgSave">儲存設定</button><button type="button" class="btn" data-act="cfgReset">還原預設</button></div>
+    <div id="cfgMsg"></div></div>`;
+}
+async function saveCfg(reset) {
+  const a = ST.admin; if (!a || !a.cfg || !a.cfgRange) return;
+  const body = { token: ST.sess.token };
+  if (reset) body.reset = true;
+  else {
+    const cfg = {};
+    for (const f of CFG_FIELDS) {
+      const k = f[0], el = $('#cfg_' + k), rg = a.cfgRange[k]; if (!el || !rg) continue;
+      const v = el.value.trim();
+      if (v === '' || !isFinite(Number(v))) { $('#cfgMsg').innerHTML = '<div class="err">「' + esc(f[1]) + '」要填數字</div>'; return; }
+      if (Number(v) < rg[0] || Number(v) > rg[1]) { $('#cfgMsg').innerHTML = '<div class="err">「' + esc(f[1]) + '」要在 ' + rg[0] + ' 到 ' + rg[1] + ' 之間</div>'; return; }
+      cfg[k] = Number(v);
+    }
+    body.cfg = cfg;
+  }
+  try {
+    const r = await api('adminSetConfig', body);
+    if (r.ok) { a.cfg = r.cfg; render(); $('#cfgMsg').innerHTML = '<div class="okmsg">已儲存，全班一起套用。</div>'; }
+    else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+    else $('#cfgMsg').innerHTML = '<div class="err">' + esc(r.msg || r.code) + '</div>';
+  } catch (e) { $('#cfgMsg').innerHTML = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
 }
 function vAdmin() {
   const a = ST.admin;
-  const groups = {};
-  if (a) a.accounts.forEach(x => { const k = x.cls || 'other'; groups[k] = (groups[k] || 0) + 1; });
-  const gkeys = Object.keys(groups).sort((p, q) => p === 'other' ? 1 : q === 'other' ? -1 : p < q ? -1 : 1);
-  const opts = gkeys.map(k => `<option value="${esc(k)}">${k === 'other' ? esc(TA.clsOther) : esc(k) + ' 班'}（${groups[k]} 人）</option>`).join('');
+  const groups = {}, glabel = {};
+  if (a) a.accounts.forEach(x => { const k = x.ckey || 'other'; groups[k] = (groups[k] || 0) + 1; glabel[k] = x.clsLabel || TA.clsOther; });
+  const gkeys = Object.keys(groups).sort((p, q) => {
+    if (p === 'other') return 1; if (q === 'other') return -1;
+    const [py, pc] = p.split('-'), [qy, qc] = q.split('-');
+    return py !== qy ? (py < qy ? 1 : -1) : (pc < qc ? -1 : 1);
+  });
+  const opts = gkeys.map(k => `<option value="${esc(k)}">${esc(glabel[k])}（${groups[k]} 人）</option>`).join('');
   const rows = a ? a.accounts.map(x => `<tr><td>${esc(x.account)}</td><td>${esc(x.label || '')}</td><td>${esc(x.xp || 0)}</td><td>${esc(x.coins || 0)}</td><td>${esc(x.created)}</td>
     <td><button class="btn" data-act="adAdjust" data-a="${esc(x.account)}">${esc(TA.btnAdjust)}</button>
     <button class="btn" data-act="adReset" data-a="${esc(x.account)}">${esc(TA.btnReset)}</button>
     <button class="btn" data-act="adDel" data-a="${esc(x.account)}">${esc(TA.btnDelete)}</button></td></tr>`).join('') : '';
   return `<div class="wrap"><div class="bar"><h1 style="margin:0">🧑‍🏫 ${esc(TA.adminTitle)}</h1><div class="grow"></div>
     <button class="btn" data-act="adRefresh">${esc(TA.btnRefresh)}</button><button class="btn" data-act="logout">${esc(TA.btnLogout)}</button></div>
+    ${cfgCardHTML()}
     <div class="card" style="margin-bottom:16px"><b>📄 ${esc(TA.exportTitle)}</b>
       ${gkeys.length ? `<div class="row" style="margin-top:8px"><label for="clsSel"><b>${esc(TA.pickClass)}</b></label>
         <select id="clsSel" style="font:inherit;font-size:1.1rem;padding:6px 10px;border:3px solid var(--line);border-radius:12px;background:#fffdf5">${opts}</select>
@@ -1049,7 +1115,7 @@ function vAdmin() {
 
 function vReport() {
   const r = ST.report, st = r.students;
-  const label = r.cls === 'other' ? TA.clsOther : r.cls + ' 班';
+  const label = r.label || TA.clsOther;
   const runs = st.reduce((n, x) => n + x.runs, 0);
   const active = st.filter(x => x.runs > 0).length;
   const accAvg = runs ? Math.round(st.reduce((n, x) => n + x.avgAcc * x.runs, 0) / runs * 10) / 10 : 0;
@@ -1072,8 +1138,8 @@ function vDress() {
   const tab = ST.dtab || 'hat', eq = ST.P.eq;
   const cards = ITEMS_UI.filter(i => i.s === tab).map(i => {
     const own = ST.P.owned.indexOf(i.id) > -1, on = eq[i.s] === i.id;
-    const st = on ? '<div class="ist on">✔ ' + R('itemOn') + '</div>' : own ? '<div class="ist own">' + R('itemWear') + '</div>' : '<div class="ist buy"><i class="cn"></i> ' + i.p + '</div>';
-    return `<button class="itm ${on ? 'on' : own ? 'own' : ST.P.coins >= i.p ? '' : 'cant'}" data-act="item" data-id="${i.id}"><div class="ie">${i.e}</div><div class="in">${rb(i.n)}</div>${st}</button>`;
+    const st = on ? '<div class="ist on">✔ ' + R('itemOn') + '</div>' : own ? '<div class="ist own">' + R('itemWear') + '</div>' : '<div class="ist buy"><i class="cn"></i> ' + priceOf(i) + '</div>';
+    return `<button class="itm ${on ? 'on' : own ? 'own' : ST.P.coins >= priceOf(i) ? '' : 'cant'}" data-act="item" data-id="${i.id}"><div class="ie">${i.e}</div><div class="in">${rb(i.n)}</div>${st}</button>`;
   }).join('');
   return `<div class="wrap wide">
     <div class="bar"><button class="btn ghost" data-act="home">⬅️ ${R('btnBack')}</button><div class="chip coin"><i class="cn"></i> ${ST.P.coins}</div><div class="grow"></div>
@@ -1285,7 +1351,7 @@ async function finishRun() {
   // 先用預估經驗立刻顯示，後端回覆後再換成正式分數
   const est = ST.sess.guest ? 0 : calcXp(S.correct, acc, secs);
   const before = lvInfo(ST.P.xp);
-  const estCoin = est > 0 ? Math.round(est * 0.5) + (acc >= 100 ? 5 : 0) : 0;
+  const estCoin = est > 0 ? Math.round(est * ST.CFG.coinRate) + (acc >= 100 ? ST.CFG.coinPerfect : 0) : 0;
   ST.P.xp += est; ST.P.coins += estCoin;
   ST.last = { L, acc, speed, rank, secs, gain: est, coinGain: estCoin, before, after: lvInfo(ST.P.xp), saved: ST.sess.guest ? 'guest' : 'pending', animated: false };
   sWin();
@@ -1439,7 +1505,10 @@ function logout(msg) {
 async function loadAdmin() {
   try {
     const r = await api('adminList', { token: ST.sess.token });
-    if (r.ok) { ST.admin = r; ST.msg = null; }
+    if (r.ok) {
+      ST.admin = r; ST.msg = null;
+      try { const c = await api('adminGetConfig', { token: ST.sess.token }); if (c.ok) { ST.admin.cfg = c.cfg; ST.admin.cfgDef = c.defaults; ST.admin.cfgRange = c.ranges; } } catch (e2) { /* ignore */ }
+    }
     else if (r.code === 'UNAUTHORIZED') { logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>'); return; }
     else ST.msg = '<div class="err">' + esc(r.msg || '') + '</div>';
   } catch (e) { ST.msg = '<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'; }
@@ -1481,10 +1550,10 @@ function toggleItem(id) {
     if (ST.P.eq[it.s] === id) delete ST.P.eq[it.s]; else ST.P.eq[it.s] = id;
     saveEq(); render(); return;
   }
-  if (ST.P.coins < it.p) { dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', it.p - ST.P.coins) + '</div>'); return; }
+  if (ST.P.coins < priceOf(it)) { dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', priceOf(it) - ST.P.coins) + '</div>'); return; }
   closeBuy();
   const o = document.createElement('div'); o.className = 'overlay'; o.id = 'buyOv';
-  o.innerHTML = `<div class="card modal"><div class="ie big">${it.e}</div><h2>${rb(it.n)}</h2><div style="margin:6px 0 14px">${R('buyAsk', it.p)}</div>
+  o.innerHTML = `<div class="card modal"><div class="ie big">${it.e}</div><h2>${rb(it.n)}</h2><div style="margin:6px 0 14px">${R('buyAsk', priceOf(it))}</div>
     <div class="row" style="justify-content:center"><button class="btn primary big" data-act="buyYes" data-id="${it.id}"><i class="cn"></i> ${R('btnBuy')}</button><button class="btn ghost big" data-act="buyNo">${R('btnCancel')}</button></div></div>`;
   document.body.appendChild(o);
 }
@@ -1497,7 +1566,7 @@ async function buyItem(id) {
       ST.P.coins = r.coins + pendingCoins(); ST.P.owned = r.owned; ST.P.eq[it.s] = id;
       saveEq(); render();
     } else if (r.code === 'OWNED') { if (ST.P.owned.indexOf(id) === -1) ST.P.owned.push(id); render(); }
-    else if (r.code === 'NO_COIN') dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', Math.max(0, it.p - ST.P.coins)) + '</div>');
+    else if (r.code === 'NO_COIN') dmsg('<div class="err"><i class="cn"></i> ' + R('noCoin', Math.max(0, priceOf(it) - ST.P.coins)) + '</div>');
     else if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
     else dmsg('<div class="err">' + errHTML(r.code, r.msg) + '</div>');
   } catch (e) { dmsg('<div class="err">' + errHTML(e.code || 'ERROR') + '</div>'); }
@@ -1549,6 +1618,8 @@ document.addEventListener('click', e => {
     case 'toggleMode': el.blur(); toggleIme(); break;
     case 'adRefresh': loadAdmin(); break;
     case 'adReport': openReport(); break;
+    case 'cfgSave': saveCfg(false); break;
+    case 'cfgReset': if (window.confirm('要把所有參數還原成預設值嗎？')) saveCfg(true); break;
     case 'adAdjust': {
       const acc = el.dataset.a;
       const x = window.prompt(fmt(TA.promptXp, [acc]), '0'); if (x === null) break;
