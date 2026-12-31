@@ -1916,6 +1916,90 @@ document.addEventListener('click', e => {
     case 'lockRefresh': $('#lockMsg').innerHTML = ''; busy(R('busyTitle'), loadLocks); break;
   }
 });  
+/* ================= 擴充：批次發放經驗／金幣 ================= */
+/* 貼在 index.html 裡「window.__typing = {」那一行的正上方 */
+const BATCH = { cls: 'all', picked: {}, sig: '', id: '' };
+
+function batchList() {
+  const all = (ST.admin && ST.admin.accounts) || [];
+  return BATCH.cls === 'all' ? all : all.filter(x => (x.ckey || 'other') === BATCH.cls);
+}
+const batchPicked = () => ((ST.admin && ST.admin.accounts) || []).filter(x => BATCH.picked[x.account]).map(x => x.account);
+
+function batchBoxHTML() {
+  const all = (ST.admin && ST.admin.accounts) || [];
+  const labels = {};
+  all.forEach(x => { labels[x.ckey || 'other'] = x.clsLabel || TA.clsOther; });
+  const opts = ['all'].concat(Object.keys(labels).sort()).map(k =>
+    `<option value="${esc(k)}" ${k === BATCH.cls ? 'selected' : ''}>${k === 'all' ? '全部學生' : esc(labels[k])}</option>`).join('');
+  const items = batchList().map(x => `<label style="display:flex;gap:6px;align-items:center">
+    <input type="checkbox" class="bchk" value="${esc(x.account)}" ${BATCH.picked[x.account] ? 'checked' : ''}>
+    <span>${x.seat ? Number(x.seat) + ' 號　' : ''}${esc(x.account)}<small class="muted">　金幣 ${esc(x.coins || 0)}</small></span></label>`).join('');
+  return `<div class="row" style="margin-top:8px"><select id="bCls" style="font:inherit;padding:6px 10px;border:3px solid var(--line);border-radius:12px">${opts}</select>
+      <button type="button" class="btn" data-act="bAll">勾選目前清單</button>
+      <button type="button" class="btn" data-act="bNone">全部取消</button>
+      <b>已選 ${batchPicked().length} 人</b></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px;max-height:260px;overflow:auto;margin-top:8px">${items}</div>`;
+}
+/* 只重畫名單，保留下面已輸入的數字 */
+function paintBatch() {
+  const b = $('#batchBox'); if (!b) return;
+  const list = b.lastElementChild, top = list ? list.scrollTop : 0;
+  b.innerHTML = batchBoxHTML();
+  b.lastElementChild.scrollTop = top;
+}
+
+const adminNoBatch = vAdmin;
+vAdmin = function () {
+  const inp = 'style="font:inherit;width:150px;padding:6px 10px;border:3px solid var(--line);border-radius:12px"';
+  const card = `<div class="card" style="margin-bottom:16px"><b>🎁 批次發放經驗／金幣</b>
+    <div id="batchBox">${batchBoxHTML()}</div>
+    <div class="row" style="margin-top:10px">
+      <input id="bCoin" type="number" step="1" placeholder="金幣增減" ${inp}>
+      <input id="bXp" type="number" step="1" placeholder="經驗增減" ${inp}>
+      <input id="bNote" maxlength="40" placeholder="備註（可不填）" ${inp}>
+      <button type="button" class="btn primary" data-act="bSend">發放</button></div>
+    <div class="muted" style="font-size:.95rem">正數＝增加、負數＝扣除，最低扣到 0。</div><div id="bMsg"></div></div>`;
+  return adminNoBatch().replace('<div class="card">', m => card + m);
+};
+
+function sendBatch() {
+  const accounts = batchPicked();
+  const coins = Number($('#bCoin').value.trim() || 0), xp = Number($('#bXp').value.trim() || 0);
+  const note = $('#bNote').value.trim();
+  if (!accounts.length) { boxMsg('#bMsg', false, '請先勾選學生'); return; }
+  if (!Number.isInteger(coins) || !Number.isInteger(xp) || (!coins && !xp)) { boxMsg('#bMsg', false, '請輸入整數，金幣或經驗至少填一項'); return; }
+  const sign = n => (n > 0 ? '+' : '') + n;
+  if (!window.confirm('要調整 ' + accounts.length + ' 位學生嗎？\n每人 金幣 ' + sign(coins) + '、經驗 ' + sign(xp))) return;
+  /* 內容相同的重試沿用同一編號，後端不會重複發放 */
+  const sig = JSON.stringify([accounts, coins, xp, note]);
+  if (sig !== BATCH.sig) { BATCH.sig = sig; BATCH.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  busy(R('busyTitle'), async function () {
+    try {
+      const r = await api('adminBatchAdjust', { token: ST.sess.token, accounts, coins, xp, note, reqId: BATCH.id });
+      if (!r.ok) {
+        if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+        else boxMsg('#bMsg', false, r.msg || r.code);
+        return;
+      }
+      BATCH.sig = ''; BATCH.picked = {};
+      await loadAdmin();
+      boxMsg('#bMsg', true, '已調整 ' + r.count + ' 位學生，紀錄在「調整紀錄」工作表。');
+    } catch (e) { boxMsg('#bMsg', false, '沒收到回應。請不要改內容，直接再按一次「發放」（不會重複發）'); }
+  });
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'bCls') { BATCH.cls = e.target.value; paintBatch(); }
+  else if (e.target.classList.contains('bchk')) { BATCH.picked[e.target.value] = e.target.checked; paintBatch(); }
+});
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || ST.lock) return;
+  switch (el.dataset.act) {
+    case 'bAll': batchList().forEach(x => { BATCH.picked[x.account] = true; }); paintBatch(); break;
+    case 'bNone': BATCH.picked = {}; paintBatch(); break;
+    case 'bSend': sendBatch(); break;
+  }
+});
 window.__typing = { applyDepth, showNotice, ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey, lvInfo, calcXp };
 boot();
 })();
