@@ -1847,6 +1847,75 @@ dollHTML = function (animal, eq) {
   };
   return '<span class="doll" style="width:1em;height:1em;margin:.25em .2em">' + g('aura') + '<span class="d-base">' + esc(animal) + '</span>' + g('neck') + g('face') + g('hat') + g('hand') + '</span>';
 };  
+/* ================= 擴充：解除登入鎖定 ================= */
+/* 貼在 index.html 裡「window.__typing = {」那一行的正上方 */
+function lockBoxHTML() {
+  const a = ST.admin;
+  if (a && a.lockErr) return '<div class="err">' + a.lockErr + '</div>';
+  if (!a || !a.locked) return '<p class="muted">讀取中…</p>';
+  if (!a.locked.length) return '<p class="muted">目前沒有被鎖定的帳號。</p>';
+  const rows = a.locked.map(x => {
+    const u = a.accounts.find(y => y.account === x.account) || {};
+    const who = u.seat ? u.clsLabel + ' ' + Number(u.seat) + ' 號' : (u.clsLabel || '');
+    return `<tr><td>${esc(x.account)}</td><td>${esc(who)}</td>
+      <td><button type="button" class="btn" data-act="lockOne" data-a="${esc(x.account)}">解除鎖定</button></td></tr>`;
+  }).join('');
+  return `<table class="tbl" style="margin-top:8px"><thead><tr><th>帳號</th><th>班級座號</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn accent" data-act="lockAll">全部解除（${a.locked.length} 人）</button></div>`;
+}
+function paintLocks() { const b = $('#lockBox'); if (b) b.innerHTML = lockBoxHTML(); }
+
+/** 向後端要最新的鎖定名單，只重畫這張卡片。 */
+async function loadLocks() {
+  const a = ST.admin; if (!a || !ST.sess) return;
+  try {
+    const r = await api('adminLocked', { token: ST.sess.token });
+    if (r.ok) { a.locked = r.locked; a.lockErr = ''; }
+    else if (r.code === 'UNAUTHORIZED') { logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>'); return; }
+    else a.lockErr = esc(r.msg || r.code);
+  } catch (e) { a.lockErr = errHTML(e.code || 'ERROR'); }
+  paintLocks();
+}
+
+/* 管理資料載入後，接著讀鎖定名單 */
+const baseLoadAdmin = loadAdmin;
+loadAdmin = async function () {
+  await baseLoadAdmin();
+  await loadLocks();
+};
+
+/* 卡片放在管理頁最上面 */
+const adminNoLock = vAdmin;
+vAdmin = function () {
+  const card = `<div class="card" style="margin-bottom:16px">
+    <div class="row spread"><b>🔒 鎖定中的帳號</b>
+      <button type="button" class="btn" data-act="lockRefresh">更新名單</button></div>
+    <div id="lockMsg"></div><div id="lockBox">${lockBoxHTML()}</div></div>`;
+  return adminNoLock().replace('<div class="card"', m => card + m);
+};
+
+function unlockAccounts(data) {
+  return busy(R('busyTitle'), async function () {
+    try {
+      const r = await api('adminUnlock', Object.assign({ token: ST.sess.token }, data));
+      if (!r.ok) {
+        if (r.code === 'UNAUTHORIZED') logout('<div class="err">' + R('e_UNAUTHORIZED') + '</div>');
+        else boxMsg('#lockMsg', false, r.msg || r.code);
+        return;
+      }
+      await loadLocks();
+      boxMsg('#lockMsg', true, r.unlocked.length ? '已解除 ' + r.unlocked.length + ' 個帳號，請學生重新登入。' : '目前沒有需要解除的帳號。');
+    } catch (e) { boxMsg('#lockMsg', false, '沒收到回應，請按「更新名單」確認結果'); }
+  });
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || ST.lock) return;
+  switch (el.dataset.act) {
+    case 'lockOne': unlockAccounts({ account: el.dataset.a }); break;
+    case 'lockAll': if (window.confirm('要解除所有鎖定中的帳號嗎？')) unlockAccounts({ all: true }); break;
+    case 'lockRefresh': $('#lockMsg').innerHTML = ''; busy(R('busyTitle'), loadLocks); break;
+  }
+});  
 window.__typing = { applyDepth, showNotice, ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey, lvInfo, calcXp };
 boot();
 })();
