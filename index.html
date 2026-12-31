@@ -2000,6 +2000,48 @@ document.addEventListener('click', e => {
     case 'bSend': sendBatch(); break;
   }
 });
+/* ================= 擴充：批次發放名單美化 ================= */
+/* 貼在「批次發放」那段的下面、「window.__typing = {」那一行的上面 */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.blist{max-height:360px;overflow:auto;margin-top:10px;padding:2px 8px 6px 2px;border-top:2px solid #e3e8f5}
+.bgroup{margin:10px 0 6px;font-weight:900;color:var(--ink2)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.btile{display:block;padding:6px 10px;border:2px solid #cdd4ea;border-radius:12px;background:#fff;cursor:pointer;line-height:1.35;white-space:nowrap}
+.btile:hover{border-color:var(--primary)}
+.btile.on{border-color:var(--primary);background:#e8eeff;box-shadow:0 0 0 2px var(--primary) inset}
+.btop{display:flex;align-items:center;gap:6px}
+.btop input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--primary)}
+.btop b{flex:1;overflow:hidden;text-overflow:ellipsis}
+.bcoin{font-weight:800;color:#b87a00;font-size:.95rem}
+.bacc{display:block;padding-left:23px;font-size:.78rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+</style>`);
+
+batchBoxHTML = function () {
+  const all = (ST.admin && ST.admin.accounts) || [];
+  const labels = {};
+  all.forEach(x => { labels[x.ckey || 'other'] = x.clsLabel || TA.clsOther; });
+  const keys = Object.keys(labels).sort();
+  const opts = ['all'].concat(keys).map(k =>
+    `<option value="${esc(k)}" ${k === BATCH.cls ? 'selected' : ''}>${k === 'all' ? '全部學生' : esc(labels[k])}</option>`).join('');
+  const tile = x => {
+    const on = !!BATCH.picked[x.account];
+    return `<label class="btile ${on ? 'on' : ''}">
+      <span class="btop"><input type="checkbox" class="bchk" value="${esc(x.account)}" ${on ? 'checked' : ''}>
+        <b>${x.seat ? Number(x.seat) + ' 號' : esc(x.account)}</b>
+        <span class="bcoin"><i class="cn"></i> ${esc(x.coins || 0)}</span></span>
+      <span class="bacc">${x.seat ? esc(x.account) : '&nbsp;'}</span></label>`;
+  };
+  const list = batchList();
+  const groups = keys.map(k => {
+    const mine = list.filter(x => (x.ckey || 'other') === k);
+    return mine.length ? `<div class="bgroup">${esc(labels[k])}（${mine.length} 人）</div><div class="bgrid">${mine.map(tile).join('')}</div>` : '';
+  }).join('');
+  return `<div class="row" style="margin-top:8px"><select id="bCls" style="font:inherit;padding:6px 10px;border:3px solid var(--line);border-radius:12px">${opts}</select>
+      <button type="button" class="btn" data-act="bAll">勾選目前清單</button>
+      <button type="button" class="btn" data-act="bNone">全部取消</button>
+      <b>已選 ${batchPicked().length} 人</b></div>
+    <div class="blist">${groups}</div>`;
+};  
 window.__typing = { applyDepth, showNotice, ST, itemZh, itemEn, genItems, LEVELS, sylKeys, codeToKey, lvInfo, calcXp };
 boot();
 })();
