@@ -784,7 +784,7 @@ function loadProg() {
 function saveProgLocal() { lsSet(progKey(), JSON.stringify(ST.P)); }
 function mergeProg(a, b) {
   const r = blankProg();
-  r.animal = (a && a.animal) || (b && b.animal) || ANIMALS[0];
+   r.animal = (b && b.animal) || (a && a.animal) || ANIMALS[0];
   r.xp = (a && a.xp) || 0;
   r.coins = (a && a.coins) || 0;
   r.owned = (a && a.owned) || [];
@@ -1834,7 +1834,7 @@ document.addEventListener('click', e => {
 /* ---- 穿戴位置：每個道具以「中心點」定位 [水平, 垂直, 大小]，單位是小動物大小的比例 ---- */
 const FIT = { hat: [.5, .08, .48], face: [.5, .55, .48], neck: [.5, 1.04, .36], hand: [1.02, .86, .42], aura: [.5, .5, 1.5] };
 /* 個別小動物微調垂直位置，覺得偏高就加大數字、偏低就減小 */
-const FIT_Y = { '🐰': { hat: .16, face: .62 }, '🐸': { hat: .02, face: .32 }, '🐥': { face: .42 } };
+const FIT_Y = { '🐰': { hat: .16, face: .62 }, '🐸': { hat: .02, face: .32 }, '🐥': { face: .42, neck: .68 } };
 dollHTML = function (animal, eq) {
   eq = eq || {};
   const g = k => {
